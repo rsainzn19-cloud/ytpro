@@ -93,6 +93,21 @@ legend{font-weight:600;font-size:14px;padding:0 4px}
 .fila-botones{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .fila-botones .izq{margin-right:auto}
 .error-form{color:var(--bad);font-weight:600;margin:0}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pestanas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line)}
+.pestanas button{appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px/1 var(--body);padding:9px 10px;border-bottom:3px solid transparent;cursor:pointer}
+.pestanas button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--plat)}
+.pestanas button .off{font-weight:500;font-size:12px}
+.panel-plat{display:flex;flex-direction:column;gap:10px}
+label.en-linea{flex-direction:row;align-items:center;gap:8px}
+.avance{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:2px;font-size:14px;font-variant-numeric:tabular-nums}
+.cola{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cola li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.cola li span{min-width:0}
+pre.salida{margin:0;font:13px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#form-subir{gap:12px}
+#s-cuerpo{display:flex;flex-direction:column;gap:12px}
+.sub{color:var(--muted);font-size:14px;margin:0}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 
@@ -102,13 +117,14 @@ legend{font-weight:600;font-size:14px;padding:0 4px}
     <div class="acciones">
       <button class="btn" id="btn-cola" hidden><span class="chip-cola" id="txt-cola">0</span> listos para subir</button>
       <button class="btn" id="btn-sincronizar" hidden>Sincronizar videos</button>
-      <button class="btn" id="btn-agregar" hidden>Agregar video</button>
+      <button class="btn" id="btn-agregar" hidden title="¿Te lo mandaron por WhatsApp? Que lo manden como documento, no como video: así no pierde calidad.">Agregar video</button>
       <button class="btn" id="btn-ajustes" hidden>Ajustes de esta PC</button>
       <button class="btn" id="btn-activar" hidden>Activar en esta PC</button>
     </div>
   </header>
   <p id="franja-demo" hidden>DEMO: estos números son de ejemplo, no de tus cuentas. Se cambian por los reales cuando conectes cada cuenta.</p>
   <p id="txt-pc" class="aviso" hidden></p>
+  <p id="txt-whatsapp" class="sub" hidden>¿Te mandaron un video por WhatsApp? Que lo manden como documento, no como video: así no pierde calidad. Luego usa "Agregar video".</p>
 
   <div class="cuerpo">
     <aside class="canales" aria-label="Canales">
@@ -141,8 +157,66 @@ legend{font-weight:600;font-size:14px;padding:0 4px}
   </form>
 </dialog>
 
+<dialog id="dlg-subir">
+  <form method="dialog" id="form-subir">
+    <h2>Subir video</h2>
+    <p class="estado-carga" id="s-vacio" hidden></p>
+    <div id="s-cuerpo">
+      <div class="dos">
+        <label>Video <select id="s-video"></select></label>
+        <label>Canal <select id="s-canal"></select></label>
+      </div>
+      <p class="aviso" id="s-aviso" hidden></p>
+      <div class="pestanas" role="tablist" id="s-pestanas"></div>
+      <div class="panel-plat" id="s-panel">
+        <label class="en-linea"><input type="checkbox" id="s-activo"> Publicar en esta plataforma</label>
+        <label>Título <input type="text" id="s-titulo" maxlength="150"></label>
+        <label>Descripción <textarea id="s-descripcion" maxlength="2200"></textarea></label>
+        <label>Hashtags <input type="text" id="s-hashtags" placeholder="#shorts #historia"></label>
+      </div>
+      <p class="sub" id="s-estado"></p>
+      <ol class="avance" id="s-avance" hidden></ol>
+    </div>
+    <p class="error-form" id="s-error" hidden></p>
+    <div class="fila-botones">
+      <button class="btn izq" type="button" id="s-cerrar">Cerrar</button>
+      <button class="btn" type="button" id="s-guardar">Guardar textos</button>
+      <button class="btn" type="button" id="s-listo">Marcar listo para subir</button>
+      <button class="btn primario" type="button" id="s-publicar" hidden>Publicar (en seco)</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-cola">
+  <form method="dialog">
+    <h2>Listos para subir</h2>
+    <ul class="cola" id="cola-lista"></ul>
+    <div class="fila-botones"><button class="btn" type="submit">Cerrar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-ajustes">
+  <form method="dialog" id="form-ajustes">
+    <h2>Ajustes de esta PC</h2>
+    <p class="sub">Se guardan solo en esta computadora. No se comparten con nadie.</p>
+    <label>Python <input type="text" id="a-python" placeholder="python"></label>
+    <label>Ruta de motor.py <input type="text" id="a-motor" placeholder="C:\Users\tu-usuario\ytpro\command-center\motor\motor.py"></label>
+    <label>Carpeta de canal-historias-bloques <input type="text" id="a-raiz" placeholder="C:\Users\tu-usuario\canal-historias-bloques"></label>
+    <label>Carpetas de entrada (una por línea) <textarea id="a-entradas" placeholder="G:\Mi unidad\Command Center\entrada"></textarea></label>
+    <pre class="salida" id="a-salida" hidden></pre>
+    <p class="error-form" id="a-error" hidden></p>
+    <div class="fila-botones">
+      <button class="btn izq" type="button" id="a-cerrar">Cerrar</button>
+      <button class="btn" type="button" id="a-probar">Probar</button>
+      <button class="btn primario" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<input type="file" id="in-video" accept="video/mp4" hidden>
+
 <script type="module">
-import { PLATAFORMAS, NOMBRE_PLATAFORMA, claveDoc, plataformasActivas, capacidades } from './lib/modelo.js';
+import { PLATAFORMAS, NOMBRE_PLATAFORMA, claveDoc, plataformasActivas, capacidades, fusionarVideo, puedeMarcarListo, puedePublicar } from './lib/modelo.js';
+import { ejecutarMotor, leerAjustes, guardarAjustes } from './lib/puente.js';
 import { metricasDemo, metricasVideoDemo } from './lib/demo.js';
 
 const $ = id => document.getElementById(id);
@@ -300,7 +374,7 @@ function render() {
   const listos = S.videos.filter(v => v.estado === 'listo').length;
   $('btn-cola').hidden = listos === 0; $('txt-cola').textContent = String(listos);
   const c = caps();
-  $('btn-sincronizar').hidden = !c.sincronizar; $('btn-agregar').hidden = !c.agregar; $('btn-ajustes').hidden = !c.sincronizar;
+  $('btn-sincronizar').hidden = !c.sincronizar; $('btn-agregar').hidden = !c.agregar; $('txt-whatsapp').hidden = !c.agregar; $('btn-ajustes').hidden = !c.sincronizar;
   if (!S.cargado.canales) return;
   if (!S.canales.some(x => !x.archivado) && S.canalSel !== '__sin__') {
     $('franja-demo').hidden = true;
@@ -308,6 +382,7 @@ function render() {
       'Agrega el primero con "+ Agregar canal": su nombre, el idioma y en qué plataformas publica.'));
     return;
   }
+  if (S.canalSel === '__sin__' && !videosDe('__sin__').length) S.canalSel = null;
   if (!S.canalSel || (S.canalSel !== '__sin__' && !canalActual())) S.canalSel = S.canales.filter(x => !x.archivado).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99))[0]?.id;
   const canal = canalActual();
   const demo = enDemo(canal);
@@ -365,6 +440,202 @@ $('c-archivar').onclick = async () => {
   try { await guardarCanal({ archivado: true }); S.canalSel = null; $('dlg-canal').close(); render(); }
   catch (err) { $('c-error').textContent = 'No se pudo archivar: ' + (err.code || err.message); $('c-error').hidden = false; }
 };
+
+// ---------- motor (solo en la PC del dueño) ----------
+S.rutas = {}; // docId → ruta en esta PC; nunca va a la db
+async function ajustesMotor() {
+  const a = await leerAjustes(S.desktop);
+  if (!a.motor) throw { codigo: 'sin_ajustes', mensaje: 'Primero indica dónde está motor.py en "Ajustes de esta PC".' };
+  return a;
+}
+function textoError(e) {
+  if (e?.codigo === 'no_arranco') return 'No encontré Python en esta PC. Revisa el campo "Python" en Ajustes (prueba con "py").';
+  return (e?.mensaje || e?.message || String(e)) + (e?.codigo ? ` (${e.codigo})` : '');
+}
+const sinDoc = v => { const { _doc, ...resto } = v; return resto; };
+
+async function sincronizar() {
+  const btn = $('btn-sincronizar'); btn.disabled = true; btn.textContent = 'Sincronizando…';
+  const avisos = [];
+  try {
+    const a = await ajustesMotor();
+    const r = await ejecutarMotor(S.desktop, a, 'escanear', null, ev => { if (ev.tipo === 'aviso') avisos.push(ev.mensaje); });
+    const ahora = new Date().toISOString();
+    let nuevos = 0, cambiados = 0;
+    for (const esc of r.videos) {
+      const id = claveDoc(esc.clave);
+      S.rutas[id] = esc.ruta;
+      if (esc.aviso) avisos.push(`${esc.nombre}: ${esc.aviso}`);
+      const previo = S.videos.find(v => v._doc === id);
+      const fusion = fusionarVideo(previo ? sinDoc(previo) : null, esc, S.canales, S.yo, ahora);
+      if (previo && JSON.stringify(previo.archivo) === JSON.stringify(fusion.archivo) && previo.canalId === fusion.canalId) continue;
+      await S.db.doc('videos/' + id).set(fusion);
+      previo ? cambiados++ : nuevos++;
+    }
+    avisoPc(`Sincronizado: ${r.videos.length} video(s) en tus carpetas, ${nuevos} nuevo(s), ${cambiados} actualizado(s).` + (avisos.length ? ' Avisos: ' + avisos.join(' · ') : ''));
+  } catch (e) {
+    avisoPc('No pude sincronizar: ' + textoError(e));
+    if (e?.codigo === 'sin_ajustes') abrirAjustes();
+  } finally { btn.disabled = false; btn.textContent = 'Sincronizar videos'; }
+}
+
+// ---------- agregar video (WhatsApp o archivo suelto) ----------
+async function agregarVideo(archivo) {
+  try {
+    const a = await ajustesMotor();
+    const cfg = await ejecutarMotor(S.desktop, a, 'config');
+    const carpeta = (cfg.carpetas_entrada || [])[0];
+    if (!carpeta) { avisoPc('Primero pon una carpeta de entrada en "Ajustes de esta PC".'); abrirAjustes(); return; }
+    const base = archivo.name.replace(/\.mp4$/i, '').replace(/[\\/:*?"<>|]/g, '_');
+    let destino = `${carpeta}/${base}.mp4`, i = 2;
+    while (await S.desktop.fs.exists(destino)) destino = `${carpeta}/${base} (${i++}).mp4`;
+    avisoPc(`Copiando ${archivo.name}…`);
+    await S.desktop.fs.writeFile(destino, new Uint8Array(await archivo.arrayBuffer()));
+    await sincronizar();
+  } catch (e) { avisoPc('No pude agregar el video: ' + textoError(e)); }
+}
+
+// ---------- ajustes de esta PC ----------
+async function abrirAjustes() {
+  $('a-error').hidden = true; $('a-salida').hidden = true;
+  const a = await leerAjustes(S.desktop);
+  $('a-python').value = a.python; $('a-motor').value = a.motor;
+  $('a-raiz').value = ''; $('a-entradas').value = '';
+  $('dlg-ajustes').showModal();
+  if (a.motor) {
+    try { const cfg = await ejecutarMotor(S.desktop, a, 'config'); $('a-raiz').value = cfg.raiz_pipeline || ''; $('a-entradas').value = (cfg.carpetas_entrada || []).join('\n'); }
+    catch (e) { $('a-error').textContent = 'El motor no respondió: ' + textoError(e); $('a-error').hidden = false; }
+  }
+}
+async function guardarAjustesPc() {
+  const a = await guardarAjustes(S.desktop, { python: $('a-python').value.trim() || 'python', motor: $('a-motor').value.trim() });
+  if (!a.motor) throw { mensaje: 'Falta la ruta de motor.py.' };
+  return ejecutarMotor(S.desktop, a, 'config', { raiz_pipeline: $('a-raiz').value.trim() || null,
+    carpetas_entrada: $('a-entradas').value.split('\n').map(x => x.trim()).filter(Boolean) });
+}
+$('form-ajustes').addEventListener('submit', async e => {
+  e.preventDefault();
+  try { await guardarAjustesPc(); $('dlg-ajustes').close(); avisoPc('Ajustes guardados en esta PC.'); }
+  catch (err) { $('a-error').textContent = 'No se guardó: ' + textoError(err); $('a-error').hidden = false; }
+});
+$('a-probar').onclick = async () => {
+  const out = $('a-salida'); out.hidden = false; out.textContent = 'Probando…'; $('a-error').hidden = true;
+  try { await guardarAjustesPc(); const v = await ejecutarMotor(S.desktop, await leerAjustes(S.desktop), 'version'); out.textContent = `Motor ${v.version} con Python ${v.python}. Todo bien.`; }
+  catch (err) { out.textContent = 'Falló: ' + textoError(err); }
+};
+$('a-cerrar').onclick = () => $('dlg-ajustes').close();
+
+// ---------- subir: textos por plataforma, marcar listo, publicar en seco ----------
+const SUBIR = { id: null, video: null, plat: null, ocupado: false };
+const canalDe = v => S.canales.find(c => c.id === v?.canalId) || null;
+function tagsDe(texto) { return String(texto).split(/[\s,]+/).map(t => t.trim()).filter(Boolean).map(t => t.startsWith('#') ? t : '#' + t); }
+function leerPanel() {
+  const t = SUBIR.video?.textos?.[SUBIR.plat]; if (!t) return;
+  t.activo = $('s-activo').checked; t.titulo = $('s-titulo').value; t.descripcion = $('s-descripcion').value; t.hashtags = tagsDe($('s-hashtags').value);
+}
+function pintarSubir() {
+  const v = SUBIR.video, canal = canalDe(v);
+  const plats = canal ? PLATAFORMAS.filter(p => (canal.plataformas || []).includes(p)) : [];
+  if (!plats.includes(SUBIR.plat)) SUBIR.plat = plats[0] || null;
+  $('s-canal').value = v.canalId && canal ? v.canalId : '';
+  const a = v.archivo || {};
+  $('s-aviso').hidden = !a.baja_resolucion && canal;
+  $('s-aviso').textContent = !canal ? 'Elige el canal de este video para ver sus plataformas.' : `Ojo: este video es de ${a.ancho}×${a.alto}, menos que 1080×1920.`;
+  $('s-pestanas').replaceChildren(...plats.map(p => el('button', { type: 'button', role: 'tab', 'aria-selected': String(p === SUBIR.plat), style: `--plat:${COLOR[p]}`,
+    onclick: () => { leerPanel(); SUBIR.plat = p; pintarSubir(); } }, NOMBRE_PLATAFORMA[p], v.textos[p].activo ? null : el('span', { class: 'off', text: ' (apagada)' }))));
+  $('s-panel').hidden = !SUBIR.plat;
+  if (SUBIR.plat) { const t = v.textos[SUBIR.plat]; $('s-activo').checked = !!t.activo; $('s-titulo').value = t.titulo || ''; $('s-descripcion').value = t.descripcion || ''; $('s-hashtags').value = (t.hashtags || []).join(' '); }
+  $('s-estado').textContent = 'Estado: ' + (ESTADO_TXT[v.estado] || v.estado) + (canal ? ' · se publicaría en ' + (plataformasActivas(v, canal).map(p => NOMBRE_PLATAFORMA[p]).join(', ') || 'ninguna plataforma') : '');
+  const c = caps();
+  $('s-listo').hidden = !['borrador', 'error'].includes(v.estado);
+  $('s-listo').disabled = SUBIR.ocupado || !puedeMarcarListo(v, canal);
+  $('s-listo').title = puedeMarcarListo(v, canal) ? '' : 'Cada plataforma activa necesita un título.';
+  $('s-publicar').hidden = !c.publicar || !puedePublicar(v);
+  $('s-publicar').disabled = SUBIR.ocupado;
+  $('s-guardar').disabled = SUBIR.ocupado;
+}
+function abrirSubir(canal, docId) {
+  const lista = (docId ? S.videos : videosDe(canal ? canal.id : '__sin__'));
+  const opciones = lista.filter(v => !docId || v._doc === docId);
+  $('s-error').hidden = true; $('s-avance').hidden = true; $('s-avance').replaceChildren();
+  $('s-vacio').hidden = opciones.length > 0; $('s-cuerpo').hidden = opciones.length === 0;
+  $('s-vacio').textContent = caps().sincronizar ? 'No hay videos en este canal. Usa "Sincronizar videos" o "Agregar video".' : 'Todavía no hay videos en este canal. Aparecen cuando el dueño sincroniza desde su PC.';
+  $('s-guardar').hidden = $('s-listo').hidden = !opciones.length; $('s-publicar').hidden = true;
+  $('s-canal').replaceChildren(el('option', { value: '', text: 'Sin canal' }), ...S.canales.filter(c => !c.archivado).map(c => el('option', { value: c.id, text: c.nombre })));
+  $('s-video').replaceChildren(...opciones.map(v => el('option', { value: v._doc, text: tituloDe(v) })));
+  if (opciones.length) cargarVideo(docId || opciones[0]._doc);
+  $('dlg-subir').showModal();
+}
+function cargarVideo(id) {
+  const v = S.videos.find(x => x._doc === id); if (!v) return;
+  SUBIR.id = id; SUBIR.video = structuredClone(sinDoc(v)); SUBIR.plat = null;
+  $('s-video').value = id; pintarSubir();
+}
+$('s-video').onchange = () => { leerPanel(); cargarVideo($('s-video').value); };
+$('s-canal').onchange = () => {
+  leerPanel();
+  const canal = S.canales.find(c => c.id === $('s-canal').value);
+  SUBIR.video.canalId = canal ? canal.id : null;
+  for (const p of PLATAFORMAS) SUBIR.video.textos[p].activo = !!canal && (canal.plataformas || []).includes(p);
+  pintarSubir();
+};
+async function guardarVideo(cambios = {}) {
+  leerPanel();
+  Object.assign(SUBIR.video, cambios, { actualizadoPor: S.yo, actualizadoEn: new Date().toISOString() });
+  await S.db.doc('videos/' + SUBIR.id).set(SUBIR.video);
+}
+function errorSubir(e) { $('s-error').textContent = textoError(e); $('s-error').hidden = false; }
+$('s-guardar').onclick = async () => { try { await guardarVideo(); $('s-error').hidden = true; $('s-estado').textContent = 'Textos guardados.'; } catch (e) { errorSubir(e); } };
+$('s-listo').onclick = async () => {
+  leerPanel();
+  if (!puedeMarcarListo(SUBIR.video, canalDe(SUBIR.video))) return errorSubir({ mensaje: 'Cada plataforma activa necesita un título.' });
+  try { await guardarVideo({ estado: 'listo' }); pintarSubir(); } catch (e) { errorSubir(e); }
+};
+$('s-publicar').onclick = async () => {
+  const v = SUBIR.video, canal = canalDe(v), plats = plataformasActivas(v, canal);
+  const lista = $('s-avance'); lista.hidden = false; lista.replaceChildren();
+  SUBIR.ocupado = true; pintarSubir(); $('s-error').hidden = true;
+  try {
+    const a = await ajustesMotor();
+    if (!S.rutas[SUBIR.id]) { avisoPc('Buscando el archivo en tus carpetas…'); await sincronizar(); }
+    const ruta = S.rutas[SUBIR.id];
+    if (!ruta) throw { mensaje: 'No encontré este video en tus carpetas de esta PC. ¿Lo moviste o lo borraste?' };
+    await guardarVideo({ estado: 'publicando' });
+    let fallos = 0;
+    for (const p of plats) {
+      const li = el('li', { text: NOMBRE_PLATAFORMA[p] + ': empezando…' }); lista.append(li);
+      try {
+        const t = v.textos[p];
+        const r = await ejecutarMotor(S.desktop, a, 'publicar', { ruta, plataforma: p, seco: true, texto: { titulo: t.titulo, descripcion: t.descripcion, hashtags: t.hashtags } },
+          ev => { if (ev.tipo === 'progreso') li.textContent = `${NOMBRE_PLATAFORMA[p]}: ${ev.pct}% · ${ev.mensaje}`; });
+        v.publicaciones = { ...(v.publicaciones || {}), [p]: { estado: r.estado, idExterno: r.id_externo, url: r.url, cuando: new Date().toISOString(), error: null } };
+        li.textContent = `${NOMBRE_PLATAFORMA[p]}: listo (${r.estado === 'seco' ? 'en seco, no se publicó' : r.estado})`;
+      } catch (e) {
+        fallos++;
+        v.publicaciones = { ...(v.publicaciones || {}), [p]: { estado: 'error', idExterno: null, url: null, cuando: new Date().toISOString(), error: textoError(e) } };
+        li.textContent = `${NOMBRE_PLATAFORMA[p]}: falló · ${textoError(e)}`;
+      }
+    }
+    await guardarVideo({ estado: fallos ? 'error' : 'publicado', publicaciones: v.publicaciones });
+  } catch (e) {
+    errorSubir(e);
+    if (SUBIR.video.estado === 'publicando') await guardarVideo({ estado: 'error' }).catch(() => {});
+  } finally { SUBIR.ocupado = false; pintarSubir(); }
+};
+$('s-cerrar').onclick = () => $('dlg-subir').close();
+window.CCsubir = canal => abrirSubir(canal);
+
+// ---------- cola ----------
+$('btn-cola').onclick = () => {
+  const listos = S.videos.filter(v => v.estado === 'listo');
+  $('cola-lista').replaceChildren(...listos.map(v => el('li', {}, el('span', {}, el('strong', { text: tituloDe(v) }), el('br'), el('span', { class: 'sub', text: canalDe(v)?.nombre || 'Sin canal' })),
+    el('button', { class: 'btn', type: 'button', text: 'Abrir', onclick: () => { $('dlg-cola').close(); abrirSubir(null, v._doc); } }))));
+  $('dlg-cola').showModal();
+};
+$('btn-sincronizar').onclick = sincronizar;
+$('btn-ajustes').onclick = abrirAjustes;
+$('btn-agregar').onclick = () => $('in-video').click();
+$('in-video').onchange = () => { const f = $('in-video').files[0]; $('in-video').value = ''; if (f) agregarVideo(f); };
 
 // ---------- arranque ----------
 async function iniciar() {
