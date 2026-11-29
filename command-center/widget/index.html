@@ -1,0 +1,404 @@
+<title>Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sala de control. Barra de canales a la izquierda (chips arriba en teléfono); a la derecha, el canal elegido:
+   cuentas por plataforma, luego la tabla de videos con una columna por plataforma, luego el detalle. */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --surface-2:#e5e9f0; --fg:#141b26; --muted:#586477; --line:#d4dae3;
+  --accent:#e2611b; --accent-ink:#ffffff; --focus:#2b5fd9;
+  --ok:#1b8a4c; --warn:#a8670a; --bad:#c33b3b; --demo-bg:#fff1d6; --demo-fg:#6b4300;
+  --yt:#e52d27; --tt:#0f9aa0; --ig:#c13584; --fb:#1f6fe0;
+  --display:"Archivo","Arial Black","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f141c; --surface:#171e29; --surface-2:#202a37; --fg:#e7ecf3; --muted:#9aa6b8; --line:#2b3645;
+  --accent:#ff8a4a; --accent-ink:#1a0f06; --focus:#86a8ff; --ok:#52c487; --warn:#f0b04a; --bad:#ff7d7d; --demo-bg:#3a2a0c; --demo-fg:#ffd889;
+  --yt:#ff5a52; --tt:#3fd0d4; --ig:#ef6db6; --fb:#6ea6ff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --surface:#171e29; --surface-2:#202a37; --fg:#e7ecf3; --muted:#9aa6b8; --line:#2b3645;
+  --accent:#ff8a4a; --accent-ink:#1a0f06; --focus:#86a8ff; --ok:#52c487; --warn:#f0b04a; --bad:#ff7d7d; --demo-bg:#3a2a0c; --demo-fg:#ffd889;
+  --yt:#ff5a52; --tt:#3fd0d4; --ig:#ef6db6; --fb:#6ea6ff; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--body)}
+.app{max-width:1280px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:14px}
+header.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px}
+.marca i{width:26px;height:26px;background:var(--accent);box-shadow:inset -6px -6px 0 rgba(0,0,0,.2),inset 4px 4px 0 rgba(255,255,255,.25);flex:none}
+h1{font:900 24px/1 var(--display);margin:0;text-transform:uppercase;letter-spacing:.01em}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 14px/1.2 var(--body);padding:8px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn.primario{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.chip-cola{font-weight:700;font-variant-numeric:tabular-nums}
+#franja-demo{background:var(--demo-bg);color:var(--demo-fg);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:900px){.cuerpo{grid-template-columns:230px minmax(0,1fr)}}
+aside.canales{display:flex;flex-direction:column;gap:6px;min-width:0}
+.etiqueta{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+#lista-canales{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto}
+@media (min-width:900px){#lista-canales{flex-direction:column;overflow:visible}}
+#lista-canales button{width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;color:var(--fg);font:600 14.5px/1.25 var(--body);cursor:pointer;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+#lista-canales button:hover{background:var(--surface-2)}
+#lista-canales button[aria-current="true"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(0,0,0,.06)}
+#lista-canales .idioma{color:var(--muted);font-weight:700;font-size:12px}
+#lista-canales .sin-canal{color:var(--warn)}
+#panel-canal{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cab-canal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cab-canal h2{font:800 26px/1.1 var(--display);margin:0;text-wrap:balance}
+.cab-canal .sub{color:var(--muted);font-size:14px}
+.cuentas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.cuenta{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0;border-top:3px solid var(--plat)}
+.cuenta .nom{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700}
+.estado-con{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.estado-con.si{color:var(--ok)}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;font-variant-numeric:tabular-nums}
+.cifras b{display:block;font:800 18px/1.1 var(--display)}
+.cifras span{font-size:12px;color:var(--muted)}
+.cuenta svg{width:100%;height:36px;display:block}
+.tabla-caja{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr[aria-selected="true"]{background:var(--surface-2)}
+td.titulo{white-space:normal;min-width:200px;font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.pill.listo{color:var(--accent)} .pill.publicado{color:var(--ok)} .pill.error{color:var(--bad)} .pill.publicando{color:var(--focus)}
+.punto{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--plat);margin-right:6px;vertical-align:0}
+#detalle-video{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#detalle-video h3{font:800 19px/1.2 var(--display);margin:0;text-wrap:balance}
+.aviso{color:var(--warn);font-weight:600}
+.meta{color:var(--muted);font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.vacio{background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--muted)}
+.vacio strong{color:var(--fg)}
+.estado-carga{color:var(--muted)}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);padding:0;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 32px)}
+dialog::backdrop{background:rgba(10,14,20,.45)}
+dialog form{display:flex;flex-direction:column;gap:12px;padding:18px}
+dialog h2{font:800 20px/1.2 var(--display);margin:0}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+input[type=text],textarea,select{font:15px/1.4 var(--body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+textarea{min-height:80px;resize:vertical}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+fieldset label{flex-direction:row;align-items:center;font-weight:500}
+legend{font-weight:600;font-size:14px;padding:0 4px}
+.fila-botones{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.fila-botones .izq{margin-right:auto}
+.error-form{color:var(--bad);font-weight:600;margin:0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="marca"><i aria-hidden="true"></i><h1>Command Center</h1></div>
+    <div class="acciones">
+      <button class="btn" id="btn-cola" hidden><span class="chip-cola" id="txt-cola">0</span> listos para subir</button>
+      <button class="btn" id="btn-sincronizar" hidden>Sincronizar videos</button>
+      <button class="btn" id="btn-agregar" hidden>Agregar video</button>
+      <button class="btn" id="btn-ajustes" hidden>Ajustes de esta PC</button>
+      <button class="btn" id="btn-activar" hidden>Activar en esta PC</button>
+    </div>
+  </header>
+  <p id="franja-demo" hidden>DEMO: estos números son de ejemplo, no de tus cuentas. Se cambian por los reales cuando conectes cada cuenta.</p>
+  <p id="txt-pc" class="aviso" hidden></p>
+
+  <div class="cuerpo">
+    <aside class="canales" aria-label="Canales">
+      <span class="etiqueta">Canales</span>
+      <ul id="lista-canales"></ul>
+      <button class="btn" id="btn-nuevo-canal">+ Agregar canal</button>
+    </aside>
+
+    <main id="panel-canal">
+      <p class="estado-carga" id="txt-carga">Cargando canales…</p>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg-canal">
+  <form method="dialog" id="form-canal">
+    <h2 id="dlg-canal-titulo">Agregar canal</h2>
+    <label>Nombre <input type="text" id="c-nombre" required maxlength="60" placeholder="Historia ES"></label>
+    <label>Idioma
+      <select id="c-idioma"><option value="es">Español</option><option value="en">Inglés</option></select>
+    </label>
+    <label>Prefijos de los guiones <input type="text" id="c-prefijos" placeholder="historia, rayo"></label>
+    <fieldset id="c-plataformas"><legend>Plataformas de este canal</legend></fieldset>
+    <p class="error-form" id="c-error" hidden></p>
+    <div class="fila-botones">
+      <button class="btn izq" type="button" id="c-archivar" hidden>Archivar canal</button>
+      <button class="btn" type="button" id="c-cancelar">Cancelar</button>
+      <button class="btn primario" type="submit" id="c-guardar">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+import { PLATAFORMAS, NOMBRE_PLATAFORMA, claveDoc, plataformasActivas, capacidades } from './lib/modelo.js';
+import { metricasDemo, metricasVideoDemo } from './lib/demo.js';
+
+const $ = id => document.getElementById(id);
+const COLOR = { youtube: 'var(--yt)', tiktok: 'var(--tt)', instagram: 'var(--ig)', facebook: 'var(--fb)' };
+const ESTADO_TXT = { borrador: 'Borrador', listo: 'Listo para subir', publicando: 'Publicando', publicado: 'Publicado', error: 'Error' };
+const num = n => n == null ? '—' : n >= 10000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + ' k' : n.toLocaleString('es-MX');
+
+function el(tag, props = {}, ...hijos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+    else if (k === 'style') e.setAttribute('style', v); else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const h of hijos.flat()) if (h != null) e.append(h instanceof Node ? h : document.createTextNode(String(h)));
+  return e;
+}
+const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
+
+// ---------- estado ----------
+const S = {
+  db: null, user: null, desktop: null, yo: null, esDueno: false, tieneDesktop: false,
+  canales: [], conexiones: {}, videos: [], metricasCuenta: {}, cargado: { canales: false, videos: false },
+  canalSel: null, videoSel: null,
+};
+window.CC = S; // ayuda para depurar desde la consola
+const caps = () => capacidades({ tieneDesktop: S.tieneDesktop, esDueno: S.esDueno });
+const canalActual = () => S.canalSel === '__sin__' ? null : S.canales.find(c => c.id === S.canalSel) || null;
+const conectada = (canalId, p) => S.conexiones[canalId]?.[p]?.estado === 'conectada';
+const enDemo = canal => !!canal && !(canal.plataformas || []).some(p => conectada(canal.id, p));
+
+// ---------- dibujo ----------
+function sparkline(serie, color) {
+  const w = 200, h = 36, max = Math.max(1, ...serie.map(d => d.vistas));
+  const pts = serie.map((d, i) => [i / Math.max(1, serie.length - 1) * (w - 4) + 2, h - 3 - (d.vistas / max) * (h - 8)]);
+  const s = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'none', role: 'img', 'aria-label': 'Vistas de los últimos 28 días' });
+  s.append(svgEl('path', { d: `M2,${h - 2} ` + pts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ') + ` L${w - 2},${h - 2} Z`, fill: color, 'fill-opacity': '0.14', stroke: 'none' }));
+  s.append(svgEl('polyline', { points: pts.map(p => p.map(n => n.toFixed(1)).join(',')).join(' '), fill: 'none', stroke: color, 'stroke-width': '1.8', 'vector-effect': 'non-scaling-stroke' }));
+  const u = pts[pts.length - 1];
+  if (u) s.append(svgEl('circle', { cx: u[0], cy: u[1], r: 2.6, fill: color }));
+  return s;
+}
+
+function renderCanales() {
+  const ul = $('lista-canales');
+  const visibles = S.canales.filter(c => !c.archivado).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99));
+  const sinCanal = S.videos.filter(v => !v.canalId || !S.canales.some(c => c.id === v.canalId && !c.archivado));
+  const items = [];
+  if (sinCanal.length) items.push(el('li', {}, el('button', { 'aria-current': String(S.canalSel === '__sin__'), onclick: () => elegirCanal('__sin__') },
+    el('span', { class: 'sin-canal', text: 'Sin canal' }), el('span', { class: 'idioma', text: String(sinCanal.length) }))));
+  for (const c of visibles) items.push(el('li', {}, el('button', { 'aria-current': String(S.canalSel === c.id), onclick: () => elegirCanal(c.id) },
+    el('span', { text: c.nombre }), el('span', { class: 'idioma', text: String(c.idioma || '').toUpperCase() }))));
+  ul.replaceChildren(...items);
+}
+
+function elegirCanal(id) { S.canalSel = id; S.videoSel = null; render(); }
+
+function tarjetaCuenta(canal, p) {
+  const si = conectada(canal.id, p);
+  const real = S.metricasCuenta[canal.id + '__' + p];
+  const m = si ? (real || { seguidores: null, vistas7: null, vistas28: null, serie: [] }) : metricasDemo(canal.id, p);
+  const hijos = [
+    el('div', { class: 'nom' }, el('span', {}, el('span', { class: 'punto', style: `--plat:${COLOR[p]}` }), NOMBRE_PLATAFORMA[p]),
+      el('span', { class: 'estado-con' + (si ? ' si' : ''), text: si ? 'Conectada' : 'Sin conectar' })),
+  ];
+  if (si && S.conexiones[canal.id][p].cuenta) hijos.push(el('span', { class: 'sub', text: S.conexiones[canal.id][p].cuenta }));
+  hijos.push(el('div', { class: 'cifras' },
+    el('div', {}, el('b', { text: num(m.seguidores) }), el('span', { text: 'seguidores' })),
+    el('div', {}, el('b', { text: num(m.vistas7) }), el('span', { text: 'vistas 7 d' })),
+    el('div', {}, el('b', { text: num(m.vistas28) }), el('span', { text: 'vistas 28 d' }))));
+  if (m.serie?.length) hijos.push(sparkline(m.serie, COLOR[p]));
+  if (!si && caps().conectar) hijos.push(el('button', { class: 'btn', text: 'Conectar', onclick: () => avisoPc(`Conectar ${NOMBRE_PLATAFORMA[p]} llega en el siguiente plan (por ahora el panel solo publica en seco).`) }));
+  return el('div', { class: 'cuenta', style: `--plat:${COLOR[p]}` }, ...hijos);
+}
+
+function videosDe(canalId) {
+  const lista = canalId === '__sin__'
+    ? S.videos.filter(v => !v.canalId || !S.canales.some(c => c.id === v.canalId && !c.archivado))
+    : S.videos.filter(v => v.canalId === canalId);
+  return lista.sort((a, b) => String(b.archivo?.modificado || '').localeCompare(String(a.archivo?.modificado || '')));
+}
+
+const EJEMPLOS = [
+  { _id: 'demo-1', _demo: true, estado: 'publicado', tituloBase: 'Ejemplo: el microondas nació de un chocolate', archivo: { duracion_s: 56, ancho: 1080, alto: 1920 } },
+  { _id: 'demo-2', _demo: true, estado: 'listo', tituloBase: 'Ejemplo: cayó 5,500 metros sin paracaídas', archivo: { duracion_s: 58, ancho: 1080, alto: 1920 } },
+  { _id: 'demo-3', _demo: true, estado: 'borrador', tituloBase: 'Ejemplo: la guerra de los emús', archivo: { duracion_s: 54, ancho: 1080, alto: 1920 } },
+];
+const tituloDe = v => (v.textos?.youtube?.titulo || v.tituloBase || v.archivo?.nombre || 'Sin título');
+const idDe = v => v._id || v._doc || claveDoc(v.clave);
+
+function vistasVideo(v, canal, p, demo) {
+  if (demo) return metricasVideoDemo(idDe(v), p).vistas;
+  return v.metricas?.[p]?.vistas ?? null;
+}
+
+function tablaVideos(canal, demo) {
+  let lista = videosDe(canal ? canal.id : '__sin__');
+  const ejemplos = demo && lista.length === 0;
+  if (ejemplos) lista = EJEMPLOS;
+  if (!lista.length) return el('div', { class: 'vacio' }, el('strong', { text: 'Todavía no hay videos en este canal. ' }),
+    caps().sincronizar ? 'Usa "Sincronizar videos" para traer los de tu carpeta salida/ y la de entrada.' : 'Aparecen aquí cuando el dueño sincroniza los videos desde su PC.');
+  const plats = canal ? PLATAFORMAS.filter(p => (canal.plataformas || []).includes(p)) : [];
+  const thead = el('thead', {}, el('tr', {}, el('th', { text: 'Video' }), el('th', { text: 'Estado' }),
+    ...plats.map(p => el('th', { class: 'num' }, el('span', { class: 'punto', style: `--plat:${COLOR[p]}` }), NOMBRE_PLATAFORMA[p]))));
+  const filas = lista.map(v => {
+    const id = idDe(v);
+    return el('tr', { 'aria-selected': String(S.videoSel === id), tabindex: '0', onclick: () => { S.videoSel = id; render(); },
+      onkeydown: e => { if (e.key === 'Enter') { S.videoSel = id; render(); } } },
+      el('td', { class: 'titulo', text: tituloDe(v) }),
+      el('td', {}, el('span', { class: 'pill ' + v.estado, text: ESTADO_TXT[v.estado] || v.estado })),
+      ...plats.map(p => {
+        const activa = v._demo || plataformasActivas(v, canal).includes(p);
+        return el('td', { class: 'num', text: activa ? num(vistasVideo(v, canal, p, demo)) : '—' });
+      }));
+  });
+  return el('div', { class: 'tabla-caja' }, el('table', {}, thead, el('tbody', {}, ...filas)));
+}
+
+function detalleVideo(canal, demo) {
+  const lista = demo && videosDe(canal ? canal.id : '__sin__').length === 0 ? EJEMPLOS : videosDe(canal ? canal.id : '__sin__');
+  const v = lista.find(x => idDe(x) === S.videoSel);
+  if (!v) return null;
+  const a = v.archivo || {};
+  const plats = canal ? PLATAFORMAS.filter(p => (canal.plataformas || []).includes(p)) : [];
+  const hijos = [el('h3', { text: tituloDe(v) }), el('div', { class: 'meta' },
+    a.nombre ? el('span', { text: a.nombre }) : null,
+    a.duracion_s ? el('span', { text: Math.round(a.duracion_s) + ' s' }) : null,
+    a.ancho ? el('span', { text: a.ancho + '×' + a.alto }) : null,
+    a.origen ? el('span', { text: a.origen === 'entrada' ? 'Carpeta de entrada' : 'Pipeline (salida/)' }) : null)];
+  if (a.baja_resolucion) hijos.push(el('p', { class: 'aviso', text: `Este video es de ${a.ancho}×${a.alto}, menos que 1080×1920. Si llegó por WhatsApp, pide que lo manden como documento.` }));
+  if (plats.length) {
+    const cifras = plats.map(p => ({ p, m: demo ? metricasVideoDemo(idDe(v), p) : (v.metricas?.[p] || {}) }));
+    const max = Math.max(1, ...cifras.map(c => c.m.vistas || 0));
+    const w = 320, fila = 26, h = cifras.length * fila + 4;
+    const s = svgEl('svg', { viewBox: `0 0 ${w} ${h}`, width: w * 1.25, style: 'max-width:100%;height:auto', role: 'img', 'aria-label': 'Vistas por plataforma' });
+    cifras.forEach(({ p, m }, i) => {
+      const y = i * fila + 4, largo = ((m.vistas || 0) / max) * (w - 150);
+      const t = svgEl('text', { x: 0, y: y + 14, fill: 'var(--fg)', 'font-size': '12', 'font-family': 'Figtree, sans-serif' }); t.textContent = NOMBRE_PLATAFORMA[p];
+      const t2 = svgEl('text', { x: 82 + largo + 6, y: y + 14, fill: 'var(--muted)', 'font-size': '12', 'font-family': 'Figtree, sans-serif' }); t2.textContent = num(m.vistas ?? null);
+      s.append(t, svgEl('rect', { x: 82, y: y + 3, width: Math.max(1, largo), height: 14, rx: 2, fill: COLOR[p] }), t2);
+    });
+    hijos.push(s);
+    hijos.push(el('div', { class: 'meta' }, ...cifras.map(({ p, m }) => el('span', {},
+      NOMBRE_PLATAFORMA[p] + ': ' + num(m.likes ?? null) + ' likes · ' + num(m.comentarios ?? null) + ' coment. · ' + (m.pctVisto != null ? m.pctVisto + '% visto' : '— visto')))));
+  }
+  const pubs = Object.entries(v.publicaciones || {});
+  if (pubs.length) hijos.push(el('div', { class: 'meta' }, ...pubs.map(([p, x]) => el('span', { text: `${NOMBRE_PLATAFORMA[p] || p}: ${x.estado}${x.error ? ' (' + x.error + ')' : ''}` }))));
+  return el('section', { id: 'detalle-video', 'aria-label': 'Detalle del video' }, ...hijos);
+}
+
+function render() {
+  renderCanales();
+  const panel = $('panel-canal');
+  const listos = S.videos.filter(v => v.estado === 'listo').length;
+  $('btn-cola').hidden = listos === 0; $('txt-cola').textContent = String(listos);
+  const c = caps();
+  $('btn-sincronizar').hidden = !c.sincronizar; $('btn-agregar').hidden = !c.agregar; $('btn-ajustes').hidden = !c.sincronizar;
+  if (!S.cargado.canales) return;
+  if (!S.canales.some(x => !x.archivado) && S.canalSel !== '__sin__') {
+    $('franja-demo').hidden = true;
+    panel.replaceChildren(el('div', { class: 'vacio' }, el('strong', { text: 'Aún no hay canales. ' }),
+      'Agrega el primero con "+ Agregar canal": su nombre, el idioma y en qué plataformas publica.'));
+    return;
+  }
+  if (!S.canalSel || (S.canalSel !== '__sin__' && !canalActual())) S.canalSel = S.canales.filter(x => !x.archivado).sort((a, b) => (a.orden ?? 99) - (b.orden ?? 99))[0]?.id;
+  const canal = canalActual();
+  const demo = enDemo(canal);
+  $('franja-demo').hidden = !demo;
+  const cab = el('div', { class: 'cab-canal' },
+    el('div', {}, el('h2', { text: canal ? canal.nombre : 'Videos sin canal' }),
+      el('div', { class: 'sub', text: canal ? `${canal.idioma === 'en' ? 'Inglés' : 'Español'} · ${(canal.plataformas || []).map(p => NOMBRE_PLATAFORMA[p]).join(', ') || 'sin plataformas'}` : 'Asígnales un canal al abrirlos en "Subir video".' })),
+    el('div', { class: 'acciones' },
+      canal ? el('button', { class: 'btn', text: 'Editar canal', onclick: () => abrirCanal(canal) }) : null,
+      el('button', { class: 'btn primario', id: 'btn-subir', text: 'Subir video', onclick: () => window.CCsubir?.(canal) })));
+  const partes = [cab];
+  if (canal && (canal.plataformas || []).length) partes.push(el('div', { class: 'cuentas' }, ...PLATAFORMAS.filter(p => canal.plataformas.includes(p)).map(p => tarjetaCuenta(canal, p))));
+  partes.push(el('span', { class: 'etiqueta', text: demo && videosDe(canal ? canal.id : '__sin__').length === 0 ? 'Últimos videos (ejemplos)' : 'Últimos videos' }));
+  partes.push(el('div', { id: 'tabla-videos' }, tablaVideos(canal, demo)));
+  const det = detalleVideo(canal, demo);
+  if (det) partes.push(det);
+  panel.replaceChildren(...partes);
+}
+
+function avisoPc(texto) { const p = $('txt-pc'); p.textContent = texto; p.hidden = !texto; }
+
+// ---------- formulario de canal ----------
+let canalEditando = null;
+for (const p of PLATAFORMAS) $('c-plataformas').append(el('label', {}, el('input', { type: 'checkbox', id: 'c-p-' + p, value: p }), NOMBRE_PLATAFORMA[p]));
+function abrirCanal(canal) {
+  canalEditando = canal || null;
+  $('dlg-canal-titulo').textContent = canal ? 'Editar canal' : 'Agregar canal';
+  $('c-nombre').value = canal?.nombre || ''; $('c-idioma').value = canal?.idioma || 'es';
+  $('c-prefijos').value = (canal?.prefijos || []).join(', ');
+  for (const p of PLATAFORMAS) $('c-p-' + p).checked = canal ? (canal.plataformas || []).includes(p) : true;
+  $('c-archivar').hidden = !canal; $('c-error').hidden = true;
+  $('dlg-canal').showModal();
+}
+const slug = t => String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'canal';
+async function guardarCanal(cambios) {
+  const id = canalEditando?.id || (() => { let b = slug(cambios.nombre), i = 2, x = b; while (S.canales.some(c => c.id === x)) x = b + '-' + i++; return x; })();
+  const datos = { ...(canalEditando ? Object.fromEntries(Object.entries(canalEditando).filter(([k]) => k !== 'id')) : { orden: S.canales.length + 1, archivado: false }), ...cambios };
+  await S.db.doc('canales/' + id).set(datos);
+  return id;
+}
+$('btn-nuevo-canal').onclick = () => abrirCanal(null);
+$('c-cancelar').onclick = () => $('dlg-canal').close();
+$('form-canal').addEventListener('submit', async e => {
+  e.preventDefault();
+  const nombre = $('c-nombre').value.trim();
+  if (!nombre) { $('c-error').textContent = 'Ponle un nombre al canal.'; $('c-error').hidden = false; return; }
+  try {
+    const id = await guardarCanal({ nombre, idioma: $('c-idioma').value,
+      prefijos: $('c-prefijos').value.split(',').map(s => s.trim()).filter(Boolean),
+      plataformas: PLATAFORMAS.filter(p => $('c-p-' + p).checked) });
+    S.canalSel = id; $('dlg-canal').close(); render();
+  } catch (err) { $('c-error').textContent = 'No se pudo guardar: ' + (err.code || err.message) + '. ¿Tienes permiso para editar?'; $('c-error').hidden = false; }
+});
+$('c-archivar').onclick = async () => {
+  try { await guardarCanal({ archivado: true }); S.canalSel = null; $('dlg-canal').close(); render(); }
+  catch (err) { $('c-error').textContent = 'No se pudo archivar: ' + (err.code || err.message); $('c-error').hidden = false; }
+};
+
+// ---------- arranque ----------
+async function iniciar() {
+  const [db, user, desktop] = await Promise.all(['db', 'user', 'desktop'].map(n => window.claude?.use?.(n) ?? null));
+  S.db = db; S.user = user; S.desktop = desktop;
+  if (!db) { $('txt-carga').textContent = 'No pude abrir los datos compartidos. Inicia sesión en Claude y vuelve a abrir el panel.'; return; }
+  S.esDueno = (await user?.isOwner?.()) ?? false;
+  S.yo = (await user?.id?.()) || 'desconocido';
+  if (desktop?.childProcess) {
+    const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
+    S.tieneDesktop = st === 'granted';
+    if (st === 'prompt' && S.esDueno) {
+      $('btn-activar').hidden = false;
+      $('btn-activar').onclick = async () => {
+        const r = await desktop.permissions.request(['full-access']).catch(() => ({}));
+        S.tieneDesktop = r['full-access'] === 'granted'; $('btn-activar').hidden = S.tieneDesktop; render(); window.CCalActivar?.();
+      };
+    } else if (st === 'denied') avisoPc('Le dijiste que no al acceso a esta PC: puedes ver todo, pero no publicar. Se cambia en el menú de permisos de la app.');
+  } else if (S.esDueno && (await desktop?.install?.state().catch(() => 'unavailable')) === 'available') {
+    $('btn-activar').hidden = false; $('btn-activar').textContent = 'Instalar como app';
+    $('btn-activar').onclick = () => desktop.install.request().catch(() => {});
+  }
+  const timer = setTimeout(() => { if (!S.cargado.canales) $('txt-carga').textContent = 'No pude cargar los datos en 10 segundos. Revisa tu conexión y vuelve a abrir el panel.'; }, 10000);
+  const fallo = e => { $('txt-carga').textContent = 'Error leyendo los datos: ' + (e?.code || e); };
+  db.collection('canales').onSnapshot(snap => { clearTimeout(timer); S.canales = snap.docs.map(d => ({ id: d.id, ...d.data() })); S.cargado.canales = true; render(); }, fallo);
+  db.collection('conexiones').onSnapshot(snap => { S.conexiones = Object.fromEntries(snap.docs.map(d => [d.id, d.data()])); render(); }, fallo);
+  db.collection('videos').onSnapshot(snap => { S.videos = snap.docs.map(d => ({ _doc: d.id, ...d.data() })); S.cargado.videos = true; render(); }, fallo);
+  db.collection('metricas_cuenta').onSnapshot(snap => {
+    const ultimo = {};
+    for (const d of snap.docs) { const [canal, p, fecha] = d.id.split('__'); const k = canal + '__' + p; if (!ultimo[k] || ultimo[k].fecha < fecha) ultimo[k] = { fecha, ...(d.data().valores || {}) }; }
+    S.metricasCuenta = ultimo; render();
+  }, fallo);
+  window.CCrender = render;
+  window.CClisto?.();
+}
+iniciar();
+</script>
