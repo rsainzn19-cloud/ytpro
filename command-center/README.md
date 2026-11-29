@@ -20,10 +20,10 @@ Los accesos a las redes (y en el plan 2, sus tokens) se quedan en la PC del due�
 
 1. Abre la **prueba técnica** en la app de escritorio de Claude y presiona "Instalar como app".
 2. En la app instalada, presiona "Probar Python". Debe salir `Python 3.x`.
-3. Comparte la prueba con SeveralStuds como **Contribuidor** (menú Compartir). Él presiona "Escribir en la db".
-4. Cierra y vuelve a abrir la app. "Probar Python" debe seguir funcionando.
+3. Comparte la prueba con SeveralStuds como **Editor** (menú Compartir). Como Contribuidor no sirve: alguien de fuera de tu organización con ese nivel solo puede ver. Él presiona "Escribir en la db" y debe aparecer su escritura en la lista.
+4. Cierra y vuelve a abrir la app. "Probar Python" debe seguir funcionando y el permiso debe seguir en `granted`.
 
-Si el paso 2 o el 4 falla, avísale a Claude: se cambia al plan B (una app local sin compartir).
+Si falla el paso 2, 3 o 4, avísale a Claude antes de seguir: cambia cómo se comparte el panel.
 
 ## 2. Instalar en tu PC
 
