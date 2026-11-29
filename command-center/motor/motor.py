@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I quita esta carpeta
 
 from cc import VERSION, config, escaneo  # noqa: E402
+from cc.conectores import PLATAFORMAS, obtener_conector  # noqa: E402
 from cc.protocolo import emitir  # noqa: E402
 
 
@@ -32,7 +33,23 @@ def cmd_escanear(_datos):
     return {"videos": escaneo.escanear(config.leer(), avisar=lambda m: emitir("aviso", mensaje=m))}
 
 
-COMANDOS = {"version": cmd_version, "config": cmd_config, "escanear": cmd_escanear}
+def cmd_publicar(datos):
+    plataforma = datos.get("plataforma")
+    if plataforma not in PLATAFORMAS:
+        raise ErrorMotor("plataforma_invalida", f"Plataforma desconocida: «{plataforma}».")
+    ruta = Path(str(datos.get("ruta") or ""))
+    if not ruta.is_file():
+        raise ErrorMotor("archivo_no_existe", f"No encuentro el video: {ruta}")
+    try:
+        conector = obtener_conector(plataforma, seco=bool(datos.get("seco")))
+    except NotImplementedError as e:
+        raise ErrorMotor("conector_no_disponible", f"Publicar de verdad en {plataforma} todavía no está hecho.") from e
+    texto = datos.get("texto") or {}
+    r = conector.publicar(ruta, texto, lambda pct, msg: emitir("progreso", pct=pct, mensaje=msg))
+    return {"plataforma": plataforma, **r}
+
+
+COMANDOS = {"version": cmd_version, "config": cmd_config, "escanear": cmd_escanear, "publicar": cmd_publicar}
 
 
 def _leer_args(argv):
