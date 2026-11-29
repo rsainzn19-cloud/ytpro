@@ -1,0 +1,111 @@
+<title>Prueba Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Layout: una sola columna de pasos numerados (el orden sí importa), cada uno con su resultado debajo. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --fg:#16202c; --muted:#5a6677; --line:#d8dee7;
+  --accent:#2f6fde; --ok:#1d8a4e; --bad:#c23b3b; --warn:#a86a00;
+  --display:"Space Grotesk","Segoe UI",system-ui,sans-serif; --body:"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10151c;--surface:#18202a;--fg:#e6ebf2;--muted:#9aa6b6;--line:#2a3442;--accent:#7aa7ff;--ok:#4fc184;--bad:#ff7a7a;--warn:#f0b445;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--surface:#18202a;--fg:#e6ebf2;--muted:#9aa6b6;--line:#2a3442;--accent:#7aa7ff;--ok:#4fc184;--bad:#ff7a7a;--warn:#f0b445;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+main{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font:700 28px/1.1 var(--display);margin:0;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:paso}
+li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;counter-increment:paso;min-width:0}
+li h2{font:600 17px/1.3 var(--display);margin:0;display:flex;gap:10px;align-items:baseline}
+li h2::before{content:counter(paso);color:var(--accent);font-variant-numeric:tabular-nums}
+li p{margin:0;color:var(--muted)}
+button{font:600 14px/1 var(--body);padding:10px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--surface);cursor:pointer;align-self:flex-start}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+pre{margin:0;font:13px/1.45 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.estado{font-weight:600}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+ul.filas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font:13px/1.4 var(--mono)}
+</style>
+
+<main>
+  <h1>Prueba Command Center</h1>
+  <p class="lead">Esta página revisa dos cosas antes de construir el panel: que pueda correr Python en tu PC, y que siga pudiendo hacerlo cuando SeveralStuds escribe en los datos compartidos.</p>
+  <ol>
+    <li>
+      <h2>App de escritorio</h2>
+      <p id="desk-txt">Revisando…</p>
+      <button id="btn-instalar" hidden>Instalar como app</button>
+    </li>
+    <li>
+      <h2>Correr Python en esta PC</h2>
+      <p>Debe mostrar algo como <code>Python 3.12.4</code>.</p>
+      <button id="btn-python" disabled>Probar Python</button>
+      <pre id="py-out" hidden></pre>
+    </li>
+    <li>
+      <h2>Escribir en los datos compartidos</h2>
+      <p>Que lo apriete SeveralStuds desde su cuenta (compartido como Contribuidor). Luego tú cierras y vuelves a abrir la app, y repites el paso 2.</p>
+      <button id="btn-db" disabled>Escribir en la db</button>
+      <p id="db-txt" class="estado"></p>
+      <ul class="filas" id="db-lista"></ul>
+    </li>
+  </ol>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const pon = (el, texto, clase) => { el.textContent = texto; el.className = clase || ''; };
+
+(async () => {
+  const desktop = await window.claude?.use?.('desktop');
+  if (!desktop?.fs) {
+    const st = await desktop?.install?.state().catch(() => 'unavailable');
+    if (st === 'available') {
+      pon($('desk-txt'), 'Ábrela en la app de escritorio de Claude y presiona "Instalar como app".', 'warn');
+      $('btn-instalar').hidden = false;
+      $('btn-instalar').onclick = () => desktop.install.request().then(r => pon($('desk-txt'), 'Resultado: ' + r)).catch(e => pon($('desk-txt'), 'No se pudo instalar: ' + e.message, 'bad'));
+    } else {
+      pon($('desk-txt'), 'Aquí no hay app de escritorio (navegador, teléfono o cuenta de otra organización). Los pasos 1 y 2 solo funcionan en la PC del dueño.', 'warn');
+    }
+  } else {
+    const fa = await desktop.permissions.state('full-access').catch(e => 'error: ' + e.message);
+    pon($('desk-txt'), 'App instalada. Permiso "full-access": ' + fa, fa === 'granted' ? 'ok' : 'warn');
+    $('btn-python').disabled = false;
+    $('btn-python').onclick = async () => {
+      const out = $('py-out'); out.hidden = false; out.textContent = 'Corriendo…';
+      const intentos = ['python --version', 'py --version'];
+      for (const cmd of intentos) {
+        try {
+          const r = await desktop.childProcess.exec(cmd, { timeout: 15000 });
+          out.textContent = '$ ' + cmd + '\ncódigo: ' + r.code + '\n' + (r.stdout || '') + (r.stderr || '');
+          if (r.code === 0) { pon($('desk-txt'), 'Python funciona. Permiso "full-access": ' + await desktop.permissions.state('full-access'), 'ok'); return; }
+        } catch (e) { out.textContent += '\n$ ' + cmd + ' → ' + e.message; }
+      }
+    };
+  }
+
+  const db = await window.claude?.use?.('db');
+  const user = await window.claude?.use?.('user');
+  if (!db) { pon($('db-txt'), 'Los datos compartidos no están disponibles aquí (¿sesión cerrada?).', 'bad'); return; }
+  const lista = $('db-lista');
+  const timer = setTimeout(() => pon($('db-txt'), 'No pude cargar los datos en 10 s. Revisa tu conexión.', 'bad'), 10000);
+  db.collection('prueba').orderBy('cuando', 'desc').limit(20).onSnapshot(snap => {
+    clearTimeout(timer);
+    lista.replaceChildren(...snap.docs.map(d => {
+      const v = d.data() || {}; const li = document.createElement('li');
+      li.textContent = String(v.cuando || '') + ' · ' + String(v.quien || '').slice(0, 10) + (v.duenio ? ' · dueño' : ' · otra persona');
+      return li;
+    }));
+    pon($('db-txt'), snap.empty ? 'Todavía nadie ha escrito.' : snap.size + ' escritura(s).');
+  }, e => pon($('db-txt'), 'Error leyendo: ' + e.code, 'bad'));
+  $('btn-db').disabled = false;
+  $('btn-db').onclick = async () => {
+    try {
+      await db.collection('prueba').add({ quien: (await user?.id?.()) || 'desconocido', duenio: (await user?.isOwner?.()) ?? false, cuando: new Date().toISOString() });
+    } catch (e) { pon($('db-txt'), 'No se pudo escribir: ' + (e.code || e.message), 'bad'); }
+  };
+})();
+</script>
