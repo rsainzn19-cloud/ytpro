@@ -124,6 +124,7 @@ pre.salida{margin:0;font:13px/1.4 ui-monospace,Consolas,monospace;background:var
   </header>
   <p id="franja-demo" hidden>DEMO: estos números son de ejemplo, no de tus cuentas. Se cambian por los reales cuando conectes cada cuenta.</p>
   <p id="txt-pc" class="aviso" hidden></p>
+  <p id="txt-lectura" class="sub" hidden>Tienes acceso de solo lectura: puedes ver todo, pero no cambiar canales ni textos. El dueño puede darte más acceso desde Compartir.</p>
   <p id="txt-whatsapp" class="sub" hidden>¿Te mandaron un video por WhatsApp? Que lo manden como documento, no como video: así no pierde calidad. Luego usa "Agregar video".</p>
 
   <div class="cuerpo">
@@ -215,7 +216,8 @@ pre.salida{margin:0;font:13px/1.4 ui-monospace,Consolas,monospace;background:var
 <input type="file" id="in-video" accept="video/mp4" hidden>
 
 <script type="module">
-import { PLATAFORMAS, NOMBRE_PLATAFORMA, claveDoc, plataformasActivas, capacidades, fusionarVideo, puedeMarcarListo, puedePublicar } from './lib/modelo.js';
+import { PLATAFORMAS, NOMBRE_PLATAFORMA, claveDoc, plataformasActivas, capacidades, fusionarVideo, puedeMarcarListo, puedePublicar,
+  errorParaDb, parcheSincronizacion, transicionValida, parcheTextos } from './lib/modelo.js';
 import { ejecutarMotor, leerAjustes, guardarAjustes } from './lib/puente.js';
 import { metricasDemo, metricasVideoDemo } from './lib/demo.js';
 
@@ -241,7 +243,7 @@ const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w
 const S = {
   db: null, user: null, desktop: null, yo: null, esDueno: false, tieneDesktop: false,
   canales: [], conexiones: {}, videos: [], metricasCuenta: {}, cargado: { canales: false, videos: false },
-  canalSel: null, videoSel: null,
+  canalSel: null, videoSel: null, puedeEscribir: true,
 };
 window.CC = S; // ayuda para depurar desde la consola
 const caps = () => capacidades({ tieneDesktop: S.tieneDesktop, esDueno: S.esDueno });
@@ -278,7 +280,8 @@ function elegirCanal(id) { S.canalSel = id; S.videoSel = null; render(); }
 function tarjetaCuenta(canal, p) {
   const si = conectada(canal.id, p);
   const real = S.metricasCuenta[canal.id + '__' + p];
-  const m = si ? (real || { seguidores: null, vistas7: null, vistas28: null, serie: [] }) : metricasDemo(canal.id, p);
+  const vacio = { seguidores: null, vistas7: null, vistas28: null, serie: [] };
+  const m = si ? (real || vacio) : (enDemo(canal) ? metricasDemo(canal.id, p) : vacio);
   const hijos = [
     el('div', { class: 'nom' }, el('span', {}, el('span', { class: 'punto', style: `--plat:${COLOR[p]}` }), NOMBRE_PLATAFORMA[p]),
       el('span', { class: 'estado-con' + (si ? ' si' : ''), text: si ? 'Conectada' : 'Sin conectar' })),
@@ -372,6 +375,7 @@ function render() {
   renderCanales();
   const panel = $('panel-canal');
   const listos = S.videos.filter(v => v.estado === 'listo').length;
+  $('btn-nuevo-canal').hidden = !S.puedeEscribir; $('txt-lectura').hidden = S.puedeEscribir;
   $('btn-cola').hidden = listos === 0; $('txt-cola').textContent = String(listos);
   const c = caps();
   $('btn-sincronizar').hidden = !c.sincronizar; $('btn-agregar').hidden = !c.agregar; $('txt-whatsapp').hidden = !c.agregar; $('btn-ajustes').hidden = !c.sincronizar;
@@ -391,7 +395,7 @@ function render() {
     el('div', {}, el('h2', { text: canal ? canal.nombre : 'Videos sin canal' }),
       el('div', { class: 'sub', text: canal ? `${canal.idioma === 'en' ? 'Inglés' : 'Español'} · ${(canal.plataformas || []).map(p => NOMBRE_PLATAFORMA[p]).join(', ') || 'sin plataformas'}` : 'Asígnales un canal al abrirlos en "Subir video".' })),
     el('div', { class: 'acciones' },
-      canal ? el('button', { class: 'btn', text: 'Editar canal', onclick: () => abrirCanal(canal) }) : null,
+      canal && S.puedeEscribir ? el('button', { class: 'btn', text: 'Editar canal', onclick: () => abrirCanal(canal) }) : null,
       el('button', { class: 'btn primario', id: 'btn-subir', text: 'Subir video', onclick: () => window.CCsubir?.(canal) })));
   const partes = [cab];
   if (canal && (canal.plataformas || []).length) partes.push(el('div', { class: 'cuentas' }, ...PLATAFORMAS.filter(p => canal.plataformas.includes(p)).map(p => tarjetaCuenta(canal, p))));
@@ -455,6 +459,7 @@ function textoError(e) {
 const sinDoc = v => { const { _doc, ...resto } = v; return resto; };
 
 async function sincronizar() {
+  if (!S.cargado.videos) { avisoPc('Espera a que carguen los videos antes de sincronizar.'); return; }
   const btn = $('btn-sincronizar'); btn.disabled = true; btn.textContent = 'Sincronizando…';
   const avisos = [];
   try {
@@ -466,11 +471,14 @@ async function sincronizar() {
       const id = claveDoc(esc.clave);
       S.rutas[id] = esc.ruta;
       if (esc.aviso) avisos.push(`${esc.nombre}: ${esc.aviso}`);
-      const previo = S.videos.find(v => v._doc === id);
-      const fusion = fusionarVideo(previo ? sinDoc(previo) : null, esc, S.canales, S.yo, ahora);
-      if (previo && JSON.stringify(previo.archivo) === JSON.stringify(fusion.archivo) && previo.canalId === fusion.canalId) continue;
-      await S.db.doc('videos/' + id).set(fusion);
-      previo ? cambiados++ : nuevos++;
+      const ref = S.db.doc('videos/' + id);
+      const snap = await ref.get();
+      const previo = snap.exists ? snap.data() : null;
+      const fusion = fusionarVideo(previo, esc, S.canales, S.yo, ahora);
+      if (previo) {
+        const parche = parcheSincronizacion(previo, fusion, S.yo, ahora);
+        if (parche) { await ref.update(parche); cambiados++; }
+      } else { await ref.set(fusion); nuevos++; }
     }
     avisoPc(`Sincronizado: ${r.videos.length} video(s) en tus carpetas, ${nuevos} nuevo(s), ${cambiados} actualizado(s).` + (avisos.length ? ' Avisos: ' + avisos.join(' · ') : ''));
   } catch (e) {
@@ -547,7 +555,8 @@ function pintarSubir() {
   if (SUBIR.plat) { const t = v.textos[SUBIR.plat]; $('s-activo').checked = !!t.activo; $('s-titulo').value = t.titulo || ''; $('s-descripcion').value = t.descripcion || ''; $('s-hashtags').value = (t.hashtags || []).join(' '); }
   $('s-estado').textContent = 'Estado: ' + (ESTADO_TXT[v.estado] || v.estado) + (canal ? ' · se publicaría en ' + (plataformasActivas(v, canal).map(p => NOMBRE_PLATAFORMA[p]).join(', ') || 'ninguna plataforma') : '');
   const c = caps();
-  $('s-listo').hidden = !['borrador', 'error'].includes(v.estado);
+  $('s-listo').hidden = !S.puedeEscribir || !['borrador', 'error'].includes(v.estado);
+  $('s-guardar').hidden = !S.puedeEscribir;
   $('s-listo').disabled = SUBIR.ocupado || !puedeMarcarListo(v, canal);
   $('s-listo').title = puedeMarcarListo(v, canal) ? '' : 'Cada plataforma activa necesita un título.';
   $('s-publicar').hidden = !c.publicar || !puedePublicar(v);
@@ -568,7 +577,7 @@ function abrirSubir(canal, docId) {
 }
 function cargarVideo(id) {
   const v = S.videos.find(x => x._doc === id); if (!v) return;
-  SUBIR.id = id; SUBIR.video = structuredClone(sinDoc(v)); SUBIR.plat = null;
+  SUBIR.id = id; SUBIR.video = structuredClone(sinDoc(v)); SUBIR.original = structuredClone(SUBIR.video); SUBIR.plat = null;
   $('s-video').value = id; pintarSubir();
 }
 $('s-video').onchange = () => { leerPanel(); cargarVideo($('s-video').value); };
@@ -579,20 +588,39 @@ $('s-canal').onchange = () => {
   for (const p of PLATAFORMAS) SUBIR.video.textos[p].activo = !!canal && (canal.plataformas || []).includes(p);
   pintarSubir();
 };
-async function guardarVideo(cambios = {}) {
+async function guardarVideo() {
   leerPanel();
-  Object.assign(SUBIR.video, cambios, { actualizadoPor: S.yo, actualizadoEn: new Date().toISOString() });
-  await S.db.doc('videos/' + SUBIR.id).set(SUBIR.video);
+  const parche = parcheTextos(SUBIR.original, SUBIR.video);
+  if (!Object.keys(parche).length) return;
+  await S.db.doc('videos/' + SUBIR.id).update({ ...parche, actualizadoPor: S.yo, actualizadoEn: new Date().toISOString() });
+  SUBIR.original = structuredClone(SUBIR.video);
 }
+// Cambia el estado solo si en la db sigue en uno desde el que se puede llegar (alguien más pudo cambiarlo).
+async function cambiarEstado(nuevo, extra = {}) {
+  const ref = S.db.doc('videos/' + SUBIR.id);
+  const fresco = (await ref.get()).data() || {};
+  if (!transicionValida(fresco.estado, nuevo)) throw { mensaje: `Este video cambió mientras lo tenías abierto (ahora está «${ESTADO_TXT[fresco.estado] || fresco.estado}»). Ciérralo y vuelve a abrirlo.` };
+  await ref.update({ estado: nuevo, ...extra, actualizadoPor: S.yo, actualizadoEn: new Date().toISOString() });
+  SUBIR.video.estado = nuevo; Object.assign(SUBIR.video, extra); SUBIR.original.estado = nuevo; Object.assign(SUBIR.original, structuredClone(extra));
+}
+// Si alguien cambia el video mientras el diálogo está abierto, se toman su estado y publicaciones (no los textos en edición).
+window.CCvideoCambio = () => {
+  if (!SUBIR.id || !$('dlg-subir').open || SUBIR.ocupado) return;
+  const v = S.videos.find(x => x._doc === SUBIR.id); if (!v) return;
+  for (const k of ['estado', 'publicaciones']) { SUBIR.video[k] = structuredClone(v[k]); SUBIR.original[k] = structuredClone(v[k]); }
+  pintarSubir();
+};
 function errorSubir(e) { $('s-error').textContent = textoError(e); $('s-error').hidden = false; }
 $('s-guardar').onclick = async () => { try { await guardarVideo(); $('s-error').hidden = true; $('s-estado').textContent = 'Textos guardados.'; } catch (e) { errorSubir(e); } };
 $('s-listo').onclick = async () => {
   leerPanel();
   if (!puedeMarcarListo(SUBIR.video, canalDe(SUBIR.video))) return errorSubir({ mensaje: 'Cada plataforma activa necesita un título.' });
-  try { await guardarVideo({ estado: 'listo' }); pintarSubir(); } catch (e) { errorSubir(e); }
+  try { await guardarVideo(); await cambiarEstado('listo'); pintarSubir(); } catch (e) { errorSubir(e); }
 };
 $('s-publicar').onclick = async () => {
+  leerPanel();
   const v = SUBIR.video, canal = canalDe(v), plats = plataformasActivas(v, canal);
+  if (!plats.length || plats.some(p => !String(v.textos[p].titulo || '').trim())) return errorSubir({ mensaje: 'Cada plataforma activa necesita un título, y al menos una debe estar activa.' });
   const lista = $('s-avance'); lista.hidden = false; lista.replaceChildren();
   SUBIR.ocupado = true; pintarSubir(); $('s-error').hidden = true;
   try {
@@ -600,7 +628,8 @@ $('s-publicar').onclick = async () => {
     if (!S.rutas[SUBIR.id]) { avisoPc('Buscando el archivo en tus carpetas…'); await sincronizar(); }
     const ruta = S.rutas[SUBIR.id];
     if (!ruta) throw { mensaje: 'No encontré este video en tus carpetas de esta PC. ¿Lo moviste o lo borraste?' };
-    await guardarVideo({ estado: 'publicando' });
+    await guardarVideo();
+    await cambiarEstado('publicando');
     let fallos = 0;
     for (const p of plats) {
       const li = el('li', { text: NOMBRE_PLATAFORMA[p] + ': empezando…' }); lista.append(li);
@@ -612,14 +641,15 @@ $('s-publicar').onclick = async () => {
         li.textContent = `${NOMBRE_PLATAFORMA[p]}: listo (${r.estado === 'seco' ? 'en seco, no se publicó' : r.estado})`;
       } catch (e) {
         fallos++;
-        v.publicaciones = { ...(v.publicaciones || {}), [p]: { estado: 'error', idExterno: null, url: null, cuando: new Date().toISOString(), error: textoError(e) } };
+        const ed = errorParaDb(e);
+        v.publicaciones = { ...(v.publicaciones || {}), [p]: { estado: 'error', idExterno: null, url: null, cuando: new Date().toISOString(), error: ed.mensaje, codigo: ed.codigo } };
         li.textContent = `${NOMBRE_PLATAFORMA[p]}: falló · ${textoError(e)}`;
       }
     }
-    await guardarVideo({ estado: fallos ? 'error' : 'publicado', publicaciones: v.publicaciones });
+    await cambiarEstado(fallos ? 'error' : 'publicado', { publicaciones: v.publicaciones });
   } catch (e) {
     errorSubir(e);
-    if (SUBIR.video.estado === 'publicando') await guardarVideo({ estado: 'error' }).catch(() => {});
+    if (SUBIR.video.estado === 'publicando') await cambiarEstado('error').catch(() => {});
   } finally { SUBIR.ocupado = false; pintarSubir(); }
 };
 $('s-cerrar').onclick = () => $('dlg-subir').close();
@@ -644,6 +674,8 @@ async function iniciar() {
   if (!db) { $('txt-carga').textContent = 'No pude abrir los datos compartidos. Inicia sesión en Claude y vuelve a abrir el panel.'; return; }
   S.esDueno = (await user?.isOwner?.()) ?? false;
   S.yo = (await user?.id?.()) || 'desconocido';
+  const escribe = await user?.can?.('data.write').catch?.(() => null);
+  S.puedeEscribir = escribe !== false; // null = no se sabe: se deja el control y decide la db
   if (desktop?.childProcess) {
     const st = await desktop.permissions.state('full-access').catch(() => 'unavailable');
     S.tieneDesktop = st === 'granted';
@@ -662,7 +694,7 @@ async function iniciar() {
   const fallo = e => { $('txt-carga').textContent = 'Error leyendo los datos: ' + (e?.code || e); };
   db.collection('canales').onSnapshot(snap => { clearTimeout(timer); S.canales = snap.docs.map(d => ({ id: d.id, ...d.data() })); S.cargado.canales = true; render(); }, fallo);
   db.collection('conexiones').onSnapshot(snap => { S.conexiones = Object.fromEntries(snap.docs.map(d => [d.id, d.data()])); render(); }, fallo);
-  db.collection('videos').onSnapshot(snap => { S.videos = snap.docs.map(d => ({ _doc: d.id, ...d.data() })); S.cargado.videos = true; render(); }, fallo);
+  db.collection('videos').onSnapshot(snap => { S.videos = snap.docs.map(d => ({ _doc: d.id, ...d.data() })); S.cargado.videos = true; render(); window.CCvideoCambio?.(); }, fallo);
   db.collection('metricas_cuenta').onSnapshot(snap => {
     const ultimo = {};
     for (const d of snap.docs) { const [canal, p, fecha] = d.id.split('__'); const k = canal + '__' + p; if (!ultimo[k] || ultimo[k].fecha < fecha) ultimo[k] = { fecha, ...(d.data().valores || {}) }; }

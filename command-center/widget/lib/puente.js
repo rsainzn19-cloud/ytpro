@@ -38,12 +38,18 @@ export function ejecutarMotor(desktop, ajustes, subcomando, datos, alEvento) {
     });
     hijo.stderr.on('data', chunk => { stderr = (stderr + String(chunk)).slice(-2000); });
     hijo.on('error', e => fin(rechazar, { codigo: 'no_arranco', mensaje: String(e?.message || e) }));
-    hijo.on('exit', () => {
-      if (resto) { const r = parsearLineas(resto, '\n'); for (const ev of r.eventos) { if (ev.tipo === 'resultado') resultado = ev; if (ev.tipo === 'error') error = ev; alEvento?.(ev); } }
+    const terminar = () => {
+      if (resto) {
+        const r = parsearLineas(resto, '\n'); resto = '';
+        for (const ev of r.eventos) { if (ev.tipo === 'resultado') resultado = ev; if (ev.tipo === 'error') error = ev; try { alEvento?.(ev); } catch { /* la pantalla no corta el motor */ } }
+      }
       if (error) fin(rechazar, { codigo: error.codigo, mensaje: error.mensaje });
       else if (resultado) fin(resolver, resultado.datos);
       else fin(rechazar, { codigo: 'motor_salio', mensaje: 'El motor terminó sin responder. ' + stderr.trim() });
-    });
+    };
+    // 'close' llega cuando ya se leyó toda la salida; 'exit' puede llegar antes que las últimas líneas.
+    hijo.on('close', terminar);
+    hijo.on('exit', () => setTimeout(terminar, 1500));
   });
 }
 

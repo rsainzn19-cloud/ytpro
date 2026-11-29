@@ -65,3 +65,44 @@ export function capacidades({ tieneDesktop, esDueno }) {
   const si = Boolean(tieneDesktop && esDueno);
   return { publicar: si, sincronizar: si, agregar: si, conectar: si };
 }
+
+// ---------- correcciones de la revisión ----------
+const MENSAJE_ERROR = {
+  archivo_no_existe: 'No se encontró el archivo del video en la PC del dueño.',
+  plataforma_invalida: 'Plataforma desconocida.',
+  conector_no_disponible: 'Esta plataforma todavía no está conectada.',
+  motor_salio: 'El motor terminó sin responder.',
+  no_arranco: 'No se pudo arrancar Python en la PC del dueño.',
+  sin_ajustes: 'Faltan los ajustes de la PC del dueño.',
+  interno: 'Error interno del motor.',
+};
+/** Lo único de un error que se guarda en la db compartida: un código y un texto fijo, sin rutas. */
+export function errorParaDb(e) {
+  const codigo = typeof e?.codigo === 'string' && /^[a-z_]{1,40}$/.test(e.codigo) ? e.codigo : 'desconocido';
+  return { codigo, mensaje: MENSAJE_ERROR[codigo] || 'Falló la publicación. El dueño ve el detalle en su PC.' };
+}
+
+function igualProfundo(a, b) {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  return ka.length === kb.length && ka.every(k => Object.prototype.hasOwnProperty.call(b, k) && igualProfundo(a[k], b[k]));
+}
+
+/** Qué escribir al re-sincronizar un video que ya existe: solo archivo y canal. null si no cambió nada. */
+export function parcheSincronizacion(previo, fusion, quien, ahora) {
+  if (igualProfundo(previo.archivo, fusion.archivo) && previo.canalId === fusion.canalId) return null;
+  return { archivo: fusion.archivo, canalId: fusion.canalId, actualizadoPor: quien, actualizadoEn: ahora };
+}
+
+const TRANSICIONES = { listo: ['borrador', 'error'], publicando: ['listo'], publicado: ['publicando'], error: ['publicando'], borrador: ['publicando', 'error', 'listo'] };
+export const transicionValida = (actual, nuevo) => (TRANSICIONES[nuevo] || []).includes(actual);
+
+/** Solo los campos que el editor de subida puede cambiar y que de verdad cambiaron. */
+export function parcheTextos(original, editado) {
+  const p = {};
+  if (!igualProfundo(original.textos, editado.textos)) p.textos = editado.textos;
+  if ((original.canalId ?? null) !== (editado.canalId ?? null)) p.canalId = editado.canalId ?? null;
+  return p;
+}
