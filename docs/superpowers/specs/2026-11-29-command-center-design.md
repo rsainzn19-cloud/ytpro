@@ -40,7 +40,7 @@ El Command Center junta todo en un solo lugar:
 - **Widgets de Claude (artifacts):** desde la página solo se llega a los conectores de claude.ai, y no existe ninguno para YouTube ni para Meta. Los archivos subidos al widget tienen un tope de 20 MiB, y un Short de 1080p suele pesar más.
 - **App de escritorio de Claude (`desktop`, permiso `"full-access"`):** permite leer el disco y correr programas, pero solo para personas de la organización del dueño, y solo en un artifact "en el que nadie de fuera haya escrito". SeveralStuds está fuera de la organización.
 - **Videos:** viven en las PCs, no en git (`salida/<id>/<id>.mp4`; los de Ciencia en `canales/ciencia/salida/...`). El título está en el guion: `pipeline/guiones/<id>.json` → `titulo_youtube`, `idioma`.
-- **PC del dueño:** Windows, con Python. Se supone que la app de escritorio de Claude está instalada (confirmar).
+- **PC del dueño:** Windows, con Python y la app de escritorio de Claude (confirmado).
 - **Límites de las plataformas:**
   - **YouTube Data API:** cuota inicial de 10 000 unidades al día por proyecto de Google Cloud; cada subida cuesta ~1 600, o sea unas 6 subidas al día entre todos los canales. Mientras el proyecto no pase la auditoría de Google, los videos subidos por API quedan **privados**.
   - **Meta (IG y FB):** Instagram tiene que ser cuenta Business o Creator vinculada a una página de Facebook. En modo desarrollo, la app funciona para las cuentas de quien tenga un rol en ella, sin pedir revisión.
@@ -129,10 +129,14 @@ Se guarda una foto diaria de los números (por video y por cuenta) para dibujar 
 - SeveralStuds se comparte como **Contribuidor**, no como Editor, para que no publique versiones del widget, lo que podría quitarle el full-access al dueño.
 - El código vive en `ytpro/command-center/`; `canal-historias-bloques` solo se lee.
 
-## 9. Preguntas abiertas (las responde el dueño)
+## 9. Respuestas del dueño (2026-11-29)
 
-1. **¿Usa la app de escritorio de Claude en su PC con Windows?** El diseño D depende de ella. Si no la usa, el plan B es el enfoque A.
-2. **¿Cómo llegan a la PC del dueño los videos que se hacen en la PC de SeveralStuds?** Hoy los MP4 de Ciencia solo están en su PC. Propuesta de Claude: una carpeta compartida de Google Drive ("Command Center/listos"), sincronizada en las dos PCs con Google Drive para escritorio. El motor la revisa además de `salida/`.
+1. **Sí usa la app de escritorio de Claude** en su PC con Windows. El diseño D sigue en pie.
+2. **Los videos de SeveralStuds llegan por WhatsApp o Google Drive.** Diseño:
+   - El motor revisa una **carpeta de entrada** en la PC del dueño (por defecto `Command Center/entrada`, configurable), además de `salida/` del pipeline.
+   - **Drive:** esa carpeta puede ser una carpeta compartida de Google Drive sincronizada con Google Drive para escritorio. Lo que SeveralStuds deja ahí aparece solo.
+   - **WhatsApp:** el dueño guarda el archivo en la carpeta de entrada, o lo agrega con el botón "Agregar video" del widget, que lo copia ahí. Advertencia visible en el widget: WhatsApp comprime los videos si se mandan como video, así que hay que mandarlos **como documento** para que conserven la calidad de 1080p. El motor revisa la resolución y avisa si un video viene por debajo de 1080×1920.
+   - Un video sin guion (por ejemplo, uno que llega por WhatsApp) se asigna al canal a mano, y su título se escribe en el widget.
 
 ## 10. Cuentas y correo (recomendación al dueño)
 
