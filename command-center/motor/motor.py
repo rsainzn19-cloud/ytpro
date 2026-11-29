@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I quita esta carpeta
 
-from cc import VERSION, config  # noqa: E402
+from cc import VERSION, config, escaneo  # noqa: E402
 from cc.protocolo import emitir  # noqa: E402
 
 
@@ -28,7 +28,11 @@ def cmd_config(datos):
     return config.guardar(datos) if datos else config.leer()
 
 
-COMANDOS = {"version": cmd_version, "config": cmd_config}
+def cmd_escanear(_datos):
+    return {"videos": escaneo.escanear(config.leer(), avisar=lambda m: emitir("aviso", mensaje=m))}
+
+
+COMANDOS = {"version": cmd_version, "config": cmd_config, "escanear": cmd_escanear}
 
 
 def _leer_args(argv):
