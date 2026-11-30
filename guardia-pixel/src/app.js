@@ -495,7 +495,10 @@ function partLeft(tid) {
 }
 const topicCost = (t, f = 1) => Math.max(15, Math.round((f * partLeft(t.id) * P_BASE[t.pri] * (1.2 - 0.5 * mastery(t.id))) / 5) * 5);
 // Lo ya empezado va primero; después, prioridad y puntos débiles
-const topicScore = (t) => (begun(t.id) ? 10 : 0) + P_W[t.pri] * (1.25 - mastery(t.id)) - t.n * 0.001;
+// Exámenes de una materia antes del final (C.exam.also: [{ subj, date, label }]): sus temas van primero hasta esa fecha.
+const ALSO = (C.exam.also || []).filter((x) => x.date < C.exam.date);
+const subjDue = (t, d) => ALSO.some((x) => x.subj === t.subj && d && d < x.date);
+const topicScore = (t, d) => (begun(t.id) ? 10 : 0) + (subjDue(t, d) ? 6 : 0) + P_W[t.pri] * (1.25 - mastery(t.id)) - t.n * 0.001;
 // Arma los días desde `from`. Con f < 1 los bloques de tema se acortan para que la primera vuelta
 // de los 30 temas quepa antes del examen; buildPlan prueba de f = 1 hacia abajo.
 function planDays(from, last, firstOn0, pending, f) {
@@ -513,6 +516,7 @@ function planDays(from, last, firstOn0, pending, f) {
     }
     const isSim = C.exam.sim.includes(d);
     if (!S.diag.done && d === from) add('diag', '', 30);
+    for (const x of ALSO) if (d === addDays(x.date, -1)) add('final', '', 30, `Mañana: ${x.label}. Perlas y trampas de ${SUBJ[x.subj].name}`);
     if (isSim) add('sim', '', 90, d === C.exam.sim[0] ? 'Simulacro 1 · las seis materias' : 'Simulacro 2 · las seis materias');
     if (Object.keys(firstOn).length && !isSim) {
       // El repaso espaciado no se come el día: máximo ~20% del tiempo disponible (mínimo 10 min)
@@ -522,7 +526,7 @@ function planDays(from, last, firstOn0, pending, f) {
     while (rem >= 15) {
       const av = pending.filter((t) => !sched.has(t.id) && (!availFrom(t) || d >= availFrom(t) || begun(t.id)));
       if (!av.length) break;
-      av.sort((a, b) => topicScore(b) - topicScore(a));
+      av.sort((a, b) => topicScore(b, d) - topicScore(a, d));
       // El de mayor prioridad si cabe al menos el 60% de su tiempo; si no, el siguiente que quepa completo
       // (pero un tema nuevo no se mete antes de uno que ya empezaste).
       const t = topicCost(av[0], f) * 0.6 <= rem ? av[0] : av.find((x) => topicCost(x, f) <= rem && (begun(x.id) || !begun(av[0].id)));
@@ -700,6 +704,7 @@ VIEWS.home = (m) => {
   <section class="count gold" aria-label="Cuenta regresiva al examen">${GEMS}
     <p class="eyebrow">${esc(C.exam.label)} · ${esc(C.exam.weight)}</p>
     <div class="count-row"><div class="bignum">${left}</div><div class="stack" style="gap:4px"><p class="px">${left === 1 ? 'día' : 'días'} para el examen</p><p class="muted small">${fmtLong(C.exam.date)} · ${esc(C.exam.place)}</p></div></div>
+    ${ALSO.filter((x) => x.date >= td).map((x) => `<p class="small"><b>${esc(x.label)}</b>: ${fmtLong(x.date)} · ${diffDays(td, x.date)} días. Sus temas van primero en tu plan.</p>`).join('')}
     <div class="meter"><span>Tiempo</span><div class="seg" style="--p:${el / tot}"><i></i></div><span>${el}/${tot} d</span></div>
     <div class="meter"><span>Temario</span><div class="seg ok" style="--p:${done / C.topics.length}"><i></i></div><span>${done}/${C.topics.length}</span></div>
   </section>

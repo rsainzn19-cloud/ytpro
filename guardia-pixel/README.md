@@ -42,6 +42,11 @@ Los 30 temas tienen:
 - **🫀 Míralo en 3D** en la pestaña Video de los 30 temas: el órgano del tema (modelos de OrganUI / BodyParts3D) con lo
   afectado en rojo y la causa en naranja, etapas de la enfermedad, explicación al tocar y recorrido narrado
   (`src/content/80-organos3d.js`; ver `tools/organs3d/README.md`).
+- **Reumatología completa según el calendario de la rotación** (S1 abordaje · S3 gota y pseudogota · S4 OA · S5 AR ·
+  S6 espondiloartropatías y APs · S8 `les` · S9 `escleromio` · S10 `sjogren`; `src/content/76-les.js` … `78-sjogren.js`),
+  con video, lección, preguntas, tarjetas, algoritmo y guardia. `C.exam.also` agrega exámenes de una materia antes del
+  final (Reuma: 15 de diciembre): sus temas suben de prioridad en el plan, el día anterior trae un repaso y el inicio muestra
+  la cuenta regresiva. `97-guardias-extra.js` completa casos de Guardia para todos los temas del curso completo.
 - **Práctica de los temas del curso completo** (`src/content/91-practica-neumo.js` … `96-practica-endo-1p.js`): los 30 temas
   agregados para el final tienen video de 5 capítulos (18 a 24 escenas, ~5–6 min, con caso que se resuelve al final y
   2–3 pausas de pregunta), un algoritmo con 4–6 casos en la pestaña Taller, y 16 casos de Guardia nuevos con monitor.

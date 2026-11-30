@@ -9,7 +9,8 @@ export default {
     place: 'Aula por confirmar',
     weight: 'Curso completo · semanas 1 a 11',
     classes: { 5: '2026-10-27', 6: '2026-11-03' },
-    sim: ['2026-12-19', '2026-12-20']
+    sim: ['2026-12-19', '2026-12-20'],
+    also: [{ subj: 'reuma', date: '2026-12-15', label: 'Final de Reumatología' }]
   },
 
   subjects: [
@@ -54,6 +55,9 @@ export default {
     { id: 'sii', n: 28, pri: 'baja', subj: 'gastro', weeks: [6], title: 'Síndrome de intestino irritable', sub: 'Criterios de Roma IV y tratamiento' },
     { id: 'dialisis', n: 29, pri: 'baja', subj: 'nefro', weeks: [5], title: 'Diálisis y trasplante renal', sub: 'Modalidades, indicaciones, complicaciones' },
     { id: 'abordaje', n: 30, pri: 'baja', subj: 'reuma', weeks: [1, 2], title: 'Abordaje reumatológico', sub: 'Interrogatorio, articular vs periarticular, inflamatorio vs mecánico, patrón' },
+    { id: 'les', n: 61, pri: 'alta', subj: 'reuma', weeks: [8], title: 'LES y síndrome antifosfolípidos', sub: 'Criterios EULAR/ACR 2019, anticuerpos, nefritis lúpica, hidroxicloroquina; SAF y anticoagulación' },
+    { id: 'escleromio', n: 62, pri: 'media', subj: 'reuma', weeks: [9], title: 'Esclerosis sistémica y miopatías inflamatorias', sub: 'Limitada vs difusa, crisis renal, EPI e HAP; dermatomiositis, polimiositis y cáncer' },
+    { id: 'sjogren', n: 63, pri: 'media', subj: 'reuma', weeks: [10], title: 'Síndrome de Sjögren y fibromialgia', sub: 'Sicca, anti-Ro/La, linfoma; fibromialgia: diagnóstico clínico y tratamiento no farmacológico' },
     { id: 'hipofnf', n: 31, pri: 'alta', subj: 'endo', weeks: [1], title: 'Hipófisis no funcionante, diabetes insípida y SIADH', sub: 'Adenoma no funcionante, hipopituitarismo, diabetes insípida central y nefrogénica, SIADH e hiponatremia' },
     { id: 'cad', n: 32, pri: 'alta', subj: 'endo', weeks: [5], title: 'Cetoacidosis y estado hiperosmolar', sub: 'Criterios, líquidos, potasio, insulina IV, dextrosa, resolución y complicaciones' },
     { id: 'insulina', n: 33, pri: 'media', subj: 'endo', weeks: [6], title: 'Insulinoterapia', sub: 'Tipos de insulina, cuándo iniciar, basal y prandial, titulación, hospital e hipoglucemia' },

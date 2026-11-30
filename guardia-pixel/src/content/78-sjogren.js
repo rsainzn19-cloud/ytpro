@@ -1,0 +1,232 @@
+// Tema 63 · Síndrome de Sjögren y fibromialgia (Reumatología, semana 10)
+const T = { topic: 'sjogren', subj: 'reuma' };
+const q = (o) => ({ ...T, ...o });
+
+export default {
+  lessons: {
+    sjogren: {
+      hook: 'Sjögren: ojo y boca secos + anti-Ro/La; vigila el linfoma (parótida que crece, crioglobulinas, C4 bajo). Fibromialgia: dolor difuso de más de 3 meses con fatiga y sueño no reparador, laboratorio normal; se trata con ejercicio, sueño y TCC, no con opioides.',
+      nn: [], yt: 'Sjogren syndrome fibromyalgia',
+      video: [
+        { ch: 'Sjögren: la epitelitis autoinmune', sc: [
+          { v: { k: 'title', t: 'Sjögren y fibromialgia', s: 'Semana 10 · Reumatología' },
+            say: 'Semana diez de Reumatología: el síndrome de Sjögren y la fibromialgia. Dos temas muy distintos que tu temario junta. En Sjögren vas a aprender a diagnosticar la sequedad autoinmune y a no olvidar el linfoma. En fibromialgia, a diagnosticarla sin estudios de más y a tratarla sin opioides.' },
+          { v: { k: 'case', t: 'Ojos con arena', p: { name: 'Patricia', age: 52, sex: 'M', skin: '#E2B08A', hair: '#5A4A3A', gown: '#C6E84A' }, text: 'Un año con sensación de arena en los ojos y boca seca: necesita agua para tragar pan. Caries nuevas. Parótidas crecidas de forma intermitente. Artralgias.', vit: { VSG: '52', 'Anti-Ro': '+', Schirmer: '3 mm' } },
+            say: 'Patricia tiene cincuenta y dos años y un año con sensación de arena en los ojos y boca seca: necesita agua para tragar el pan, y le salieron caries nuevas. Sus parótidas se hinchan a ratos y le duelen las articulaciones.' },
+          { v: { k: 'list', t: 'Qué es', items: ['Infiltrado linfocítico de glándulas exocrinas', 'Mujeres 9 a 1, 40 a 60 años', 'Primario o secundario (AR, LES)', 'Sequedad: ojos (queratoconjuntivitis) y boca (xerostomía)', 'También vagina, piel, tráquea'] },
+            say: 'El Sjögren es un infiltrado de linfocitos en las glándulas exocrinas, sobre todo lagrimales y salivales. Afecta nueve mujeres por cada hombre, entre los cuarenta y los sesenta años. Puede ser primario o acompañar a artritis reumatoide o lupus. Da queratoconjuntivitis seca, xerostomía con caries y candidiasis, y sequedad vaginal, de piel y de tráquea.' },
+          { v: { k: 'list', t: 'Fuera de las glándulas', items: ['Artralgias, Raynaud', 'Púrpura palpable por crioglobulinas', 'Pulmón: intersticial', 'Riñón: acidosis tubular distal (hipokalemia)', 'Neuropatía periférica, citopenias'] },
+            say: 'Fuera de las glándulas: artralgias y Raynaud, púrpura palpable por vasculitis crioglobulinémica, enfermedad pulmonar intersticial, nefritis intersticial con acidosis tubular renal distal e hipokalemia, neuropatía periférica y citopenias.' }
+        ] },
+        { ch: 'Diagnóstico', sc: [
+          { v: { k: 'flow', t: 'Criterios ACR/EULAR 2016 (4 o más)', steps: ['Biopsia de glándula salival menor: foco ≥1 (3 puntos)', 'Anti-Ro/SSA positivo (3 puntos)', 'Tinción ocular ≥5 (1 punto)', 'Schirmer ≤5 mm en 5 min (1 punto)', 'Flujo salival bajo (1 punto)'] },
+            say: 'Se clasifica con los criterios de ACR y EULAR de dos mil dieciséis: se necesitan cuatro puntos. La biopsia de glándula salival menor del labio con un foco de cincuenta linfocitos o más vale tres; los anti Ro positivos valen tres; y valen uno cada una la tinción ocular alterada, la prueba de Schirmer de cinco milímetros o menos en cinco minutos y el flujo salival bajo.' },
+          { v: { k: 'list', t: 'Laboratorio', items: ['ANA positivos, factor reumatoide positivo', 'Anti-Ro (SSA) y anti-La (SSB)', 'Hipergammaglobulinemia, VSG alta', 'Descarta: VHC, VIH, IgG4, sarcoidosis, radioterapia'] },
+            say: 'En el laboratorio hay ANA y factor reumatoide positivos, anti Ro y anti La, hipergammaglobulinemia y sedimentación alta. Antes de diagnosticarlo se descartan otras causas de sequedad: hepatitis C, VIH, enfermedad por IgG cuatro, sarcoidosis, radioterapia de cabeza y cuello, y fármacos anticolinérgicos.' },
+          { v: { k: 'quiz', q: 'Patricia: anti-Ro positivo, Schirmer 3 mm y biopsia con foco 2. ¿Cumple criterios?', opts: ['No, falta el anti-La', 'Sí: 3 + 1 + 3 = 7 puntos', 'Solo con biopsia de parótida'], a: 1 },
+            say: 'Pausa. Patricia tiene anti Ro positivo, Schirmer de tres milímetros y la biopsia de labio muestra un foco de dos. ¿Cumple criterios?',
+            exp: 'Sí: anti Ro vale tres, la biopsia tres y el Schirmer uno, siete puntos. El anti La ya no forma parte de los criterios.' }
+        ] },
+        { ch: 'Linfoma y tratamiento', sc: [
+          { v: { k: 'big', h: 'Riesgo de linfoma', t: '15 a 20 veces', s: 'Linfoma B de la zona marginal (MALT) de parótida. Alarma: parótida que crece persistente, púrpura, crioglobulinas, C4 bajo, citopenias.' },
+            say: 'La complicación que no puedes olvidar es el linfoma: el riesgo es quince a veinte veces mayor, sobre todo linfoma B de la zona marginal tipo MALT en la parótida. Los datos de alarma son una parótida que crece de forma persistente, púrpura palpable, crioglobulinas, complemento C cuatro bajo, citopenias y un componente monoclonal.' },
+          { v: { k: 'vs', a: 'Problema', b: 'Tratamiento', rows: [['Ojo seco', 'Lágrimas artificiales sin conservadores', 'Ciclosporina tópica'], ['Boca seca', 'Pilocarpina o cevimelina', 'Flúor, higiene dental'], ['Artralgias, piel', 'Hidroxicloroquina', '—'], ['Órganos graves, vasculitis', 'Glucocorticoide + rituximab o ciclofosfamida', '—']] },
+            say: 'El tratamiento es sobre todo sintomático: lágrimas artificiales sin conservadores y ciclosporina tópica para el ojo; pilocarpina o cevimelina, flúor e higiene dental para la boca. Hidroxicloroquina para artralgias y piel. Y si hay afección grave de órganos o vasculitis, glucocorticoide con rituximab o ciclofosfamida.' },
+          { v: { k: 'tip', kind: 'pearl', t: 'Embarazada con anti-Ro: vigilar el PR fetal entre las semanas 16 y 26 por riesgo de bloqueo AV congénito; hidroxicloroquina lo reduce.' },
+            say: 'Perla: una embarazada con anti Ro, por Sjögren o lupus, tiene riesgo de que su bebé tenga bloqueo auriculoventricular congénito. Se vigila el PR fetal entre las semanas dieciséis y veintiséis, y la hidroxicloroquina reduce el riesgo.' }
+        ] },
+        { ch: 'Fibromialgia', sc: [
+          { v: { k: 'case', t: 'Me duele todo', p: { name: 'Gabriela', age: 41, sex: 'M', skin: '#D9A07A', hair: '#2A1A12', gown: '#C6E84A' }, text: 'Dos años con dolor en todo el cuerpo, cansancio, sueño no reparador, colon irritable y "niebla mental". Exploración articular normal.', vit: { VSG: '8', CK: 'Normal', TSH: 'Normal' } },
+            say: 'Gabriela tiene cuarenta y un años y dos años con dolor en todo el cuerpo, cansancio, sueño que no descansa, colon irritable y dificultad para concentrarse. La exploración articular es normal, igual que la sedimentación, la CK y la TSH.' },
+          { v: { k: 'list', t: 'Qué es', items: ['Dolor crónico difuso por sensibilización central', 'Mujeres, 20 a 50 años', 'Fatiga, sueño no reparador, alteración cognitiva', 'Se asocia a ansiedad, depresión, SII, migraña', 'No inflamatorio: laboratorio normal'] },
+            say: 'La fibromialgia es un dolor crónico difuso por sensibilización central: el sistema nervioso amplifica las señales de dolor. Afecta sobre todo a mujeres de veinte a cincuenta años, con fatiga, sueño no reparador y alteración cognitiva, y se asocia a ansiedad, depresión, colon irritable y migraña. No es inflamatoria: el laboratorio es normal.' },
+          { v: { k: 'flow', t: 'Diagnóstico ACR 2016', steps: ['Dolor generalizado en 4 de 5 regiones', 'Síntomas de 3 meses o más', 'Índice de dolor y escala de gravedad de síntomas', 'Laboratorio mínimo: BH, VSG o PCR, TSH, CK', 'Puede coexistir con otra enfermedad'] },
+            say: 'El diagnóstico es clínico, con los criterios de dos mil dieciséis: dolor generalizado en al menos cuatro de cinco regiones, por tres meses o más, con un índice de dolor y una escala de gravedad de síntomas altos. Ya no se requieren los puntos dolorosos. Se pide un laboratorio mínimo, biometría, sedimentación o proteína C reactiva, TSH y CK, para descartar otra causa. Y puede coexistir con artritis reumatoide o lupus.' },
+          { v: { k: 'vs', a: 'Sí funciona', b: 'No funciona o daña', rows: [['Ejercicio aeróbico gradual', 'El más eficaz', 'Opioides: no'], ['Educación y TCC', 'Higiene del sueño', 'Esteroides: no'], ['Amitriptilina baja', 'Duloxetina o milnaciprán', 'AINE: poco efecto'], ['Pregabalina', '—', 'Estudios de más: no']] },
+            say: 'El tratamiento más eficaz es el ejercicio aeróbico gradual, con educación, terapia cognitivo conductual e higiene del sueño. Si hacen falta fármacos: amitriptilina a dosis baja en la noche, duloxetina o milnaciprán, o pregabalina. Los opioides no sirven y pueden empeorar el dolor por hiperalgesia; los esteroides tampoco, y los antiinflamatorios ayudan poco.' },
+          { v: { k: 'quiz', q: 'Gabriela pide algo fuerte para el dolor. ¿Qué es lo más eficaz?', opts: ['Tramadol', 'Ejercicio aeróbico gradual con educación (± amitriptilina o duloxetina)', 'Prednisona'], a: 1 },
+            say: 'Pausa. Gabriela pide algo fuerte para el dolor. ¿Qué es lo más eficaz?',
+            exp: 'Ejercicio aeróbico gradual con educación y terapia cognitivo conductual, y si hace falta, amitriptilina en dosis baja o duloxetina. Los opioides y los esteroides no están indicados.' }
+        ] },
+        { ch: 'Cierre de los casos', sc: [
+          { v: { k: 'list', t: 'Patricia y Gabriela', items: ['Patricia: Sjögren primario; lágrimas, pilocarpina, hidroxicloroquina', 'Patricia: C4 normal, sin crioglobulinas; vigilar parótidas', 'Gabriela: fibromialgia; laboratorio normal', 'Gabriela: ejercicio, TCC, sueño; amitriptilina 10 mg', 'Gabriela: sin opioides'] },
+            say: 'Patricia tiene Sjögren primario: recibe lágrimas sin conservadores, pilocarpina e hidroxicloroquina; su C cuatro es normal y no tiene crioglobulinas, pero se vigilarán sus parótidas. Gabriela tiene fibromialgia: con laboratorio normal, inicia un programa de ejercicio, terapia cognitivo conductual, higiene del sueño y amitriptilina diez miligramos en la noche, sin opioides.' },
+          { v: { k: 'tip', kind: 'trap', t: 'Fibromialgia con VSG o CK altas: no es fibromialgia (o hay algo más). Busca polimialgia, miositis, hipotiroidismo.' },
+            say: 'Trampa: atribuir a fibromialgia un dolor con sedimentación o CK altas. Ahí hay otra cosa: polimialgia reumática, miositis o hipotiroidismo.' },
+          { v: { k: 'mnemo', t: 'Sjögren: seco + Ro/La + vigila linfoma · Fibro: dolor difuso, labs normales, ejercicio', d: 'Criterios Sjögren ≥4: biopsia 3, anti-Ro 3, Schirmer 1, tinción 1, flujo 1. Fibromialgia: sin opioides ni esteroides.' },
+            say: 'Llévate esto: Sjögren es sequedad con anti Ro, y siempre vigila el linfoma. Fibromialgia es dolor difuso con laboratorio normal, y se trata con ejercicio, no con opioides. Ahora practica en el algoritmo del taller.' }
+        ] }
+      ],
+      sections: [
+        { h: 'Síndrome de Sjögren: clínica', html: `
+<ul>
+<li>Infiltrado linfocítico de glándulas exocrinas; mujeres 40–60 años. <b>Primario</b> o <b>secundario</b> (AR, LES, esclerosis sistémica).</li>
+<li>Glandular: <b>queratoconjuntivitis seca</b> (arena, ardor), <b>xerostomía</b> (caries, candidiasis, disfagia para secos), crecimiento parotídeo, sequedad vaginal, cutánea y traqueal.</li>
+<li>Extraglandular: artralgias/artritis no erosiva, Raynaud, <b>púrpura por crioglobulinemia</b>, EPI (NSIP, neumonía intersticial linfocítica), <b>nefritis intersticial con acidosis tubular distal</b> (hipokalemia, litiasis), neuropatía periférica (sensitiva), citopenias, tiroiditis autoinmune.</li>
+</ul>` },
+        { h: 'Diagnóstico', html: `
+<ul>
+<li><b>ACR/EULAR 2016</b> (≥4 puntos, con síntomas de sequedad): biopsia de glándula salival menor con focus score ≥1 (<b>3</b>), <b>anti-Ro/SSA</b> (<b>3</b>), tinción ocular ≥5 (1), <b>Schirmer ≤5 mm/5 min</b> (1), flujo salival no estimulado ≤0.1 mL/min (1).</li>
+<li>Laboratorio: ANA, FR, anti-Ro/La, hipergammaglobulinemia policlonal, VSG alta, leucopenia.</li>
+<li>Excluir: radioterapia de cabeza y cuello, <b>VHC</b>, VIH, sarcoidosis, amiloidosis, enfermedad por <b>IgG4</b>, injerto contra huésped; fármacos anticolinérgicos.</li>
+</ul>` },
+        { h: 'Linfoma y tratamiento', html: `
+<ul>
+<li>Riesgo de <b>linfoma no Hodgkin B</b> (zona marginal/MALT, parótida) 15–20 veces mayor. Predictores: crecimiento parotídeo persistente, <b>púrpura</b>, <b>crioglobulinemia</b>, <b>C4 bajo</b>, linfopenia, componente monoclonal, centros germinales en la biopsia.</li>
+<li>Sequedad: lágrimas sin conservadores, <b>ciclosporina tópica</b>, tapones lagrimales; saliva artificial, <b>pilocarpina o cevimelina</b> (agonistas muscarínicos), flúor y revisión dental.</li>
+<li>Sistémico: <b>hidroxicloroquina</b> (artralgias, piel, fatiga); afección grave o vasculitis: glucocorticoide + <b>rituximab</b> o ciclofosfamida; EPI: micofenolato.</li>
+<li>Embarazo con anti-Ro: riesgo de <b>bloqueo AV congénito</b> y lupus neonatal; ecocardiografía fetal (PR) semanas 16–26; hidroxicloroquina reduce el riesgo.</li>
+</ul>` },
+        { h: 'Fibromialgia: diagnóstico', html: `
+<ul>
+<li>Dolor crónico generalizado por <b>sensibilización central</b> (alodinia, hiperalgesia). Mujeres 20–50 años; asociada a ansiedad, depresión, SII, migraña, disfunción temporomandibular, cistitis intersticial.</li>
+<li><b>ACR 2016</b>: dolor generalizado (≥4 de 5 regiones), ≥3 meses, <b>WPI ≥7 y SSS ≥5</b> (o WPI 4–6 y SSS ≥9). Ya no se requieren los 18 puntos dolorosos. El diagnóstico <b>no excluye</b> otra enfermedad.</li>
+<li>Laboratorio mínimo: BH, VSG/PCR, TSH, CK (y vitamina D según el caso). Evitar estudios innecesarios (ANA de rutina sin datos de autoinmunidad).</li>
+<li>VSG o CK altas, debilidad, artritis, fiebre o pérdida de peso → busca otra causa (polimialgia, miositis, hipotiroidismo, AR, LES).</li>
+</ul>` },
+        { h: 'Fibromialgia: tratamiento', html: `
+<ul>
+<li><b>No farmacológico primero</b> (EULAR 2016): educación, <b>ejercicio aeróbico y de fuerza gradual</b> (la recomendación más fuerte), terapia cognitivo-conductual, higiene del sueño, hidroterapia, tai chi o yoga.</li>
+<li>Fármacos si hace falta: <b>amitriptilina</b> en dosis baja (10–25 mg en la noche; sueño), <b>duloxetina</b> o milnaciprán (dolor + depresión), <b>pregabalina</b> (sueño, dolor), ciclobenzaprina.</li>
+<li><b>No</b>: opioides fuertes (hiperalgesia, dependencia), glucocorticoides, AINE como base.</li>
+</ul>` },
+        { h: 'Cómo lo preguntan en el examen', html: `
+<ul>
+<li>Ojos y boca secos, parótidas grandes, anti-Ro + → <b>Sjögren</b>; prueba de Schirmer y biopsia de labio.</li>
+<li>Sjögren con parótida que crece de forma persistente, púrpura y C4 bajo → <b>linfoma MALT</b>.</li>
+<li>Sjögren con hipokalemia y pH urinario alto → <b>acidosis tubular distal</b>.</li>
+<li>Sequedad con hepatitis C → excluir antes de diagnosticar Sjögren.</li>
+<li>Dolor difuso de 2 años, fatiga, sueño no reparador y laboratorio normal → <b>fibromialgia</b> → ejercicio aeróbico.</li>
+<li>Mejor tratamiento de la fibromialgia → <b>ejercicio</b>; fármaco para dolor con insomnio → amitriptilina.</li>
+</ul>` }
+      ],
+      mnemo: { t: 'Seco + Ro + vigila linfoma · Dolor difuso + labs normales + ejercicio', d: 'Sjögren ≥4 puntos (biopsia 3, anti-Ro 3, Schirmer, tinción, flujo 1). Fibromialgia: sin opioides.' },
+      pearl: 'En Sjögren, la parótida que crece persistentemente con púrpura, crioglobulinas o C4 bajo obliga a descartar linfoma.',
+      trap: 'Un dolor generalizado con VSG o CK altas no es fibromialgia hasta descartar polimialgia, miositis o hipotiroidismo; y los opioides no se usan en fibromialgia.',
+      guide: [
+        'ACR/EULAR 2016 para Sjögren (el anti-La ya no es criterio) y EULAR 2019 para su tratamiento sistémico.',
+        'ACR 2016 (revisión de criterios) y EULAR 2016 para fibromialgia: el ejercicio es la intervención con mejor evidencia.',
+        'No encontré una guía de Reuma de tu rotación en Drive; si tu profesor tiene diapositivas, compártelas y ajusto los puntos.'
+      ],
+      refs: [
+        'Shiboski CH, et al. 2016 ACR/EULAR classification criteria for primary Sjögren’s syndrome. Ann Rheum Dis 2017.',
+        'Ramos-Casals M, et al. EULAR recommendations for the management of Sjögren’s syndrome. Ann Rheum Dis 2020.',
+        'Wolfe F, et al. 2016 Revisions to the 2010/2011 fibromyalgia diagnostic criteria. Semin Arthritis Rheum 2016.',
+        'Macfarlane GJ, et al. EULAR revised recommendations for the management of fibromyalgia. Ann Rheum Dis 2017.'
+      ]
+    }
+  },
+
+  cards: [
+    ['Anticuerpos de Sjögren', 'Anti-Ro/SSA (criterio, 3 puntos) y anti-La/SSB'],
+    ['Biopsia en Sjögren', 'Glándula salival menor (labio): focus score ≥1 = 3 puntos'],
+    ['Prueba de Schirmer positiva', '≤5 mm en 5 minutos'],
+    ['Linfoma en Sjögren', 'B de zona marginal (MALT) de parótida; riesgo 15–20 veces'],
+    ['Predictores de linfoma en Sjögren', 'Parótida que crece, púrpura, crioglobulinas, C4 bajo, citopenias'],
+    ['Alteración renal típica de Sjögren', 'Nefritis intersticial con acidosis tubular distal (hipokalemia)'],
+    ['Boca seca en Sjögren: fármaco', 'Pilocarpina o cevimelina'],
+    ['Antes de diagnosticar Sjögren, excluir', 'VHC, VIH, IgG4, sarcoidosis, radioterapia, anticolinérgicos'],
+    ['Embarazo con anti-Ro', 'Riesgo de bloqueo AV congénito: vigilar PR fetal 16–26 semanas'],
+    ['Criterio de fibromialgia (ACR 2016)', 'Dolor generalizado ≥3 meses, WPI ≥7 y SSS ≥5'],
+    ['Mecanismo de la fibromialgia', 'Sensibilización central del dolor'],
+    ['Tratamiento más eficaz de la fibromialgia', 'Ejercicio aeróbico gradual + educación y TCC'],
+    ['Fármacos en fibromialgia', 'Amitriptilina baja, duloxetina, milnaciprán, pregabalina'],
+    ['Lo que NO se usa en fibromialgia', 'Opioides y glucocorticoides'],
+    ['Dolor difuso con VSG alta', 'No es fibromialgia: busca polimialgia, miositis, hipotiroidismo']
+  ],
+
+  questions: [
+    q({ id: 'sjogren-01', dif: 1, stem: 'Mujer de 50 años con ojos y boca secos y parótidas aumentadas. ¿Anticuerpo más útil?', opts: ['Anti-CCP', 'Anti-Ro/SSA', 'Anti-Scl-70', 'ANCA', 'Anti-Jo-1'], ans: 1,
+      exp: 'Anti-Ro/SSA es criterio (3 puntos) de Sjögren.', why: ['AR.', '', 'Esclerosis.', 'Vasculitis.', 'Miositis.'], ref: 'ACR/EULAR 2016' }),
+    q({ id: 'sjogren-02', dif: 2, stem: '¿Qué biopsia apoya el diagnóstico de Sjögren?', opts: ['Parótida mayor', 'Glándula salival menor del labio', 'Piel', 'Riñón', 'Médula ósea'], ans: 1,
+      exp: 'Biopsia de glándula salival menor con focus score ≥1 (3 puntos).', why: ['Solo si se sospecha linfoma.', '', 'No.', 'Solo si hay nefritis.', 'No.'], ref: 'ACR/EULAR 2016' }),
+    q({ id: 'sjogren-03', dif: 2, stem: 'Paciente con Sjögren de 10 años con parótida que crece de forma persistente, púrpura en piernas y C4 bajo. ¿Qué sospechas?', opts: ['Parotiditis viral', 'Linfoma no Hodgkin (MALT)', 'Sarcoidosis', 'Litiasis salival', 'Brote leve'], ans: 1,
+      exp: 'Predictores de linfoma: parótida persistente, púrpura/crioglobulinas, C4 bajo.', why: ['No persistente con estos datos.', '', 'No.', 'No.', 'Datos de alarma.'], ref: 'Ramos-Casals 2020' }),
+    q({ id: 'sjogren-04', dif: 2, stem: 'Mujer con Sjögren, debilidad, K 2.8 y pH urinario 6.8 con acidosis hiperclorémica. ¿Qué tiene?', opts: ['Acidosis tubular proximal', 'Acidosis tubular distal (tipo 1)', 'Hiperaldosteronismo', 'Diarrea', 'SIADH'], ans: 1,
+      exp: 'Nefritis intersticial con ATR distal: no acidifica la orina (pH >5.5), hipokalemia, litiasis.', why: ['Menos típica.', '', 'Alcalosis.', 'pH urinario bajo.', 'No.'], ref: 'Firestein' }),
+    q({ id: 'sjogren-05', dif: 1, stem: 'Fármaco para la xerostomía del Sjögren.', opts: ['Atropina', 'Pilocarpina', 'Prednisona', 'Amitriptilina', 'Oxibutinina'], ans: 1,
+      exp: 'Agonista muscarínico: pilocarpina o cevimelina.', why: ['Empeora.', '', 'No.', 'Anticolinérgica: empeora.', 'Anticolinérgica.'], ref: 'Ramos-Casals 2020' }),
+    q({ id: 'sjogren-06', dif: 2, stem: 'Antes de diagnosticar Sjögren primario en un paciente con sequedad y crioglobulinas, ¿qué infección excluyes?', opts: ['Hepatitis B', 'Hepatitis C', 'Influenza', 'H. pylori', 'Sífilis'], ans: 1,
+      exp: 'VHC causa sialoadenitis y crioglobulinemia: es criterio de exclusión.', why: ['Menos relacionada.', '', 'No.', 'No.', 'No.'], ref: 'ACR/EULAR 2016' }),
+    q({ id: 'sjogren-07', dif: 2, stem: 'Embarazada con Sjögren y anti-Ro positivo. ¿Qué vigilas en el feto?', opts: ['Peso', 'Intervalo PR (bloqueo AV congénito)', 'Malformaciones del tubo neural', 'Hidrocefalia', 'Polihidramnios'], ans: 1,
+      exp: 'Ecocardiografía fetal semanas 16–26; hidroxicloroquina reduce el riesgo.', why: ['No específico.', '', 'No.', 'No.', 'No.'], ref: 'EULAR' }),
+    q({ id: 'sjogren-08', dif: 1, stem: '¿Qué valor de Schirmer apoya el ojo seco?', opts: ['≥15 mm en 5 min', '≤5 mm en 5 min', '10 mm en 1 min', '≥30 mm', 'No se usa'], ans: 1,
+      exp: 'Schirmer ≤5 mm/5 min: 1 punto.', why: ['Normal.', '', 'No.', 'Normal.', 'Sí se usa.'], ref: 'ACR/EULAR 2016' }),
+    q({ id: 'sjogren-09', dif: 1, stem: 'Mujer de 38 años con dolor difuso de 2 años, fatiga, sueño no reparador y colon irritable; exploración y laboratorio normales. ¿Diagnóstico?', opts: ['AR temprana', 'Fibromialgia', 'Polimiositis', 'Polimialgia reumática', 'LES'], ans: 1,
+      exp: 'Dolor generalizado crónico con síntomas somáticos y laboratorio normal.', why: ['Habría sinovitis.', '', 'CK alta, debilidad.', 'Edad mayor, VSG alta.', 'Habría datos inmunológicos.'], ref: 'ACR 2016' }),
+    q({ id: 'sjogren-10', dif: 1, stem: '¿Cuál es el tratamiento con mejor evidencia en fibromialgia?', opts: ['Opioides', 'Ejercicio aeróbico gradual', 'Prednisona', 'AINE', 'Reposo'], ans: 1,
+      exp: 'EULAR 2016: el ejercicio es la recomendación más fuerte.', why: ['No indicados.', '', 'No.', 'Poco efecto.', 'Empeora.'], ref: 'EULAR 2016' }),
+    q({ id: 'sjogren-11', dif: 2, stem: 'Paciente con fibromialgia, insomnio y dolor. ¿Fármaco de inicio?', opts: ['Tramadol', 'Amitriptilina en dosis baja en la noche', 'Morfina', 'Prednisona', 'Diclofenaco'], ans: 1,
+      exp: 'Amitriptilina 10–25 mg mejora sueño y dolor.', why: ['Evitar opioides.', '', 'Contraindicado.', 'No.', 'Poco efecto.'], ref: 'EULAR 2016' }),
+    q({ id: 'sjogren-12', dif: 2, stem: 'Mujer de 70 años con "fibromialgia" de 2 meses: dolor de hombros y caderas, rigidez matutina, VSG 85. ¿Qué haces?', opts: ['Ejercicio y amitriptilina', 'Pensar en polimialgia reumática y preguntar por arteritis', 'Opioides', 'Duloxetina', 'Nada'], ans: 1,
+      exp: 'VSG alta y edad >50: no es fibromialgia; polimialgia reumática, que responde a prednisona baja.', why: ['Diagnóstico equivocado.', '', 'No.', 'No.', 'No.'], ref: 'EULAR/ACR 2015' }),
+    q({ id: 'sjogren-13', dif: 2, stem: '¿Qué estudios mínimos se piden ante sospecha de fibromialgia?', opts: ['Ninguno', 'BH, VSG o PCR, TSH y CK', 'RM de columna completa', 'Electromiografía', 'Biopsia muscular'], ans: 1,
+      exp: 'Para descartar inflamación, hipotiroidismo o miopatía; evitar estudios innecesarios.', why: ['Se recomienda un mínimo.', '', 'Innecesaria.', 'Innecesaria.', 'Innecesaria.'], ref: 'ACR 2016' }),
+    q({ id: 'sjogren-14', dif: 2, stem: 'Sjögren con artralgias y fatiga, sin afección de órganos. ¿Tratamiento sistémico?', opts: ['Ciclofosfamida', 'Hidroxicloroquina', 'Rituximab', 'Prednisona alta', 'Nada'], ans: 1,
+      exp: 'Hidroxicloroquina para manifestaciones articulares y cutáneas.', why: ['Para afección grave.', '', 'Para afección grave/vasculitis.', 'No.', 'Puede ayudar.'], ref: 'Ramos-Casals 2020' }),
+    q({ id: 'sjogren-15', dif: 3, stem: '¿Qué tipo de linfoma es el más asociado a Sjögren?', opts: ['Hodgkin', 'B de la zona marginal (MALT)', 'Burkitt', 'T periférico', 'Folicular'], ans: 1,
+      exp: 'Linfoma B de zona marginal extraganglionar (MALT), sobre todo en parótida.', why: ['No.', '', 'No.', 'No.', 'Menos.'], ref: 'Ramos-Casals 2020' })
+  ],
+
+  cases: [
+    { id: 'g-sjogren', topic: 'sjogren', subj: 'reuma',
+      title: 'La parótida que no baja', place: 'Consulta',
+      patient: { name: 'Patricia', age: 52, sex: 'M', skin: '#E2B08A', hair: '#5A4A3A', gown: '#C6E84A' },
+      intro: 'Un año con ojos y boca secos, caries nuevas, parótidas que se hinchan a ratos y artralgias.',
+      extra: { label: 'C4', unit: 'mg/dL' },
+      start: { FC: 78, PAS: 122, PAD: 76, SpO2: 98, FR: 16, X: 18 },
+      nodes: [
+        { tag: 'Consulta 1', ecg: 'normal',
+          text: 'ANA 1:320, FR positivo.',
+          q: '¿Qué pides para confirmar?',
+          A: { t: 'Anti-Ro/La, Schirmer y biopsia de glándula salival menor; VHC y VIH', ok: true, res: 'Anti-Ro +, Schirmer 3 mm, biopsia focus 2. VHC y VIH negativos.' },
+          B: { t: 'Anti-CCP y empezar metotrexato', ok: false, res: 'No explica la sequedad.' },
+          why: 'Criterios ACR/EULAR 2016 y exclusión de VHC/VIH.' },
+        { tag: 'Tratamiento', ecg: 'normal',
+          text: 'Sjögren primario sin afección de órganos.',
+          q: '¿Qué indicas?',
+          A: { t: 'Lágrimas sin conservadores, pilocarpina, flúor dental e hidroxicloroquina', ok: true, res: 'Mejora la sequedad y las artralgias.' },
+          B: { t: 'Prednisona 1 mg/kg', ok: false, res: 'Efectos adversos sin beneficio en la sequedad.' },
+          why: 'Tratamiento sintomático e hidroxicloroquina para artralgias.' },
+        { tag: '3 años después', ecg: 'normal', vit: { X: 8 },
+          text: 'Parótida derecha crecida hace 4 meses, púrpura en piernas, crioglobulinas positivas, C4 bajo.',
+          q: '¿Qué haces?',
+          A: { t: 'Biopsia de parótida e imagen: descartar linfoma', ok: true, res: 'Linfoma MALT de parótida: se refiere a hematología.' },
+          B: { t: 'Antibiótico por parotiditis', ok: false, res: 'El linfoma avanza sin diagnóstico.' },
+          why: 'Parótida persistente + púrpura + crioglobulinas + C4 bajo: alto riesgo de linfoma.' }
+      ] }
+  ],
+
+  algos: {
+    sjogrenalgo: {
+      title: 'Sequedad o dolor difuso: ¿Sjögren, fibromialgia u otra cosa?', topics: ['sjogren'], start: 'tipo',
+      nodes: {
+        tipo: { q: '¿Qué predomina?', opts: [{ t: 'Ojos y boca secos', go: 'excl' }, { t: 'Dolor difuso crónico', go: 'labs' }] },
+        excl: { q: '¿Hay causa alternativa? (VHC, VIH, radioterapia, IgG4, anticolinérgicos)', opts: [{ t: 'Sí', go: 'otra' }, { t: 'No', go: 'crit' }] },
+        crit: { q: 'Criterios: biopsia (3) + anti-Ro (3) + Schirmer/tinción/flujo (1 c/u). ¿Suma 4 o más?', opts: [{ t: 'Sí', go: 'alarma' }, { t: 'No', go: 'sicca' }] },
+        alarma: { q: '¿Datos de linfoma? (parótida persistente, púrpura, crioglobulinas, C4 bajo)', opts: [{ t: 'No', go: 'sjtx' }, { t: 'Sí', go: 'linfoma' }] },
+        labs: { q: 'BH, VSG/PCR, TSH y CK:', opts: [{ t: 'Normales', go: 'fibro' }, { t: 'VSG alta en mayor de 50 con rigidez de cinturas', go: 'pmr' }, { t: 'CK alta con debilidad', go: 'mio' }] },
+        otra: { end: 'Sequedad secundaria a otra causa', d: 'Trata o suspende la causa (VHC, fármacos anticolinérgicos).' },
+        sicca: { end: 'Síndrome seco sin criterios', d: 'Tratamiento sintomático y reevaluar.' },
+        sjtx: { end: 'Sjögren: sintomático + hidroxicloroquina', d: 'Lágrimas, pilocarpina, flúor; vigilar datos de linfoma.' },
+        linfoma: { end: 'Descartar linfoma MALT', d: 'Biopsia de parótida, imagen; hematología.' },
+        fibro: { end: 'Fibromialgia', d: 'Ejercicio gradual, educación, TCC, sueño; amitriptilina o duloxetina si hace falta. Sin opioides.' },
+        pmr: { end: 'Polimialgia reumática', d: 'Prednisona 12.5–25 mg; buscar arteritis de células gigantes.' },
+        mio: { end: 'Miopatía', d: 'Estudio de miositis o hipotiroidismo.' }
+      },
+      cases: [
+        { t: 'Patricia, 52 años, con sequedad.', data: [['VHC/VIH', 'Negativos'], ['Anti-Ro', '+'], ['Biopsia', 'Focus 2'], ['C4', 'Normal']], path: { tipo: 0, excl: 1, crit: 0, alarma: 0 }, end: 'sjtx' },
+        { t: 'Gabriela, 41 años, con dolor de todo el cuerpo.', data: [['Labs', 'Normales']], path: { tipo: 1, labs: 0 }, end: 'fibro' },
+        { t: 'Hombre con boca seca que toma amitriptilina y oxibutinina.', data: [['Anti-Ro', '−']], path: { tipo: 0, excl: 0 }, end: 'otra' },
+        { t: 'Mujer de 72 años con dolor de hombros y caderas.', data: [['VSG', '90'], ['CK', 'Normal']], path: { tipo: 1, labs: 1 }, end: 'pmr' },
+        { t: 'Sjögren de 8 años con parótida crecida 5 meses y púrpura.', data: [['Crioglobulinas', '+'], ['C4', 'Bajo']], path: { tipo: 0, excl: 1, crit: 0, alarma: 1 }, end: 'linfoma' }
+      ]
+    }
+  },
+
+  sliders: {
+    wpi: { title: 'Fibromialgia: índice de dolor generalizado (WPI)', topics: ['sjogren'], label: 'Regiones dolorosas (WPI, de 19)', unit: '', min: 0, max: 19, step: 1, start: 8,
+      intro: 'ACR 2016: WPI ≥7 con SSS ≥5, o WPI 4–6 con SSS ≥9; dolor en ≥4 de 5 regiones y ≥3 meses.',
+      bands: [[3, 'WPI bajo', 'ok', 'No cumple el criterio de dolor generalizado. Busca dolor regional (tendinopatía, OA).'], [6, 'WPI 4 a 6', 'warn', 'Cumple solo si la escala de gravedad de síntomas (SSS) es ≥9.'], [19, 'WPI ≥7', 'bad', 'Cumple con SSS ≥5 y dolor ≥3 meses en ≥4 regiones. Laboratorio mínimo normal → fibromialgia: ejercicio, TCC, sueño.']] }
+  }
+};
