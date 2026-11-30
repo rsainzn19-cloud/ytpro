@@ -1,11 +1,13 @@
 """Portal Resultados iPLUS (resultados.tecsalud.mx).
 
-  * `descubrir()`: equivalente a DevTools > Network. Graba el tráfico mientras
-    haces una búsqueda y deja un resumen SIN datos de pacientes. Si ahí aparece
-    una API JSON, se agrega aquí una clase PortalAPI con esas rutas (misma
-    interfaz `leer_varios`) y el resto del script no cambia.
-  * PortalUI: Playwright llena la búsqueda, abre cada tarjeta y lee la tabla.
-    Los selectores están en SEL y se pueden ajustar en portal_sel.json.
+  * PortalUI: Playwright con la interfaz actual del portal (nov 2026):
+      - un solo campo "Nombres" para buscar (nombre y apellidos juntos),
+      - lista de muestras con flecha para expandir; adentro, cada estudio
+        (LABHEM, LABQUI, LABEAB...) se expande otra vez,
+      - paginador que por defecto muestra 10 (se cambia a 50).
+    La lectura del texto y el mapeo a filas están en zb/iplus.py (sin red, con pruebas).
+  * `descubrir()`: equivalente a DevTools > Network. Si aparece una API JSON,
+    se agrega una clase PortalAPI con la misma interfaz `leer_varios`.
 
 Nada de este módulo imprime nombres: solo cama/iniciales."""
 from __future__ import annotations
@@ -18,26 +20,16 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from .modelo import Estudio, Lectura, Paciente
-from .nombres import mismo_paciente, variantes_busqueda
-from .valores import leer_fecha_portal, limpiar_valor
+from .iplus import fecha_portal, filas_muestras, parsear_muestra
+from .modelo import Lectura, Paciente
+from .nombres import mismo_paciente, sin_acentos, variantes_busqueda
 
-CODIGO = re.compile(r"\bLAB[A-Z]{2,6}\b")
-
-# Selectores por defecto. Se sobrescriben con portal_sel.json si existe.
 SEL = {
     "usuario": "input[type=email], input[name*=usu i], input[id*=usu i], input[name*=user i], "
                "input[id*=user i], input[type=text]",
     "password": "input[type=password]",
     "entrar": "button[type=submit], input[type=submit], button:has-text('Ingresar'), "
               "button:has-text('Iniciar'), button:has-text('Entrar')",
-    "nombres": r"nombre",
-    "paterno": r"apellido\s*paterno|paterno",
-    "materno": r"apellido\s*materno|materno",
-    "fecha_ini": r"fecha\s*inicial|desde|fecha\s*inicio",
-    "fecha_fin": r"fecha\s*final|hasta|fecha\s*fin",
-    "buscar": r"buscar|consultar",
-    "detalle_filas": "tr",
 }
 
 
@@ -46,106 +38,87 @@ def cargar_selectores(ruta: Path) -> None:
         SEL.update(json.loads(ruta.read_text(encoding="utf-8")))
 
 
-# ------------------------------------------------------------ utilidades ----
+# --- JS que corre dentro de la página (probado a mano en el portal real) ------
 
-async def _campo(page, patron: str):
-    """Campo por etiqueta, placeholder, name o id (en ese orden)."""
-    rx = re.compile(patron, re.IGNORECASE)
-    for loc in (page.get_by_label(rx), page.get_by_placeholder(rx)):
-        if await loc.count():
-            return loc.first
-    css = ", ".join(f"input[{a}*='{p}' i]" for a in ("name", "id", "formcontrolname")
-                    for p in re.split(r"\W+", patron.split("|")[-1]) if p)
-    loc = page.locator(css)
-    return loc.first if await loc.count() else None
+_JS_BASE = r"""
+window.__zb = window.__zb || {};
+__zb.sleep = ms => new Promise(r => setTimeout(r, ms));
+__zb.leafs = () => [...document.querySelectorAll('body *')].filter(e => !e.children.length && e.textContent.trim());
+__zb.setIn = (el, v) => { const s = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+  s.call(el, v); el.dispatchEvent(new Event('input', {bubbles: true})); el.dispatchEvent(new Event('change', {bubbles: true})); };
+__zb.campoNombres = () => [...document.querySelectorAll('input')].find(i =>
+  /Nombres/i.test(i.getAttribute('aria-label') || i.placeholder || i.closest('mat-form-field')?.innerText || ''));
+__zb.total = () => { const m = document.body.innerText.match(/\d+ - \d+ de (\d+)|0 de 0/); return m ? (m[1] ? +m[1] : 0) : -1; };
+__zb.sesionCaida = () => [...document.querySelectorAll('input[type=password]')].some(i => i.offsetParent);
+"""
 
-
-async def _llenar(page, patron: str, valor: str) -> bool:
-    c = await _campo(page, patron)
-    if c is None:
-        return False
-    await c.fill("")
-    if valor:
-        await c.fill(valor)
-    return True
-
-
-async def _llenar_fecha(page, patron: str, f: datetime) -> None:
-    c = await _campo(page, patron)
-    if c is None:
-        return
-    tipo = (await c.get_attribute("type")) or ""
-    await c.fill(f.strftime("%Y-%m-%d") if tipo == "date" else f.strftime("%d/%m/%Y"))
-    await c.press("Tab")
-
-
-# Marca con data-zb las "tarjetas": el contenedor más chico que tiene un
-# código LABxxx y una fecha.
-_JS_TARJETAS = r"""
-() => {
-  const cod = /\bLAB[A-Z]{2,6}\b/, fec = /\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}/;
-  document.querySelectorAll('[data-zb]').forEach(e => e.removeAttribute('data-zb'));
-  const todos = [...document.querySelectorAll('body *')].filter(e => {
-    const t = e.innerText || ''; return e.offsetParent !== null && cod.test(t) && fec.test(t);
-  });
-  const minimos = todos.filter(e => !todos.some(o => o !== e && e.contains(o)));
-  minimos.forEach((e, i) => e.setAttribute('data-zb', String(i)));
-  return minimos.map(e => e.innerText);
+_JS_BUSCAR = r"""
+async (q) => {
+  const inp = __zb.campoNombres(); if (!inp) return 'SIN_CAMPO';
+  const antes = document.body.innerText;
+  __zb.setIn(inp, q); await __zb.sleep(300);
+  const b = [...document.querySelectorAll('button')].find(x => x.innerText.includes('Buscar'));
+  b.click();
+  for (let i = 0; i < 40; i++) {
+    await __zb.sleep(500);
+    if (__zb.sesionCaida()) return 'SESION';
+    const t = document.body.innerText;
+    if (t !== antes && __zb.total() >= 0 && !/Cargando/.test(t)) break;
+  }
+  // 50 por página (por defecto son 10 y se pierden muestras)
+  const pg = (document.body.innerText.match(/Elementos por página:\s*\n?\s*(\d+)/) || [])[1];
+  if (pg && pg !== '50') {
+    const sel = document.querySelector('mat-paginator mat-select, .mat-mdc-paginator mat-select');
+    if (sel) { sel.click(); await __zb.sleep(600);
+      const op = [...document.querySelectorAll('mat-option')].find(o => o.innerText.trim() === '50');
+      if (op) { op.click(); await __zb.sleep(2500); } }
+  }
+  return document.body.innerText;
 }
 """
 
-_JS_FILAS = r"""
-(sel) => [...document.querySelectorAll(sel)]
-  .filter(r => r.offsetParent !== null)
-  .map(r => [...r.querySelectorAll('td,th')].map(c => (c.innerText || '').trim()))
-  .filter(c => c.length >= 2)
+_JS_EXPANDIR = r"""
+async ([dt, nth]) => {
+  const els = __zb.leafs().filter(e => e.textContent.trim() === dt);
+  const el = els[nth - 1]; if (!el) return null;
+  let row = el;
+  for (let i = 0; i < 6 && row; i++) { row = row.parentElement;
+    const bt = [...row.querySelectorAll('button,mat-icon,[role=button]')].find(z => z.textContent.includes('keyboard_arrow_down'));
+    if (bt) { bt.click(); break; } }
+  await __zb.sleep(2200);
+  const seg = () => { const t = document.body.innerText; let idx = -1;
+    for (let q = 0; q < nth; q++) idx = t.indexOf(dt, idx + 1);
+    const nx = t.slice(idx + 20).search(/\d\d\/\d\d\/\d{4} \d\d:\d\d/);
+    return t.slice(idx, nx < 0 ? undefined : idx + 20 + nx); };
+  const codes = [...seg().matchAll(/(LAB[A-Z]+\d+)/g)].map(m => m[1]);
+  const btnNear = e => { let p = e; for (let i = 0; i < 7 && p; i++) { p = p.parentElement; if (!p) break;
+      const b = [...p.querySelectorAll('button,mat-icon,[role=button]')].find(z => /keyboard_arrow_(down|up)|expand_(more|less)/.test(z.textContent));
+      if (b) return b; } return null; };
+  for (const c of codes) for (const e of __zb.leafs().filter(e => e.textContent.trim().startsWith(c))) {
+    const bb = btnNear(e); if (bb && bb.textContent.includes('down')) { bb.click(); await __zb.sleep(500); } }
+  await __zb.sleep(1300);
+  return seg();
+}
 """
 
 
-def _datos_tarjeta(texto: str) -> dict:
-    cod = CODIGO.search(texto)
-    m = re.search(r"creaci[oó]n\W*([^\n]+)", texto, re.IGNORECASE)
-    fecha = leer_fecha_portal(m.group(1)) if m else leer_fecha_portal(texto)
-    est = re.search(r"(parcialmente\s+validad[ao]|validad[ao]|pendiente|en\s+proceso)", texto, re.I)
-    lineas = [l.strip() for l in texto.splitlines() if l.strip()]
-    titulo = ""
-    for i, l in enumerate(lineas):
-        if cod and cod.group(0) in l:
-            resto = l.replace(cod.group(0), "").strip(" -:|")
-            titulo = resto or (lineas[i + 1] if i + 1 < len(lineas) else "")
-            break
-    return {"codigo": cod.group(0) if cod else "", "fecha": fecha, "titulo": titulo,
-            "estatus": est.group(1) if est else "", "texto": texto}
+class SesionCaida(Exception):
+    pass
 
-
-def _valores_de_filas(filas: list[list[str]]) -> list[tuple[str, str]]:
-    out, vistos = [], set()
-    for celdas in filas:
-        analito = celdas[0].strip()
-        if not analito or re.match(r"^(prueba|analito|estudio|par[aá]metro|resultado)$", analito, re.I):
-            continue
-        v = limpiar_valor(celdas[1])
-        if v is None or (analito, v) in vistos:
-            continue
-        vistos.add((analito, v))
-        out.append((analito, v))
-    return out
-
-
-# --------------------------------------------------------------- PortalUI ---
 
 class PortalUI:
     def __init__(self, url: str, usuario: str, password: str, headless: bool = True,
-                 paralelo: int = 4, carpeta_debug: Path | None = None):
+                 paralelo: int = 3, carpeta_debug: Path | None = None, alias: dict | None = None):
         self.url, self.usuario, self.password = url.rstrip("/"), usuario, password
         self.headless, self.paralelo, self.debug = headless, paralelo, carpeta_debug
+        self.alias = alias or {}
 
     async def __aenter__(self):
         from playwright.async_api import async_playwright
         self._pw = await async_playwright().start()
         self.browser = await self._pw.chromium.launch(
             headless=self.headless, executable_path=os.getenv("CHROMIUM_PATH") or None)
-        ctx = await self.browser.new_context(locale="es-MX")
+        ctx = await self.browser.new_context(locale="es-MX", viewport={"width": 1400, "height": 900})
         page = await ctx.new_page()
         await self.login(page)
         self.estado = await ctx.storage_state()
@@ -162,106 +135,97 @@ class PortalUI:
         await page.locator(SEL["password"]).first.fill(self.password)
         await page.locator(SEL["entrar"]).first.click()
         await page.wait_for_load_state("networkidle")
-        await page.wait_for_timeout(1000)
+        await page.wait_for_timeout(1500)
         if await page.locator(SEL["password"]).count() and await page.locator(SEL["password"]).first.is_visible():
             raise SystemExit("No pude iniciar sesión en el portal: revisa PORTAL_USUARIO/PORTAL_PASSWORD en .env")
 
     async def _pagina(self):
-        ctx = await self.browser.new_context(locale="es-MX", storage_state=self.estado)
-        return ctx, await ctx.new_page()
+        ctx = await self.browser.new_context(locale="es-MX", storage_state=self.estado,
+                                             viewport={"width": 1400, "height": 900})
+        page = await ctx.new_page()
+        await page.goto(self.url + "/results/query-results", wait_until="networkidle")
+        await page.evaluate(_JS_BASE)
+        return ctx, page
 
-    async def _buscar(self, page, n: str, p: str, m: str, desde: datetime, hasta: datetime) -> list[dict]:
-        if "/login" in page.url or page.url == "about:blank":
-            await page.goto(self.url, wait_until="networkidle")
-        await _llenar(page, SEL["nombres"], n)
-        await _llenar(page, SEL["paterno"], p)
-        await _llenar(page, SEL["materno"], m)
-        await _llenar_fecha(page, SEL["fecha_ini"], desde)
-        await _llenar_fecha(page, SEL["fecha_fin"], hasta)
-        await page.get_by_role("button", name=re.compile(SEL["buscar"], re.I)).first.click()
-        await page.wait_for_load_state("networkidle")
-        await page.wait_for_timeout(800)
-        textos = await page.evaluate(_JS_TARJETAS)
-        return [dict(_datos_tarjeta(t), idx=i) for i, t in enumerate(textos)]
+    async def _buscar(self, page, q: str) -> str:
+        r = await page.evaluate(_JS_BUSCAR, q)
+        if r == "SESION":
+            raise SesionCaida()
+        if r == "SIN_CAMPO":
+            raise RuntimeError("no encontré el campo Nombres")
+        return r
 
-    async def _abrir(self, page, tarjeta: dict) -> list[tuple[str, str]]:
-        antes = {tuple(f) for f in await page.evaluate(_JS_FILAS, SEL["detalle_filas"])}
-        url_antes = page.url
-        await page.locator(f"[data-zb='{tarjeta['idx']}']").click()
-        await page.wait_for_load_state("networkidle")
-        await page.wait_for_timeout(600)
-        filas = [f for f in await page.evaluate(_JS_FILAS, SEL["detalle_filas"]) if tuple(f) not in antes]
-        valores = _valores_de_filas(filas)
-        # cerrar: modal -> Escape; página nueva -> atrás; acordeón -> clic otra vez
-        if page.url != url_antes:
-            await page.go_back(wait_until="networkidle")
-            await page.evaluate(_JS_TARJETAS)
-        elif await page.locator("[role=dialog]").count():
-            await page.keyboard.press("Escape")
-        else:
-            loc = page.locator(f"[data-zb='{tarjeta['idx']}']")
-            if await loc.count():
-                await loc.click()
-        await page.wait_for_timeout(300)
-        return valores
-
-    async def _una_lectura(self, page, pac: Paciente, desde: datetime, hasta: datetime) -> Lectura:
+    async def _una_lectura(self, page, pac: Paciente, desde: datetime) -> Lectura:
         lec = Lectura(paciente=pac)
-        for n, p, m in variantes_busqueda(pac.nombre):
-            tarjetas = await self._buscar(page, n, p, m, desde, hasta)
-            if not tarjetas:
+        consultas = [self.alias[pac.cama]] if pac.cama in self.alias else []
+        consultas += [" ".join(x for x in v if x) for v in variantes_busqueda(pac.nombre)]
+        for q in dict.fromkeys(sin_acentos(c).upper() for c in consultas):
+            texto = await self._buscar(page, q)
+            filas = [f for f in filas_muestras(texto) if mismo_paciente(pac.nombre, f[1])]
+            if not filas:
                 continue
-            if not p:   # búsqueda solo por nombre: aceptar solo si el nombre coincide
-                tarjetas = [t for t in tarjetas if mismo_paciente(pac.nombre, t["texto"])]
-                if not tarjetas:
-                    continue
             lec.encontrado = True
-            for t in tarjetas:
-                if not t["codigo"] or not t["fecha"]:
+            lec.consulta = q
+            for dt, _nombre, nth in filas:
+                if fecha_portal(dt) < desde:
                     continue
-                if t["estatus"] and not re.search("validad", t["estatus"], re.I):
-                    lec.avisos.append(f"{t['codigo']} {t['fecha']:%d/%m %H:%M}: {t['estatus']} (sin resultados)")
+                await page.evaluate(_JS_BASE)
+                seg = await page.evaluate(_JS_EXPANDIR, [dt, nth])
+                if not seg:
+                    lec.avisos.append(f"{dt[:16]}: no pude abrir la muestra")
                     continue
-                vals = await self._abrir(page, t)
-                if vals:
-                    lec.estudios.append(Estudio(t["codigo"], t["titulo"], t["fecha"], t["estatus"], vals))
-                else:
-                    lec.avisos.append(f"{t['codigo']} {t['fecha']:%d/%m %H:%M}: no pude leer valores")
+                mu = parsear_muestra(seg)
+                if not mu.filas and not mu.extras:
+                    lec.avisos.append(f"{mu.fecha:%d/%m %H:%M}: muestra sin valores (pendiente o NA)")
+                    continue
+                lec.muestras.append(mu)
             break
         return lec
 
-    async def leer(self, pac: Paciente, desde: datetime, hasta: datetime, doble: bool = True) -> Lectura:
-        ctx, page = await self._pagina()
-        try:
-            a = await self._una_lectura(page, pac, desde, hasta)
-            if not doble or not a.encontrado:
+    async def leer(self, pac: Paciente, desde: datetime, doble: bool = True) -> Lectura:
+        for intento in range(2):
+            ctx, page = await self._pagina()
+            try:
+                a = await self._una_lectura(page, pac, desde)
+                if not doble or not a.encontrado:
+                    return a
+                # Regla de Rick: segunda lectura y comparar; solo se queda lo que coincide.
+                b = await self._una_lectura(page, pac, desde)
+                cb = {m.clave() for m in b.muestras}
+                ok = [m for m in a.muestras if m.clave() in cb]
+                for m in a.muestras:
+                    if m.clave() not in cb:
+                        a.avisos.append(f"{m.fecha:%d/%m %H:%M}: las 2 lecturas no coinciden, no se escribe")
+                a.muestras = ok
                 return a
-            # Regla de Rick: segunda lectura y comparar. Solo se queda lo que coincide.
-            b = await self._una_lectura(page, pac, desde, hasta)
-            claves_b = {e.clave() for e in b.estudios}
-            ok = [e for e in a.estudios if e.clave() in claves_b]
-            for e in a.estudios:
-                if e.clave() not in claves_b:
-                    a.avisos.append(f"{e.codigo} {e.fecha:%d/%m %H:%M}: las 2 lecturas no coinciden, no se escribe")
-            a.estudios = ok
-            return a
-        except Exception as ex:  # noqa: BLE001
-            if self.debug:
-                self.debug.mkdir(parents=True, exist_ok=True)
-                await page.screenshot(path=str(self.debug / f"error-cama-{pac.cama}.png"))
-            lec = Lectura(paciente=pac)
-            lec.avisos.append(f"error leyendo el portal: {type(ex).__name__}")
-            return lec
-        finally:
-            await ctx.close()
+            except SesionCaida:
+                if intento == 0:
+                    p2 = await ctx.new_page()
+                    await self.login(p2)
+                    self.estado = await ctx.storage_state()
+                    continue
+                lec = Lectura(paciente=pac)
+                lec.avisos.append("se cerró la sesión del portal")
+                return lec
+            except Exception as ex:  # noqa: BLE001
+                if self.debug:
+                    self.debug.mkdir(parents=True, exist_ok=True)
+                    try:
+                        await page.screenshot(path=str(self.debug / f"error-cama-{pac.cama}.png"))
+                    except Exception:  # noqa: BLE001
+                        pass
+                lec = Lectura(paciente=pac)
+                lec.avisos.append(f"error leyendo el portal: {type(ex).__name__}")
+                return lec
+            finally:
+                await ctx.close()
 
-    async def leer_varios(self, pacientes: list[tuple[Paciente, datetime]], hasta: datetime,
-                          doble: bool = True) -> list[Lectura]:
+    async def leer_varios(self, pacientes: list[tuple[Paciente, datetime]], doble: bool = True) -> list[Lectura]:
         sem = asyncio.Semaphore(self.paralelo)
 
         async def uno(pac, desde):
             async with sem:
-                return await self.leer(pac, desde, hasta, doble)
+                return await self.leer(pac, desde, doble)
         return await asyncio.gather(*(uno(p, d) for p, d in pacientes))
 
 
@@ -315,14 +279,17 @@ async def descubrir(url: str, usuario: str, password: str, carpeta: Path) -> Pat
             resumen.append(linea)
         page.on("response", lambda r: asyncio.ensure_future(on_resp(r)))
 
-        await page.goto(url.rstrip("/") + "/login", wait_until="networkidle")
-        try:
-            await page.locator(SEL["usuario"]).first.fill(usuario)
-            await page.locator(SEL["password"]).first.fill(password)
-            await page.locator(SEL["entrar"]).first.click()
-        except Exception:  # noqa: BLE001
-            print("No pude llenar el login solo; inicia sesión a mano en la ventana.")
-        print("\n>>> En la ventana: busca UN paciente, abre 2-3 estudios (LABHEM, LABQUI...).")
+        await page.goto(url if not usuario else url.rstrip("/") + "/login", wait_until="networkidle")
+        if usuario:
+            try:
+                await page.locator(SEL["usuario"]).first.fill(usuario)
+                await page.locator(SEL["password"]).first.fill(password)
+                await page.locator(SEL["entrar"]).first.click()
+            except Exception:  # noqa: BLE001
+                print("No pude llenar el login solo; inicia sesión a mano en la ventana.")
+        else:
+            print("Inicia sesión a mano en la ventana.")
+        print("\n>>> En la ventana: busca UN paciente y abre 2-3 estudios (labs: LABHEM, LABQUI...; PACS: una Rx).")
         await asyncio.get_event_loop().run_in_executor(None, input, ">>> Cuando termines, presiona Enter aquí... ")
         dom = await page.evaluate("""() => [...document.querySelectorAll('body *')].slice(0, 3000).map(e => {
             let d = 0, p = e; while (p.parentElement) { d++; p = p.parentElement; }

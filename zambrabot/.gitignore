@@ -6,3 +6,5 @@ descubrimiento/
 portal_sel.json
 __pycache__/
 .pytest_cache/
+alias_busqueda.json
+descubrimiento_pacs/

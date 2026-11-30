@@ -63,9 +63,13 @@ def variantes_busqueda(nombre_completo: str) -> list[tuple[str, str, str]]:
         (sin_acentos(n), sin_acentos(m), ""),
         # primer nombre + paterno
         (sin_acentos(n.split()[0]) if n else "", sin_acentos(p), ""),
-        # solo nombre(s)
-        (sin_acentos(n), "", ""),
     ]
+    # cada nombre suelto + paterno (el portal a veces registra solo el 2o nombre)
+    for tok in (n.split()[1:] if n else []):
+        candidatos.append((sin_acentos(tok), sin_acentos(p), ""))
+    # solo nombre(s)
+    candidatos.append((sin_acentos(n), "", ""))
+    candidatos = candidatos
     vistos, salida = set(), []
     for c in candidatos:
         clave = tuple(x.strip().lower() for x in c)

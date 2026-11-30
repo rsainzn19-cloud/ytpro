@@ -3,22 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime
 
-
-@dataclass
-class Estudio:
-    """Un estudio (tarjeta) del portal: LABHEM, LABQUI, ..."""
-    codigo: str
-    titulo: str
-    fecha: datetime                      # "Fecha de creación"
-    estatus: str = ""                    # Validada / Parcialmente validada
-    valores: list[tuple[str, str]] = field(default_factory=list)  # (analito, valor limpio)
-
-    @property
-    def parcial(self) -> bool:
-        return "parcial" in self.estatus.lower()
-
-    def clave(self) -> tuple:
-        return (self.codigo, self.fecha, tuple(self.valores))
+from .iplus import Muestra
 
 
 @dataclass
@@ -37,5 +22,6 @@ class Paciente:
 class Lectura:
     paciente: Paciente
     encontrado: bool = False
-    estudios: list[Estudio] = field(default_factory=list)
+    consulta: str = ""                   # texto que funcionó en el buscador (no se imprime)
+    muestras: list[Muestra] = field(default_factory=list)
     avisos: list[str] = field(default_factory=list)   # sin nombres ni diagnósticos

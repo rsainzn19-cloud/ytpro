@@ -6,7 +6,8 @@ from pathlib import Path
 
 from .censo import Pestana, PlanCama, col_letra
 
-SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
+SCOPES = ["https://www.googleapis.com/auth/spreadsheets",
+          "https://www.googleapis.com/auth/drive.metadata.readonly"]   # para hallar el censo del día por nombre
 
 
 def _rango(titulo: str, a1: str) -> str:
@@ -33,7 +34,31 @@ def conectar(credenciales: Path, token: Path):
             flow = InstalledAppFlow.from_client_secrets_file(str(credenciales), SCOPES)
             creds = flow.run_local_server(port=0)
         token.write_text(creds.to_json())
-    return build("sheets", "v4", credentials=creds, cache_discovery=False).spreadsheets()
+    return build("sheets", "v4", credentials=creds, cache_discovery=False).spreadsheets(), \
+        build("drive", "v3", credentials=creds, cache_discovery=False)
+
+
+MESES = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre",
+         "Octubre", "Noviembre", "Diciembre"]
+
+
+def id_de(texto: str) -> str:
+    """Acepta el link completo del Sheet o solo el ID."""
+    import re
+    m = re.search(r"/d/([A-Za-z0-9_-]{20,})", texto)
+    return m.group(1) if m else texto.strip()
+
+
+def buscar_censo_del_dia(drive, fecha) -> str | None:
+    """Busca en Drive 'Cardiología D de Mes de AAAA' (el censo cambia de archivo cada día)."""
+    nombre = f"{fecha.day} de {MESES[fecha.month - 1]} de {fecha.year}"
+    q = ("mimeType='application/vnd.google-apps.spreadsheet' and trashed=false "
+         f"and name contains 'Cardiolog' and name contains '{nombre}'")
+    r = drive.files().list(q=q, orderBy="modifiedTime desc", pageSize=5,
+                           fields="files(id,name)", supportsAllDrives=True,
+                           includeItemsFromAllDrives=True).execute()
+    f = r.get("files", [])
+    return f[0]["id"] if f else None
 
 
 class Libro:
@@ -56,21 +81,18 @@ class Libro:
         return self.valores([_rango("CENSO", "A1:Z300")])[0]
 
     def leer_pestanas(self, titulos: list[str]) -> dict[str, Pestana]:
-        rangos = []
-        for t in titulos:
-            rangos += [_rango(t, "A1:A600"), _rango(t, "2:2"), _rango(t, "B1")]
-        vals = self.valores(rangos)
+        vals = self.valores([_rango(t, "A1:ZZ300") for t in titulos])
         out = {}
-        for k, t in enumerate(titulos):
-            col_a, fila2, b1 = vals[3 * k], vals[3 * k + 1], vals[3 * k + 2]
+        for t, grid in zip(titulos, vals):
             p = self.hojas[t]
             g = p.get("gridProperties", {})
             out[t] = Pestana(
                 titulo=t, sheet_id=p["sheetId"],
                 filas_grid=g.get("rowCount", 1000), columnas_grid=g.get("columnCount", 26),
-                col_a=[(f[0] if f else "") for f in col_a],
-                fila2=fila2[0] if fila2 else [],
-                b1=(b1[0][0] if b1 and b1[0] else ""),
+                col_a=[(f[0] if f else "") for f in grid],
+                fila2=grid[1] if len(grid) > 1 else [],
+                b1=(grid[0][1] if grid and len(grid[0]) > 1 else ""),
+                grid=grid,
             )
         return out
 
@@ -87,6 +109,10 @@ class Libro:
                     "range": {"sheetId": p.sheet_id, "dimension": "COLUMNS",
                               "startIndex": c, "endIndex": c + 1},
                     "inheritFromBefore": True}})
+            cols = pe.columnas_grid + len(p.insertar_columnas)
+            if p.columnas_total > cols:
+                req.append({"appendDimension": {"sheetId": p.sheet_id, "dimension": "COLUMNS",
+                                                "length": p.columnas_total - cols + 2}})
             if p.filas_necesarias > pe.filas_grid:
                 req.append({"appendDimension": {"sheetId": p.sheet_id, "dimension": "ROWS",
                                                 "length": p.filas_necesarias - pe.filas_grid + 5}})
