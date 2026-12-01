@@ -1,4 +1,4 @@
-// Tema 18 · Leucemias agudas y síndrome mielodisplásico (Hematología, semana 5)
+// Tema 18 · Leucemias agudas y síndrome mielodisplásico (Hematología, semana 7)
 const T = { topic: 'leucemias', subj: 'hemato' };
 const q = (o) => ({ ...T, ...o });
 

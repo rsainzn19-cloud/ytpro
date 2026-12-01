@@ -42,6 +42,12 @@ Los 30 temas tienen:
 - **🫀 Míralo en 3D** en la pestaña Video de los 30 temas: el órgano del tema (modelos de OrganUI / BodyParts3D) con lo
   afectado en rojo y la causa en naranja, etapas de la enfermedad, explicación al tocar y recorrido narrado
   (`src/content/80-organos3d.js`; ver `tools/organs3d/README.md`).
+- **Hematología completa**: semanas alineadas con el resumen 1P (S1–S4 anemias: abordaje, ferropénica, inflamatoria y
+  megaloblástica · S5 hemolíticas · S6 sangrado) y temas que faltaban del curso (S7 leucemias y SMD · S8 `mieloprolif` · S9
+  linfomas y LLC · S10 `mieloma` · S11 `trombosis` y `urgonco`), en `src/content/79-mieloprolif.js`, `81-mieloma.js`,
+  `82-trombosis.js` y `83-urgonco.js`. `98-practica-hemato.js` agrega guardias de hemolíticas (G6PD) y linfoma, y el
+  simulador de plaquetas; hay simuladores de INR y neutrófilos absolutos. Las semanas 7–11 de Hemato son una propuesta:
+  el resumen 2P no incluye Hemato.
 - **Reumatología completa según el calendario de la rotación** (S1 abordaje · S3 gota y pseudogota · S4 OA · S5 AR ·
   S6 espondiloartropatías y APs · S8 `les` · S9 `escleromio` · S10 `sjogren`; `src/content/76-les.js` … `78-sjogren.js`),
   con video, lección, preguntas, tarjetas, algoritmo y guardia. `C.exam.also` agrega exámenes de una materia antes del

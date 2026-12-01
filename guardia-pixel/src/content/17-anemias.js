@@ -1,4 +1,4 @@
-// Tema 8 · Anemias (Hematología, semanas 1–2)
+// Tema 8 · Anemias (Hematología, semanas 1–4)
 const T = { topic: 'anemias', subj: 'hemato' };
 const q = (o) => ({ ...T, ...o });
 

@@ -1,0 +1,264 @@
+// Tema 67 · Urgencias oncohematológicas y transfusión (Hematología, semana 11)
+const T = { topic: 'urgonco', subj: 'hemato' };
+const q = (o) => ({ ...T, ...o });
+
+export default {
+  lessons: {
+    urgonco: {
+      hook: 'Fiebre con neutrófilos <500: hemocultivos y cefepime (o pip-tazo/meropenem) en <60 min. Lisis tumoral: hidratar + alopurinol (rasburicasa si alto riesgo, no en G6PD). Dolor de espalda en cáncer + déficit: dexametasona y RM urgente. Transfundir con Hb <7 (8 en cardiópatas); plaquetas <10 000 profilácticas.',
+      nn: [], yt: 'febrile neutropenia tumor lysis syndrome spinal cord compression transfusion reactions',
+      video: [
+        { ch: 'Neutropenia febril', sc: [
+          { v: { k: 'title', t: 'Urgencias oncohematológicas', s: 'Semana 11 · Hematología' },
+            say: 'Semana once de Hematología: las urgencias oncohematológicas y la medicina transfusional. Son situaciones en las que el reloj manda: la neutropenia febril, la lisis tumoral, la leucostasis, la compresión medular, la vena cava superior, y las decisiones de transfundir y sus reacciones.' },
+          { v: { k: 'case', t: 'Fiebre en quimioterapia', p: { name: 'Sra. Mónica', age: 52, sex: 'M', skin: '#E2B08A', hair: '#3A2A1E', gown: '#FF8FD0' }, text: 'Cáncer de mama, día 10 del segundo ciclo de quimioterapia. Fiebre de 38.6 desde hace 2 horas, escalofríos. Catéter puerto.', vit: { T: '38.6', FC: '112', PA: '104/66', Neutros: '220' } },
+            say: 'La señora Mónica tiene cincuenta y dos años y cáncer de mama. Está en el día diez de su segundo ciclo de quimioterapia y desde hace dos horas tiene fiebre de treinta y ocho punto seis con escalofríos. Tiene un catéter puerto. Sus neutrófilos son de doscientos veinte.' },
+          { v: { k: 'big', h: 'Neutropenia febril', t: '<500 + fiebre', s: 'Neutrófilos <500 (o <1000 que bajarán) + T ≥38.3 una vez o ≥38.0 por 1 h. Antibiótico en <60 minutos.' },
+            say: 'Neutropenia febril es tener menos de quinientos neutrófilos, o menos de mil que se espera bajen, con una temperatura de treinta y ocho punto tres una vez o treinta y ocho sostenida una hora. Es una urgencia: el antibiótico debe entrar en menos de sesenta minutos, porque sin neutrófilos una bacteriemia mata en horas y casi no hay signos de inflamación.' },
+          { v: { k: 'flow', t: 'Primera hora', steps: ['Hemocultivos: periférico y del catéter', 'Cefepime, pip-tazo o meropenem', '+ vancomicina si: catéter infectado, piel, neumonía, choque, MRSA', 'Sin choque: no agregar vancomicina de rutina', 'MASCC 21 o más: considerar manejo ambulatorio'] },
+            say: 'En la primera hora: hemocultivos, uno periférico y otro del catéter, y un betalactámico antipseudomonas: cefepime, piperacilina con tazobactam o meropenem. Se agrega vancomicina solo si hay infección del catéter o de piel, neumonía, choque o colonización por estafilococo resistente. Con riesgo bajo por la escala MASCC, de veintiuno o más, se puede valorar manejo oral ambulatorio.' },
+          { v: { k: 'list', t: 'Si la fiebre persiste', items: ['4 a 7 días con fiebre: buscar hongos', 'TC de tórax, galactomanano', 'Antifúngico: voriconazol o equinocandina', 'Retirar catéter si S. aureus, Candida, Pseudomonas', 'Filgrastim no de rutina en el tratamiento'] },
+            say: 'Si la fiebre sigue de cuatro a siete días con antibiótico, busca hongos con tomografía de tórax y galactomanano, e inicia antifúngico. Retira el catéter si crece estafilococo dorado, Candida o pseudomonas. El filgrastim se usa para prevenir, no de rutina para tratar.' },
+          { v: { k: 'quiz', q: 'Mónica: neutrófilos 220 y fiebre. ¿Qué haces en la primera hora?', opts: ['Esperar la radiografía y el EGO', 'Hemocultivos y cefepime en menos de 60 minutos', 'Paracetamol y observar'], a: 1 },
+            say: 'Pausa. Mónica tiene neutrófilos de doscientos veinte y fiebre. ¿Qué haces en la primera hora?',
+            exp: 'Hemocultivos y cefepime, o piperacilina con tazobactam, en menos de sesenta minutos. No se espera ningún estudio para dar el antibiótico.' }
+        ] },
+        { ch: 'Lisis tumoral y leucostasis', sc: [
+          { v: { k: 'list', t: 'Síndrome de lisis tumoral', items: ['Tumores rápidos: Burkitt, LLA, LMA con blastos altos', 'K alto, fósforo alto, ácido úrico alto, Ca bajo', 'Lesión renal aguda', 'Arritmias, convulsiones', 'Puede ser espontáneo o tras iniciar tratamiento'] },
+            say: 'El síndrome de lisis tumoral aparece cuando se rompen muchas células tumorales de golpe, en tumores de crecimiento rápido como Burkitt, leucemia linfoblástica o mieloide con muchos blastos. Salen potasio, fósforo y ácido úrico; el fósforo se une al calcio y baja el calcio. Da lesión renal aguda, arritmias y convulsiones.' },
+          { v: { k: 'vs', a: 'Riesgo', b: 'Prevención', rows: [['Bajo', 'Hidratación + alopurinol', '—'], ['Intermedio', 'Hidratación + alopurinol', 'Vigilar labs c/8–12 h'], ['Alto', 'Hidratación + rasburicasa', 'NO en déficit de G6PD'], ['Establecido', 'Rasburicasa, corregir K, diálisis si falla', 'No dar calcio si no hay síntomas']] },
+            say: 'La prevención depende del riesgo: hidratación intensa con alopurinol en riesgo bajo e intermedio, y rasburicasa en riesgo alto, que degrada el ácido úrico de inmediato pero está contraindicada en déficit de G6PD porque causa hemólisis. Si ya está establecido, se corrige el potasio, se dializa si hace falta, y no se repone el calcio si no hay síntomas, porque precipita con el fósforo. Ya no se alcaliniza la orina.' },
+          { v: { k: 'list', t: 'Leucostasis', items: ['Blastos mayores de 50 000 a 100 000', 'Disnea, hipoxemia, infiltrados', 'Confusión, cefalea, alteraciones visuales', 'Citorreducción: hidroxiurea o inducción', 'Evitar transfundir eritrocitos (aumenta viscosidad)'] },
+            say: 'La leucostasis ocurre con blastos muy altos, sobre todo en leucemia mieloide: los blastos taponan la microcirculación del pulmón y el cerebro, con disnea, hipoxemia, confusión y alteraciones visuales. Se trata con citorreducción urgente, hidroxiurea o la inducción, y se evita transfundir eritrocitos porque aumenta la viscosidad.' }
+        ] },
+        { ch: 'Compresión y obstrucción', sc: [
+          { v: { k: 'list', t: 'Compresión medular maligna', items: ['Dolor de espalda nuevo en paciente con cáncer', 'Debilidad, alteración sensitiva, esfínteres', 'Dexametasona IV de inmediato', 'RM de toda la columna urgente', 'Radioterapia o cirugía descompresiva'] },
+            say: 'La compresión medular maligna: dolor de espalda nuevo en un paciente con cáncer, sobre todo de pulmón, mama, próstata o mieloma, que empeora acostado. Después aparecen debilidad, nivel sensitivo y alteración de esfínteres. Se da dexametasona intravenosa de inmediato y resonancia de toda la columna urgente, seguida de radioterapia o cirugía descompresiva. El pronóstico depende de si todavía camina al diagnóstico.' },
+          { v: { k: 'list', t: 'Síndrome de vena cava superior', items: ['Edema de cara y brazos, plétora', 'Venas colaterales en tórax', 'Peor al agacharse', 'Cáncer de pulmón y linfoma', 'Biopsia antes de esteroide si es linfoma probable'] },
+            say: 'El síndrome de vena cava superior da edema de cara y brazos, plétora y venas colaterales en el tórax, peor al agacharse. Lo causan sobre todo el cáncer de pulmón y los linfomas. Salvo que haya estridor o edema cerebral, primero se obtiene biopsia, porque el esteroide puede borrar el diagnóstico de un linfoma; luego se trata la causa o se coloca un stent.' },
+          { v: { k: 'tip', kind: 'trap', t: 'Paciente con cáncer y dolor de espalda: no esperes el déficit neurológico. Dexametasona y RM urgente.' },
+            say: 'Trampa: esperar a que aparezca debilidad. En un paciente con cáncer, el dolor de espalda nuevo ya justifica resonancia urgente; cuando aparece la paraplejía, rara vez se recupera.' }
+        ] },
+        { ch: 'Transfusión', sc: [
+          { v: { k: 'vs', a: 'Componente', b: 'Cuándo', rows: [['Eritrocitos', 'Hb menor de 7 (8 en cardiópatas o cirugía cardiaca)', 'Cada unidad sube 1 g/dL'], ['Plaquetas', 'Menor de 10 000 profiláctico; menor de 50 000 con sangrado o cirugía', 'No en PTT ni HIT'], ['Plasma fresco', 'Sangrado con TP o TTPa alargados', 'No para corregir un INR sin sangrado'], ['Crioprecipitado', 'Fibrinógeno menor de 150 con sangrado', 'CID, LPA']] },
+            say: 'La transfusión: eritrocitos con hemoglobina menor de siete, u ocho en cardiópatas, y cada unidad sube un gramo. Plaquetas de forma profiláctica con menos de diez mil, o menos de cincuenta mil si sangra o va a cirugía; no se transfunden en púrpura trombocitopénica trombótica ni en trombocitopenia por heparina. Plasma fresco solo si sangra con tiempos alargados. Y crioprecipitado si el fibrinógeno baja de ciento cincuenta con sangrado.' },
+          { v: { k: 'vs', a: 'Reacción', b: 'Pista y manejo', rows: [['Hemolítica aguda (ABO)', 'Fiebre, dolor lumbar, hipotensión, orina oscura en minutos', 'Suspender, líquidos, Coombs'], ['Febril no hemolítica', 'Fiebre aislada', 'Paracetamol; leucorreducción'], ['Alérgica / anafilaxia', 'Urticaria / anafilaxia (déficit de IgA)', 'Antihistamínico / epinefrina'], ['TRALI', 'Hipoxemia y edema no cardiogénico en 6 h, sin sobrecarga', 'Soporte'], ['TACO', 'Edema con HTA, sobrecarga', 'Diurético, transfundir lento']] },
+            say: 'Las reacciones. Hemolítica aguda por error ABO: en minutos, fiebre, dolor lumbar, hipotensión y orina oscura; se suspende la transfusión. Febril no hemolítica: fiebre aislada, la más común. Alérgica: urticaria; y anafilaxia en déficit de IgA. TRALI: hipoxemia con edema pulmonar no cardiogénico en las primeras seis horas, sin sobrecarga. Y TACO: edema por sobrecarga, con hipertensión y péptido natriurético alto, que mejora con diurético.' },
+          { v: { k: 'quiz', q: 'A los 10 minutos de transfundir: fiebre, dolor lumbar, hipotensión y orina oscura. ¿Qué haces primero?', opts: ['Paracetamol y continuar más lento', 'Suspender la transfusión de inmediato', 'Dar furosemida y continuar'], a: 1 },
+            say: 'Pausa. A los diez minutos de iniciar una transfusión, el paciente tiene fiebre, dolor lumbar, hipotensión y orina oscura. ¿Qué haces primero?',
+            exp: 'Suspender la transfusión de inmediato: es una reacción hemolítica aguda, casi siempre por error ABO. Mantén la vía con salina, da líquidos para proteger el riñón, verifica identidad y unidad, y pide Coombs directo, LDH, bilirrubina y haptoglobina.' }
+        ] },
+        { ch: 'Cierre del caso', sc: [
+          { v: { k: 'list', t: 'Mónica: final del caso', items: ['Hemocultivos y cefepime a los 35 minutos', 'Catéter limpio: sin vancomicina', 'Día 2: afebril; neutrófilos subiendo', 'Hemocultivos negativos', 'Filgrastim profiláctico en el siguiente ciclo'] },
+            say: 'A Mónica le toman hemocultivos y recibe cefepime a los treinta y cinco minutos. El catéter no tiene datos de infección y no está en choque, así que no se agrega vancomicina. Al segundo día está sin fiebre y sus neutrófilos se recuperan. Los hemocultivos salen negativos, y en el siguiente ciclo recibirá filgrastim profiláctico.' },
+          { v: { k: 'tip', kind: 'pearl', t: 'Rasburicasa en déficit de G6PD: hemólisis y metahemoglobinemia. Mide G6PD antes si hay riesgo.' },
+            say: 'Perla: la rasburicasa causa hemólisis y metahemoglobinemia en el déficit de G6PD. Si hay riesgo, mide la enzima antes de darla.' },
+          { v: { k: 'mnemo', t: 'Neutropenia febril: antibiótico <60 min · Lisis: agua + alopurinol (o rasburicasa) · Espalda + cáncer: dexa + RM', d: 'Transfundir Hb <7 (8 cardiópatas), plaquetas <10 000. Reacción hemolítica: suspender ya.' },
+            say: 'Llévate tres reflejos: neutropenia febril, antibiótico en menos de una hora; lisis, agua y alopurinol o rasburicasa; dolor de espalda con cáncer, dexametasona y resonancia. Ahora practica en la guardia de Mónica y en el algoritmo de transfusión del taller.' }
+        ] }
+      ],
+      sections: [
+        { h: 'Neutropenia febril', html: `
+<ul>
+<li>Definición: neutrófilos <b>&lt;500/µL</b> (o &lt;1000 con descenso esperado a &lt;500) + T <b>≥38.3 °C</b> una vez o ≥38.0 °C sostenida 1 h. Pocos signos inflamatorios (sin pus, sin infiltrado).</li>
+<li>Evaluación: hemocultivos (periférico + cada lumen del catéter), EGO/urocultivo, Rx de tórax, cultivos dirigidos; <b>MASCC</b> (≥21 = bajo riesgo).</li>
+<li>Empírico en <b>&lt;60 minutos</b>: <b>cefepime</b>, piperacilina-tazobactam o meropenem (o carbapenémico si BLEE). <b>Vancomicina</b> solo si: inestabilidad hemodinámica, infección del catéter o de piel/tejidos blandos, neumonía, colonización por MRSA, mucositis grave con quinolona previa.</li>
+<li>Bajo riesgo (MASCC ≥21, adherente, cerca del hospital): amoxicilina-clavulanato + ciprofloxacino oral.</li>
+<li>Fiebre persistente 4–7 días: TC de tórax, galactomanano/β-D-glucano → antifúngico (voriconazol, equinocandina, anfotericina liposomal).</li>
+<li>Prevención: <b>G-CSF</b> (filgrastim) si el riesgo de neutropenia febril del esquema es ≥20 %; profilaxis con quinolona en neutropenia profunda prolongada.</li>
+</ul>` },
+        { h: 'Síndrome de lisis tumoral', html: `
+<ul>
+<li>Tumores de alta proliferación o gran carga: Burkitt, LLA, LMA con leucocitos altos, LDCBG voluminoso; venetoclax en LLC.</li>
+<li><b>Cairo-Bishop</b> de laboratorio (≥2, de 3 días antes a 7 después del tratamiento): ácido úrico ≥8, K ≥6, fósforo ≥4.5, calcio ≤7 mg/dL. Clínico: + creatinina ≥1.5 × LSN, arritmia o convulsión.</li>
+<li>Prevención: <b>hidratación</b> (2–3 L/m²/día, uresis ≥80–100 mL/h) + <b>alopurinol</b>; <b>rasburicasa</b> en alto riesgo o ácido úrico alto (<b>contraindicada en déficit de G6PD</b>). No alcalinizar la orina.</li>
+<li>Tratamiento: manejo de hiperkalemia, fosfato bajo en dieta y quelantes, no reponer calcio si no hay síntomas; <b>hemodiálisis</b> si hay oliguria, hiperkalemia o hiperfosfatemia refractarias.</li>
+</ul>` },
+        { h: 'Otras urgencias', html: `
+<ul>
+<li><b>Leucostasis</b> (blastos &gt;50–100 mil; LMA, LMC en crisis): disnea, hipoxemia, infiltrados, alteración neurológica, priapismo. Citorreducción urgente (hidroxiurea, inducción; leucoaféresis en casos selectos). Evitar transfundir eritrocitos.</li>
+<li><b>Compresión medular</b> (pulmón, mama, próstata, mieloma, riñón): dolor de espalda nuevo → debilidad, nivel sensitivo, esfínteres. <b>Dexametasona IV</b> + <b>RM de toda la columna</b> urgente → radioterapia o cirugía descompresiva.</li>
+<li><b>Síndrome de vena cava superior</b> (pulmón, linfoma): edema facial y de brazos, colaterales, peor al agacharse. Biopsia antes de esteroide si se sospecha linfoma (salvo estridor o edema cerebral); stent endovascular; tratar la causa.</li>
+<li><b>Hipercalcemia maligna</b> (ver tema Calcio): salina, calcitonina, zoledronato/denosumab.</li>
+<li><b>Hiperviscosidad</b> (Waldenström, mieloma IgA): plasmaféresis.</li>
+<li><b>CID</b> en LPA: ATRA ya + crioprecipitado y plaquetas.</li>
+</ul>` },
+        { h: 'Indicaciones de transfusión', html: `
+<div class="tablewrap"><table class="mini">
+<tr><th>Componente</th><th>Umbral</th><th>Notas</th></tr>
+<tr><td>Concentrado eritrocitario</td><td><b>Hb &lt;7</b> (estable); &lt;8 en cardiopatía, cirugía cardiaca u ortopédica; según síntomas en SCA</td><td>1 unidad ↑ Hb ~1 g/dL. Una unidad a la vez y reevaluar</td></tr>
+<tr><td>Plaquetas</td><td><b>&lt;10 000</b> profiláctico; &lt;20 000 con fiebre/procedimiento menor; &lt;50 000 con sangrado o cirugía mayor; &lt;100 000 en neurocirugía</td><td>Evitar en PTT y HIT; en PTI solo si sangrado grave</td></tr>
+<tr><td>Plasma fresco congelado</td><td>Sangrado con TP/TTPa &gt;1.5 × o transfusión masiva</td><td>No para revertir warfarina si hay CCP</td></tr>
+<tr><td>Crioprecipitado</td><td>Fibrinógeno &lt;150 mg/dL con sangrado</td><td>CID, LPA, hemorragia obstétrica</td></tr>
+</table></div>
+<ul><li>Productos irradiados (trasplante, Hodgkin, análogos de purina: evitan EICH asociada a transfusión); leucorreducidos (menos reacciones febriles y CMV); lavados (déficit de IgA con anafilaxia previa).</li></ul>` },
+        { h: 'Reacciones transfusionales', html: `
+<div class="tablewrap"><table class="mini">
+<tr><th>Reacción</th><th>Tiempo y clínica</th><th>Manejo</th></tr>
+<tr><td><b>Hemolítica aguda</b> (ABO)</td><td>Minutos: fiebre, escalofríos, dolor lumbar/torácico, hipotensión, hemoglobinuria, CID</td><td><b>Suspender</b>, salina, verificar identidad, Coombs directo, LDH, haptoglobina; diuresis</td></tr>
+<tr><td>Febril no hemolítica</td><td>1–6 h: fiebre aislada (citocinas de leucocitos)</td><td>Suspender, descartar hemólisis; paracetamol; leucorreducción</td></tr>
+<tr><td>Alérgica / anafiláctica</td><td>Urticaria / hipotensión y broncoespasmo (déficit de IgA)</td><td>Antihistamínico / epinefrina; productos lavados o de donador IgA−</td></tr>
+<tr><td><b>TRALI</b></td><td>&lt;6 h: hipoxemia, edema pulmonar bilateral <b>no cardiogénico</b>, fiebre, hipotensión</td><td>Soporte ventilatorio; sin diuréticos</td></tr>
+<tr><td><b>TACO</b></td><td>&lt;12 h: edema por sobrecarga, <b>HTA</b>, BNP alto</td><td>Diurético, transfundir lento</td></tr>
+<tr><td>Hemolítica tardía</td><td>3–10 días: anemia, ictericia (aloanticuerpos)</td><td>Coombs; anticuerpos irregulares</td></tr>
+<tr><td>Sepsis por contaminación</td><td>Fiebre alta, choque (sobre todo plaquetas)</td><td>Suspender, cultivos, antibiótico</td></tr>
+</table></div>` },
+        { h: 'Cómo lo preguntan en el examen', html: `
+<ul>
+<li>Quimioterapia + fiebre + neutrófilos 300 → <b>cefepime</b> (o pip-tazo/meropenem) en &lt;1 h.</li>
+<li>Burkitt al día 2 de tratamiento: K 6.8, fósforo alto, calcio bajo, creatinina en ascenso → <b>lisis tumoral</b>.</li>
+<li>Paciente con déficit de G6PD y lisis → <b>no rasburicasa</b>.</li>
+<li>Cáncer de próstata con dolor dorsal nuevo y debilidad de piernas → <b>dexametasona + RM urgente</b>.</li>
+<li>Disnea e hipoxemia a las 2 h de transfundir plasma, con PVC normal y sin HTA → <b>TRALI</b>; con HTA y edema → <b>TACO</b>.</li>
+<li>Anafilaxia al transfundir en paciente con déficit de IgA → productos lavados.</li>
+<li>Paciente estable con Hb 7.8 sin cardiopatía → <b>no transfundir</b>.</li>
+</ul>` }
+      ],
+      mnemo: { t: 'Neutropenia febril <60 min · Lisis: agua + alopurinol · Espalda + cáncer: dexa + RM', d: 'Transfundir Hb <7 (8 cardiópatas), plaquetas <10 000. Reacción hemolítica: suspender ya. TRALI no cardiogénico; TACO con HTA.' },
+      pearl: 'En neutropenia febril no hay pus ni infiltrados claros: la fiebre puede ser el único signo de una sepsis grave. El antibiótico no espera estudios.',
+      trap: 'Rasburicasa en déficit de G6PD (hemólisis y metahemoglobinemia); transfundir plaquetas en PTT o HIT; y reponer calcio asintomático en lisis tumoral (precipita con el fósforo).',
+      guide: [
+        'IDSA/ASCO 2018: betalactámico antipseudomonas en <60 min; vancomicina solo con indicaciones específicas; manejo ambulatorio en bajo riesgo (MASCC ≥21).',
+        'AABB 2023: umbral restrictivo de Hb 7 g/dL en adultos estables (8 en cirugía cardiaca u ortopédica y cardiopatía preexistente).',
+        'Tu guía de Hemato (Ximena) solo cubre anemias; este tema sigue guías internacionales. Si tu profesor tiene diapositivas, compártelas y ajusto los puntos.'
+      ],
+      refs: [
+        'Taplitz RA, et al. Outpatient management of fever and neutropenia: ASCO/IDSA guideline update. J Clin Oncol 2018.',
+        'Freifeld AG, et al. Clinical practice guideline for antimicrobial agents in neutropenic patients with cancer (IDSA). Clin Infect Dis 2011.',
+        'Cairo MS, Bishop M. Tumour lysis syndrome: new therapeutic strategies and classification. Br J Haematol 2004.',
+        'Carson JL, et al. Red blood cell transfusion: 2023 AABB international guidelines. JAMA 2023.',
+        'Lewis MA, et al. Metastatic spinal cord compression. BMJ 2016.'
+      ]
+    }
+  },
+
+  cards: [
+    ['Neutropenia febril', 'Neutrófilos <500 + T ≥38.3 °C (o ≥38 por 1 h)'],
+    ['Antibiótico en neutropenia febril', 'Cefepime, pip-tazo o meropenem en <60 min'],
+    ['Cuándo agregar vancomicina', 'Choque, catéter/piel infectados, neumonía, MRSA'],
+    ['Fiebre neutropénica 4–7 días', 'Buscar hongos: TC, galactomanano; antifúngico'],
+    ['Lisis tumoral: laboratorio', 'K, fósforo y ácido úrico altos; calcio bajo'],
+    ['Prevención de lisis tumoral', 'Hidratación + alopurinol; rasburicasa si alto riesgo'],
+    ['Contraindicación de rasburicasa', 'Déficit de G6PD'],
+    ['Leucostasis', 'Blastos muy altos: disnea, hipoxemia, confusión → citorreducción'],
+    ['Compresión medular maligna', 'Dexametasona IV + RM de toda la columna urgente'],
+    ['Vena cava superior', 'Pulmón y linfoma; biopsia antes del esteroide'],
+    ['Umbral de transfusión de eritrocitos', 'Hb <7 (8 en cardiópatas)'],
+    ['Plaquetas profilácticas', '<10 000'],
+    ['Reacción hemolítica aguda', 'Fiebre, dolor lumbar, hipotensión, hemoglobinuria: suspender ya'],
+    ['TRALI vs TACO', 'TRALI: edema no cardiogénico, sin HTA; TACO: sobrecarga con HTA y BNP alto'],
+    ['Anafilaxia transfusional', 'Déficit de IgA: productos lavados'],
+    ['Productos irradiados', 'Prevenir EICH transfusional (trasplante, Hodgkin)']
+  ],
+
+  questions: [
+    q({ id: 'urgonco-01', dif: 1, stem: 'Paciente en quimioterapia con fiebre de 38.6 y neutrófilos de 220. ¿Conducta inicial?', opts: ['Esperar resultados de cultivos', 'Hemocultivos y cefepime en menos de 60 min', 'Paracetamol y observación', 'Filgrastim solo', 'Vancomicina sola'], ans: 1,
+      exp: 'Neutropenia febril: betalactámico antipseudomonas en la primera hora.', why: ['Retraso letal.', '', 'No.', 'No trata la infección.', 'No cubre gramnegativos.'], ref: 'IDSA/ASCO 2018' }),
+    q({ id: 'urgonco-02', dif: 2, stem: 'En neutropenia febril, ¿cuándo se agrega vancomicina?', opts: ['Siempre', 'Choque, infección del catéter o de piel, neumonía o MRSA', 'Nunca', 'Si la fiebre es >39', 'Si los neutrófilos son <100'], ans: 1,
+      exp: 'No de rutina; solo con indicaciones específicas.', why: ['Más toxicidad sin beneficio.', '', 'Sí en esos casos.', 'No es indicación.', 'No es indicación.'], ref: 'IDSA 2011' }),
+    q({ id: 'urgonco-03', dif: 2, stem: 'Neutropenia febril con fiebre que persiste 6 días a pesar de cefepime. ¿Qué agregas a tu estudio?', opts: ['Nada', 'TC de tórax y galactomanano; antifúngico empírico', 'Suspender todo', 'Más filgrastim', 'Aminoglucósido'], ans: 1,
+      exp: 'Fiebre persistente 4–7 días: buscar infección fúngica invasiva.', why: ['No.', '', 'No.', 'No.', 'No.'], ref: 'IDSA 2011' }),
+    q({ id: 'urgonco-04', dif: 2, stem: 'Al día 2 de quimioterapia por Burkitt: K 6.8, fósforo 8, Ca 6.6, ácido úrico 12 y creatinina en ascenso. ¿Diagnóstico?', opts: ['Hipercalcemia maligna', 'Síndrome de lisis tumoral', 'SIADH', 'Rabdomiólisis por estatina', 'Addison'], ans: 1,
+      exp: 'Cairo-Bishop clínico: lisis tumoral.', why: ['Calcio bajo.', '', 'No.', 'No.', 'No.'], ref: 'Cairo-Bishop' }),
+    q({ id: 'urgonco-05', dif: 2, stem: 'Paciente de alto riesgo de lisis tumoral con déficit de G6PD. ¿Qué evitas?', opts: ['Alopurinol', 'Rasburicasa', 'Hidratación', 'Febuxostat', 'Diálisis'], ans: 1,
+      exp: 'La rasburicasa genera peróxido de hidrógeno: hemólisis y metahemoglobinemia en G6PD.', why: ['Seguro.', '', 'Necesaria.', 'Alternativa.', 'Puede ser necesaria.'], ref: 'Cairo-Bishop' }),
+    q({ id: 'urgonco-06', dif: 3, stem: 'Lisis tumoral con calcio de 6.8 sin síntomas ni cambios en el ECG. ¿Repones calcio?', opts: ['Sí, gluconato en bolo', 'No: precipita con el fósforo; solo si hay síntomas', 'Sí, carbonato oral', 'Sí, infusión continua', 'Solo con calcitriol'], ans: 1,
+      exp: 'El fosfato de calcio precipita en riñón y tejidos.', why: ['Riesgo de precipitación.', '', 'No.', 'No.', 'No.'], ref: 'Cairo-Bishop' }),
+    q({ id: 'urgonco-07', dif: 2, stem: 'LMA con 180 000 blastos, disnea, hipoxemia y confusión. ¿Diagnóstico y conducta?', opts: ['Neumonía; antibiótico', 'Leucostasis; citorreducción urgente (hidroxiurea/inducción)', 'TEP; trombólisis', 'IC; furosemida', 'Ansiedad'], ans: 1,
+      exp: 'Leucostasis: urgencia; evitar transfundir eritrocitos.', why: ['No explica.', '', 'No.', 'No.', 'No.'], ref: 'NCCN' }),
+    q({ id: 'urgonco-08', dif: 2, stem: 'Hombre con cáncer de próstata con dolor dorsal nuevo y debilidad de piernas. ¿Qué haces primero?', opts: ['Rx simple y analgesia', 'Dexametasona IV y RM de toda la columna urgente', 'Gammagrafía ósea programada', 'Fisioterapia', 'Opioides y alta'], ans: 1,
+      exp: 'Compresión medular maligna: esteroide y RM urgente; luego radioterapia o cirugía.', why: ['Insuficiente.', '', 'Retraso.', 'No.', 'No.'], ref: 'Lewis 2016' }),
+    q({ id: 'urgonco-09', dif: 2, stem: 'Joven con masa mediastinal, edema facial y venas colaterales, sin estridor. ¿Qué haces antes del esteroide?', opts: ['Nada, esteroide ya', 'Obtener biopsia (posible linfoma)', 'Radioterapia empírica', 'Trombólisis', 'Diurético'], ans: 1,
+      exp: 'El esteroide puede borrar el diagnóstico de linfoma; si no hay compromiso de vía aérea, biopsia primero.', why: ['Riesgo de perder el diagnóstico.', '', 'Igual.', 'No.', 'No.'], ref: 'NCCN' }),
+    q({ id: 'urgonco-10', dif: 1, stem: 'Umbral de Hb para transfundir a un adulto estable sin cardiopatía.', opts: ['<10', '<9', '<7', '<5', '<12'], ans: 2,
+      exp: 'Estrategia restrictiva (AABB 2023).', why: ['Liberal.', 'Liberal.', '', 'Demasiado bajo.', 'No.'], ref: 'AABB 2023' }),
+    q({ id: 'urgonco-11', dif: 2, stem: 'Umbral de plaquetas para transfusión profiláctica en paciente estable sin sangrado.', opts: ['<100 000', '<50 000', '<10 000', '<1000', 'Nunca'], ans: 2,
+      exp: '<10 000; <50 000 si sangra o cirugía mayor.', why: ['Neurocirugía.', 'Con sangrado o cirugía.', '', 'Demasiado bajo.', 'Sí hay indicación.'], ref: 'AABB 2015' }),
+    q({ id: 'urgonco-12', dif: 2, stem: 'A los 10 minutos de iniciar eritrocitos: fiebre, dolor lumbar, hipotensión y orina oscura. ¿Primer paso?', opts: ['Paracetamol', 'Suspender la transfusión', 'Furosemida', 'Antihistamínico', 'Aumentar la velocidad'], ans: 1,
+      exp: 'Reacción hemolítica aguda: suspender, salina, verificar identidad y unidad.', why: ['No.', '', 'No primero.', 'No.', 'No.'], ref: 'AABB' }),
+    q({ id: 'urgonco-13', dif: 2, stem: 'A las 2 h de transfundir plasma: hipoxemia y edema pulmonar bilateral, PA normal, BNP normal. ¿Qué es?', opts: ['TACO', 'TRALI', 'Reacción febril', 'Alérgica', 'Hemolítica tardía'], ans: 1,
+      exp: 'TRALI: edema no cardiogénico (anticuerpos anti-HLA del donador).', why: ['Habría HTA y BNP alto.', '', 'No.', 'No.', 'No.'], ref: 'AABB' }),
+    q({ id: 'urgonco-14', dif: 2, stem: 'Anciana con IC que tras 3 unidades rápidas presenta disnea, HTA y crepitantes; BNP alto. ¿Qué es y qué haces?', opts: ['TRALI; soporte', 'TACO; diurético y transfundir más lento', 'Hemolítica; suspender', 'Alérgica; antihistamínico', 'Sepsis; antibiótico'], ans: 1,
+      exp: 'Sobrecarga circulatoria asociada a transfusión.', why: ['Sin HTA.', '', 'No.', 'No.', 'No.'], ref: 'AABB' }),
+    q({ id: 'urgonco-15', dif: 2, stem: 'Paciente con déficit de IgA que tuvo anafilaxia en una transfusión previa. ¿Qué productos usas?', opts: ['Irradiados', 'Lavados o de donador IgA negativo', 'Leucorreducidos solamente', 'Ninguno', 'Plasma fresco'], ans: 1,
+      exp: 'Los anticuerpos anti-IgA reaccionan con la IgA del plasma del donador.', why: ['Previenen EICH.', '', 'Previenen reacción febril.', 'Puede necesitarlos.', 'Contiene IgA.'], ref: 'AABB' }),
+    q({ id: 'urgonco-16', dif: 2, stem: 'Reacción transfusional más frecuente.', opts: ['Hemolítica aguda', 'Febril no hemolítica', 'TRALI', 'Anafilaxia', 'EICH'], ans: 1,
+      exp: 'Citocinas de leucocitos del donador; disminuye con leucorreducción.', why: ['Rara (error ABO).', '', 'Menos.', 'Rara.', 'Rara.'], ref: 'AABB' }),
+    q({ id: 'urgonco-17', dif: 3, stem: '¿En qué paciente se usan productos irradiados?', opts: ['Todos', 'Receptor de trasplante de progenitores o con linfoma de Hodgkin', 'Déficit de IgA', 'Cirugía menor', 'Embarazo'], ans: 1,
+      exp: 'Previenen la enfermedad injerto contra huésped asociada a transfusión.', why: ['No.', '', 'Lavados.', 'No.', 'No.'], ref: 'AABB' }),
+    q({ id: 'urgonco-18', dif: 2, stem: 'Paciente con PTT y plaquetas de 12 000 sin sangrado. ¿Transfundes plaquetas?', opts: ['Sí, siempre', 'No: puede empeorar la trombosis; recambio plasmático', 'Sí, con plasma', 'Solo si <20 000', 'Sí, con crioprecipitado'], ans: 1,
+      exp: 'En PTT las plaquetas alimentan los microtrombos; solo ante sangrado que amenaza la vida.', why: ['No.', '', 'No.', 'No.', 'No.'], ref: 'ISTH 2020' }),
+    q({ id: 'urgonco-19', dif: 2, stem: 'Fármaco que reduce el riesgo de neutropenia febril en un esquema con riesgo ≥20%.', opts: ['Eritropoyetina', 'Filgrastim (G-CSF) profiláctico', 'Rituximab', 'Dexametasona', 'Ácido fólico'], ans: 1,
+      exp: 'G-CSF primario cuando el riesgo del esquema es ≥20% (o 10–20% con factores de riesgo).', why: ['No.', '', 'No.', 'No.', 'No.'], ref: 'ASCO 2015' }),
+    q({ id: 'urgonco-20', dif: 2, stem: 'Prevención de lisis tumoral en paciente de riesgo intermedio.', opts: ['Solo observar', 'Hidratación intensa + alopurinol', 'Bicarbonato para alcalinizar', 'Restricción de líquidos', 'Calcio IV'], ans: 1,
+      exp: 'Hidratación + alopurinol; la alcalinización ya no se recomienda.', why: ['Insuficiente.', '', 'No se recomienda.', 'Contraproducente.', 'No.'], ref: 'Cairo-Bishop' })
+  ],
+
+  cases: [
+    { id: 'g-urgonco', topic: 'urgonco', subj: 'hemato',
+      title: 'Fiebre en el día 10', place: 'Urgencias',
+      patient: { name: 'Sra. Mónica', age: 52, sex: 'M', skin: '#E2B08A', hair: '#3A2A1E', gown: '#FF8FD0' },
+      intro: 'Cáncer de mama en quimioterapia, día 10 del ciclo 2. Fiebre de 38.6 y escalofríos desde hace 2 horas. Catéter puerto.',
+      extra: { label: 'Neutros', unit: '/µL' },
+      start: { FC: 112, PAS: 104, PAD: 66, SpO2: 96, FR: 20, X: 220 },
+      nodes: [
+        { tag: 'Minuto 0', ecg: 'tachy',
+          text: 'Neutrófilos 220. Sin foco evidente.',
+          q: '¿Qué haces?',
+          A: { t: 'Hemocultivos (periférico y del catéter) y cefepime en menos de 60 min', ok: true, res: 'Antibiótico a los 35 minutos.' },
+          B: { t: 'Esperar Rx y EGO para encontrar el foco', ok: false, res: 'A las 4 h: PA 78/40.', vit: { PAS: 78, PAD: 40, FC: 130 } },
+          why: 'Neutropenia febril: el antibiótico no espera.' },
+        { tag: 'Vancomicina', ecg: 'tachy',
+          text: 'Catéter sin datos de infección, sin choque, sin neumonía.',
+          q: '¿Agregas vancomicina?',
+          A: { t: 'No: no hay indicación', ok: true, res: 'Sigue estable.' },
+          B: { t: 'Sí, de rutina', ok: false, res: 'Sube la creatinina sin beneficio.' },
+          why: 'Vancomicina solo con indicaciones específicas.' },
+        { tag: 'Día 2', ecg: 'normal', vit: { FC: 90, PAS: 118, PAD: 72, X: 600 },
+          text: 'Afebril; hemocultivos sin crecimiento a 48 h.',
+          q: '¿Qué indicas para el siguiente ciclo?',
+          A: { t: 'Filgrastim profiláctico', ok: true, res: 'Sin nueva neutropenia febril.' },
+          B: { t: 'Nada', ok: false, res: 'Nueva neutropenia febril en el ciclo 3.' },
+          why: 'Tras neutropenia febril, profilaxis secundaria con G-CSF.' },
+        { tag: 'Ciclo 4', ecg: 'normal', vit: { FC: 82, PAS: 124, PAD: 74, SpO2: 97, FR: 16, X: 3200 },
+          text: 'Hb 6.8, asintomática, sin cardiopatía. Le transfunden y a los 10 minutos: fiebre, dolor lumbar, hipotensión, orina oscura.',
+          q: '¿Qué haces?',
+          A: { t: 'Suspender la transfusión ya, salina, verificar identidad, Coombs y LDH', ok: true, res: 'Error de identificación: se corrige y se recupera.', vit: { PAS: 110 } },
+          B: { t: 'Paracetamol y continuar más lento', ok: false, res: 'CID y lesión renal aguda.', vit: { PAS: 72, PAD: 40 } },
+          why: 'Reacción hemolítica aguda: suspender de inmediato.' }
+      ] }
+  ],
+
+  algos: {
+    transfusion: {
+      title: 'Transfusión: ¿qué, cuándo y qué reacción?', topics: ['urgonco', 'anemias'], start: 'que',
+      nodes: {
+        que: { q: '¿Qué se necesita?', opts: [{ t: 'Eritrocitos', go: 'hb' }, { t: 'Plaquetas', go: 'plq' }, { t: 'Hubo una reacción durante la transfusión', go: 'reac' }] },
+        hb: { q: 'Paciente estable: ¿Hb y comorbilidad?', opts: [{ t: 'Hb <7, o <8 con cardiopatía', go: 'trans' }, { t: 'Hb ≥7 sin cardiopatía ni síntomas', go: 'notrans' }] },
+        plq: { q: '¿Contexto?', opts: [{ t: '<10 000 sin sangrado', go: 'plqsi' }, { t: 'PTT o HIT', go: 'plqno' }, { t: '35 000 sin sangrado ni procedimiento', go: 'notrans' }] },
+        reac: { q: 'Clínica:', opts: [{ t: 'Minutos: fiebre, dolor lumbar, hipotensión, orina oscura', go: 'hemol' }, { t: 'Hipoxemia y edema sin HTA en <6 h', go: 'trali' }, { t: 'Edema con HTA y BNP alto', go: 'taco' }, { t: 'Fiebre aislada', go: 'febril' }] },
+        trans: { end: 'Transfundir 1 unidad y reevaluar', d: 'Cada unidad ↑ ~1 g/dL.' },
+        notrans: { end: 'No transfundir', d: 'Estrategia restrictiva; trata la causa (hierro, B12, etc.).' },
+        plqsi: { end: 'Transfundir plaquetas profilácticas', d: '<10 000; <50 000 si sangrado o cirugía.' },
+        plqno: { end: 'Evitar plaquetas', d: 'Empeoran la trombosis; solo si sangrado que amenaza la vida.' },
+        hemol: { end: 'Hemolítica aguda: suspender ya', d: 'Salina, verificar identidad, Coombs, LDH; vigilar CID y riñón.' },
+        trali: { end: 'TRALI', d: 'Soporte ventilatorio; sin diurético.' },
+        taco: { end: 'TACO', d: 'Diurético; transfundir lento.' },
+        febril: { end: 'Febril no hemolítica', d: 'Suspender, descartar hemólisis, paracetamol; leucorreducción.' }
+      },
+      cases: [
+        { t: 'Mujer de 40 años estable con Hb 7.8 por menorragia.', data: [['Cardiopatía', 'No'], ['Síntomas', 'Leves']], path: { que: 0, hb: 1 }, end: 'notrans' },
+        { t: 'Hombre con IAM y Hb 7.6.', data: [['Cardiopatía', 'Sí']], path: { que: 0, hb: 0 }, end: 'trans' },
+        { t: 'Paciente con LMA en inducción, plaquetas 6000, sin sangrado.', data: [['Plaquetas', '6000']], path: { que: 1, plq: 0 }, end: 'plqsi' },
+        { t: 'Paciente con PTT, plaquetas 14 000.', data: [['ADAMTS13', '<5%']], path: { que: 1, plq: 1 }, end: 'plqno' },
+        { t: 'A las 2 h de plasma: hipoxemia, PA normal, BNP normal.', data: [['Rx', 'Infiltrados bilaterales']], path: { que: 2, reac: 1 }, end: 'trali' }
+      ]
+    }
+  },
+
+  sliders: {
+    neutros: { title: 'Neutrófilos absolutos', topics: ['urgonco', 'leucemias'], label: 'Neutrófilos absolutos', unit: '/µL', min: 0, max: 3000, step: 50, start: 400,
+      intro: 'Cifra absoluta = leucocitos × (% segmentados + % bandas). Con fiebre, la cifra decide la urgencia.',
+      bands: [[99, 'Neutropenia profunda', 'bad', '<100: máximo riesgo de bacteriemia y hongos. Con fiebre: antibiótico en <60 min; considerar profilaxis con quinolona y antifúngica.'], [499, 'Neutropenia grave', 'bad', '<500: con fiebre es neutropenia febril → hemocultivos + cefepime/pip-tazo/meropenem en <60 min.'], [999, 'Neutropenia moderada', 'warn', '500–999: si se espera que baje, con fiebre se trata igual que <500.'], [1499, 'Neutropenia leve', 'warn', '1000–1499: riesgo bajo; busca la causa (fármacos, virus, B12, etnia: neutropenia constitucional).'], [3000, 'Normal', 'ok', '≥1500.']] }
+  }
+};

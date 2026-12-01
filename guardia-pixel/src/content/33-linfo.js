@@ -1,4 +1,4 @@
-// Tema 24 · Síndromes linfoproliferativos (Hematología, semana 6)
+// Tema 24 · Síndromes linfoproliferativos (Hematología, semana 9)
 const T = { topic: 'linfo', subj: 'hemato' };
 const q = (o) => ({ ...T, ...o });
 

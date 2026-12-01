@@ -1,4 +1,4 @@
-// Tema 16 · Paciente con sangrado (Hematología, semana 4)
+// Tema 16 · Paciente con sangrado (Hematología, semana 6)
 const T = { topic: 'sangrado', subj: 'hemato' };
 const q = (o) => ({ ...T, ...o });
 

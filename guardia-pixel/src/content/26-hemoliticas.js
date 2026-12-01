@@ -1,4 +1,4 @@
-// Tema 17 · Anemias hemolíticas (Hematología, semana 3)
+// Tema 17 · Anemias hemolíticas (Hematología, semana 5)
 const T = { topic: 'hemoliticas', subj: 'hemato' };
 const q = (o) => ({ ...T, ...o });
 
