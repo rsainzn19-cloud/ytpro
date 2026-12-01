@@ -497,6 +497,7 @@ const topicCost = (t, f = 1) => Math.max(15, Math.round((f * partLeft(t.id) * P_
 // Lo ya empezado va primero; después, prioridad y puntos débiles
 // Exámenes de una materia antes del final (C.exam.also: [{ subj, date, label }]): sus temas van primero hasta esa fecha.
 const ALSO = (C.exam.also || []).filter((x) => x.date < C.exam.date);
+const AFTER = (C.exam.also || []).filter((x) => x.date > C.exam.date); // exámenes de una materia después del final
 const subjDue = (t, d) => ALSO.some((x) => x.subj === t.subj && d && d < x.date);
 const topicScore = (t, d) => (begun(t.id) ? 10 : 0) + (subjDue(t, d) ? 6 : 0) + P_W[t.pri] * (1.25 - mastery(t.id)) - t.n * 0.001;
 // Arma los días desde `from`. Con f < 1 los bloques de tema se acortan para que la primera vuelta
@@ -563,6 +564,15 @@ function buildPlan() {
   // Si ni comprimido alcanza (poco tiempo por día), lo que falte entra como perlas rápidas antes del examen.
   const simDay = days.find((x) => x.date === C.exam.sim[1]) || days[days.length - 2] || days[days.length - 1];
   if (simDay) for (const tid of left) simDay.blocks.push({ k: 'quick', t: tid, min: 10, title: '', x: null });
+  // Después del final: días de repaso para el examen de otra materia (p. ej., Reuma al día siguiente)
+  for (const x of AFTER) for (let d = C.exam.date; d < x.date; d = addDays(d, 1)) {
+    if (d < from || days.some((y) => y.date === d)) continue;
+    const ts = C.topics.filter((t) => t.subj === x.subj).map((t) => t.id);
+    days.push({ date: d, type: dayType(d), blocks: [
+      ...(d === C.exam.date ? [{ k: 'rest', t: '', min: 0, title: `Hoy: ${C.exam.label}. Después, descansa un rato`, x: null }] : []),
+      { k: 'final', t: '', min: 40, title: `Mañana: ${x.label}. Perlas y trampas de ${SUBJ[x.subj].name}`, x: null },
+      { k: 'review', t: '', min: 30, title: '', x: ts }] });
+  }
   S.plan = { built: td, start, days: [...keep, ...days], left, fit: f };
   save();
 }
@@ -704,7 +714,7 @@ VIEWS.home = (m) => {
   <section class="count gold" aria-label="Cuenta regresiva al examen">${GEMS}
     <p class="eyebrow">${esc(C.exam.label)} · ${esc(C.exam.weight)}</p>
     <div class="count-row"><div class="bignum">${left}</div><div class="stack" style="gap:4px"><p class="px">${left === 1 ? 'día' : 'días'} para el examen</p><p class="muted small">${fmtLong(C.exam.date)} · ${esc(C.exam.place)}</p></div></div>
-    ${ALSO.filter((x) => x.date >= td).map((x) => `<p class="small"><b>${esc(x.label)}</b>: ${fmtLong(x.date)} · ${diffDays(td, x.date)} días. Sus temas van primero en tu plan.</p>`).join('')}
+    ${(C.exam.also || []).filter((x) => x.date >= td).map((x) => `<p class="small"><b>${esc(x.label)}</b>: ${fmtLong(x.date)} · ${diffDays(td, x.date)} días.${x.date < C.exam.date ? ' Sus temas van primero en tu plan.' : ' El plan cubre sus temas antes y te deja un repaso el día anterior.'}</p>`).join('')}
     <div class="meter"><span>Tiempo</span><div class="seg" style="--p:${el / tot}"><i></i></div><span>${el}/${tot} d</span></div>
     <div class="meter"><span>Temario</span><div class="seg ok" style="--p:${done / C.topics.length}"><i></i></div><span>${done}/${C.topics.length}</span></div>
   </section>

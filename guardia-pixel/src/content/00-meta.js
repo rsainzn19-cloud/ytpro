@@ -3,13 +3,13 @@
 // lessons/questions/cards/cases/anims y vuelve a correr `node build.mjs`.
 export default {
   exam: {
-    date: '2026-12-22',
+    date: '2026-12-14',
     start: '2026-11-22',
     label: 'Examen final de Medicina Interna',
     place: 'Aula por confirmar',
     weight: 'Curso completo · semanas 1 a 11',
     classes: { 5: '2026-10-27', 6: '2026-11-03' },
-    sim: ['2026-12-19', '2026-12-20'],
+    sim: ['2026-12-11', '2026-12-12'],
     also: [{ subj: 'reuma', date: '2026-12-15', label: 'Final de Reumatología' }]
   },
 

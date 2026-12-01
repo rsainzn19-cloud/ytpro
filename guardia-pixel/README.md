@@ -60,7 +60,7 @@ Los 30 temas tienen:
   [[hasta, nombre, 'ok'|'warn'|'bad', texto]] }`): FEV1/GOLD, pH pleural, CD4, lactato, MELD, TSH, sodio, T-score,
   CHA₂DS₂-VASc y FEVI. Simuladores de ECG por etapas para bradiarritmias (del ritmo sinusal al bloqueo completo y
   bloqueos de rama), taquiarritmias (FA, TSV/flutter, WPW/TV/QT largo) e insuficiencia cardiaca.
-- **Curso completo para el examen final (martes 22 de diciembre de 2026)**: 60 temas de las semanas 1 a 11 según los
+- **Curso completo para el examen final (lunes 14 de diciembre de 2026; antes martes 22)**: 60 temas de las semanas 1 a 11 según los
   resúmenes 1P y 2P/“FINAL Med Interna” y las guías de Drive. Se agregaron Cardio S7–S11 (`ic`, `bradi`, `taqui`), Endo
   S8–S11 (`hipotiroidismo`, `hipertiroidismo`, `suprarrenal`, `calcio`), Gastro S7–S11 (`eii`, `ccr`, `hepatitis`,
   `cirrosis`, `diverticular`), y dos materias nuevas: **Infectología** S1–S11 (`atb`, `micro`, `fod`, `sepsis`, `snc`, `vih`,
