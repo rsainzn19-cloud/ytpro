@@ -244,7 +244,7 @@ export default {
       stem: 'Mujer de 34 años con estenosis mitral grave sintomática; el eco transesofágico muestra un trombo en la orejuela izquierda. ¿Qué tratamiento definitivo procede?',
       opts: ['Valvuloplastia percutánea con balón', 'Cirugía de la válvula mitral', 'Betabloqueador y diurético sin intervención', 'Rivaroxabán y valvuloplastia en una semana', 'Clip mitral percutáneo'],
       ans: 1,
-      exp: 'El trombo en la AI contraindica la valvuloplastia con balón (riesgo de embolia): va a cirugía, con anticoagulación con warfarina mientras tanto.',
+      exp: 'El trombo en la AI contraindica la valvuloplastia con balón (riesgo de embolia): va a cirugía, con anticoagulación con warfarina mientras tanto. Si no urge, las guías también aceptan anticoagular 1 a 3 meses y repetir el eco transesofágico: solo si el trombo desapareció se puede hacer la valvuloplastia.',
       why: ['El trombo en la aurícula izquierda contraindica la valvuloplastia con balón por el riesgo de embolia.', '', 'Controla la frecuencia y los síntomas, pero no resuelve una estenosis grave sintomática ni el trombo.', 'En la estenosis mitral reumática se anticoagula con warfarina, no con ACOD, y una semana no basta.', 'El clip mitral percutáneo es una reparación borde a borde para insuficiencia mitral, no para estenosis.'] }),
     q('mitral', { id: 'mitral-g03', dif: 2,
       stem: 'Mujer de 25 años con clic mesosistólico y soplo telesistólico en el ápex. ¿Qué pasa cuando se pone de pie?',
