@@ -69,7 +69,7 @@ export default {
                 kind: "trap",
                 t: "Prolactina de 64 con un macroadenoma de 3 cm no es prolactinoma: un prolactinoma de ese tamaño daría cientos o miles."
               },
-              say: "La trampa: una prolactina de sesenta y cuatro con un tumor de tres centímetros no es un prolactinoma, y la cabergolina no lo va a encoger. Con defecto visual, el tratamiento es la cirugía transesfenoidal."
+              say: "La trampa del examen: macroadenoma, hemianopsia y prolactina apenas alta. No es prolactinoma ni se trata con cabergolina: con defecto visual, el tratamiento es la cirugía transesfenoidal."
             }
           ]
         },
@@ -87,7 +87,7 @@ export default {
                   "ACTH"
                 ]
               },
-              say: "Cuando el tumor destruye unas tres cuartas partes de la hipófisis sana, las hormonas se pierden en un orden típico. Primero la de crecimiento, luego las gonadotropinas, después la tirotropina y al final la corticotropina. Por eso en el adulto el primer síntoma suele ser el hipogonadismo, como la libido perdida de Ernesto. La causa más común es un macroadenoma como el suyo. Otra clásica es el síndrome de Sheehan: la mujer que no puede amamantar después de una hemorragia del parto."
+              say: "Los síntomas aparecen cuando el tumor destruye unas tres cuartas partes de la hipófisis sana, y las hormonas se pierden en un orden típico. Primero la de crecimiento, luego las gonadotropinas, después la tirotropina y al final la corticotropina. Por eso en el adulto el primer síntoma suele ser el hipogonadismo, como la libido perdida de Ernesto. La causa más común es un macroadenoma como el suyo. Otra clásica es el síndrome de Sheehan: la mujer que no puede amamantar después de una hemorragia del parto."
             },
             { v: { k: 'mech', t: 'Hipófisis aplastada: qué sale en el laboratorio',
                 nodes: [{ id: 'hip', l: 'Hipófisis', ic: 'pituitary', st: 'bad', at: [0, 0] }, { id: 'tsh', l: 'TSH baja o nl', ic: 'hormone', st: 'down', at: [1, 0] },
@@ -113,7 +113,7 @@ export default {
                 t: "Hidrocortisona",
                 u: "y después levotiroxina"
               },
-              say: "La regla de oro: si falta todo, primero hidrocortisona y después levotiroxina. Y como cualquier paciente sin corticotropina, Ernesto necesita dosis de estrés del esteroide cuando se enferme o se opere."
+              say: "Grábalo como regla de oro. Y como cualquier paciente sin corticotropina, Ernesto necesitará dosis de estrés del esteroide cada vez que se enferme o se opere."
             }
           ]
         },
