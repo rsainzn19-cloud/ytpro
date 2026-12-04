@@ -50,9 +50,9 @@ Los 30 temas tienen:
   el resumen 2P no incluye Hemato.
 - **Reumatología completa según el calendario de la rotación** (S1 abordaje · S3 gota y pseudogota · S4 OA · S5 AR ·
   S6 espondiloartropatías y APs · S8 `les` · S9 `escleromio` · S10 `sjogren`; `src/content/76-les.js` … `78-sjogren.js`),
-  con video, lección, preguntas, tarjetas, algoritmo y guardia. `C.exam.also` agrega exámenes de una materia antes del
-  final (Reuma: 15 de diciembre): sus temas suben de prioridad en el plan, el día anterior trae un repaso y el inicio muestra
-  la cuenta regresiva. `97-guardias-extra.js` completa casos de Guardia para todos los temas del curso completo.
+  con video, lección, preguntas, tarjetas, algoritmo y guardia. Reumatología entra en el mismo final del 14 de
+  diciembre. `C.exam.also` (hoy vacío) sirve para agregar el examen de una sola materia: sus temas suben de prioridad en el
+  plan, el día anterior trae un repaso y el inicio muestra la cuenta regresiva. `97-guardias-extra.js` completa casos de Guardia para todos los temas del curso completo.
 - **Práctica de los temas del curso completo** (`src/content/91-practica-neumo.js` … `96-practica-endo-1p.js`): los 30 temas
   agregados para el final tienen video de 5 capítulos (18 a 24 escenas, ~5–6 min, con caso que se resuelve al final y
   2–3 pausas de pregunta), un algoritmo con 4–6 casos en la pestaña Taller, y 16 casos de Guardia nuevos con monitor.
@@ -66,7 +66,8 @@ Los 30 temas tienen:
   `cirrosis`, `diverticular`), y dos materias nuevas: **Infectología** S1–S11 (`atb`, `micro`, `fod`, `sepsis`, `snc`, `vih`,
   `iaas`, `endocarditis`, `vacunas`, `covid`) y **Neumología** S7–S11 (`asma`, `epoc`, `neumonia`, `derrame`, `tb`)
   (`src/content/43-ic.js` … `69-covid.js`). Cada tema: lección, video narrado, 15–20 preguntas, tarjetas y recuadro de su
-  guía con “Ojo” vs guías actuales. Las materias con `nodiag: true` no entran al diagnóstico inicial de 30 preguntas.
+  guía con “Ojo” vs guías actuales. El diagnóstico inicial tiene 5 preguntas de cada una de las 8 materias (40); una materia
+  con `nodiag: true` quedaría fuera.
 - **Endocrinología por semana del curso** (resumen 1P y Guía Endocrino de Drive): S1 `hipofnf` (adenoma no funcionante,
   hipopituitarismo, diabetes insípida y SIADH; `40-hipofnf.js`), S2 `hipofisis` (funcionantes), S3–S4 `dm2` (diabetes y
   antidiabéticos), S5 `cad` (cetoacidosis y estado hiperosmolar; `41-cad.js`), S6 `insulina` (insulinoterapia;
@@ -102,14 +103,16 @@ Los 30 temas tienen:
 Calculadoras: TIMI, CKD-EPI 2021, KDIGO (LRA), FENa/FEUrea, IMC, síndrome metabólico,
 meta de LDL (ESC/EAS), Mentzer, Glasgow-Blatchford, BISAP, ACR/EULAR 2010, Wells y sPESI.
 
-El plan acomoda la primera vuelta de los 30 temas antes de los simulacros (7 y 8 de
-noviembre); si el tiempo diario no alcanza, acorta los bloques y, como último recurso,
-deja los temas que falten como "perlas rápidas" y lo avisa.
+El plan es un sprint del 4 al 13 de diciembre (2 h 30 por día por defecto, se cambia en el plan): primero
+todos los temas de prioridad alta, luego media y baja, por materia y empezando por las más débiles, con minutos por
+tema según la prioridad (referencia: alta 22, media 13, baja 7; se escalan para que todo quepa). Desde el 2.º día
+abre con 15 min de repaso; checkpoint de 20 preguntas a la mitad, simulacro de 40 el 12 y día ligero el 13. Se rehace
+desde hoy cada día; si el tiempo no alcanza, deja los temas que falten como "perlas rápidas" y lo avisa.
 
 ## Estructura
 
 - `src/content/00-meta.js`: examen, materias, los 30 temas del temario y rangos.
-- `src/content/01-diagnostico.js`: las 30 preguntas del diagnóstico (5 por materia).
+- `src/content/01-diagnostico.js`: las 40 preguntas del diagnóstico (5 por materia).
 - `src/content/10-…39-<tema>.js`: un archivo por tema con `lessons`, `compares`, `anims`,
   `cards`, `questions` y `cases`. En `lessons`, `nn` lista las clases de Ninja Nerd
   (`[slug, título]`) y `yt` es el término de búsqueda en YouTube.

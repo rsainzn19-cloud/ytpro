@@ -1,4 +1,4 @@
-// Diagnóstico inicial: 30 preguntas, 5 por materia, una por tema siempre que se pudo.
+// Diagnóstico inicial: 5 preguntas por materia (las 8 materias), una por tema siempre que se pudo.
 // why[i] explica por qué la opción i es incorrecta; en la correcta va ''.
 const D = (o) => ({ diag: true, ...o });
 
@@ -248,6 +248,88 @@ export default {
       ans: 1,
       exp: 'Periarticular: dolor con movimientos activos en un plano específico, pasivo conservado y dolor localizado. El arco doloroso de 60–120° sugiere pinzamiento subacromial. Articular: dolor y limitación con movimiento activo y pasivo en todos los planos, con aumento de volumen o derrame.',
       why: ['La artritis limitaría también el movimiento pasivo y daría derrame o calor.', '', 'La OA limita el pasivo en todos los planos, con crepitación.', 'El dolor visceral no cambia con un movimiento específico.', 'Es una sola región.'],
-      ref: 'Abordaje clínico reumatológico' })
+      ref: 'Abordaje clínico reumatológico' }),
+
+    // ───────── NEUMOLOGÍA
+    D({ id: 'dx-pu1', topic: 'asma', subj: 'neumo', dif: 2,
+      stem: 'Mujer de 27 años con asma: tiene tos y sibilancias 2 a 3 veces por semana, sin despertares nocturnos, y solo usa salbutamol de rescate. Espirometría normal entre crisis. Según GINA, ¿qué tratamiento le indicas?',
+      opts: ['Seguir solo con salbutamol cuando tenga síntomas', 'Montelukast diario como único controlador', 'Budesonida-formoterol a dosis baja cuando tenga síntomas', 'Tiotropio inhalado diario como único fármaco', 'Prednisona oral 5 días y revalorar en un mes'],
+      ans: 2,
+      exp: 'GINA ya no recomienda tratar el asma solo con salbutamol: sin corticoide inhalado aumentan las crisis graves y la muerte. En los escalones 1 y 2 lo preferido es budesonida-formoterol a dosis baja a demanda: cada inhalación de rescate lleva también antiinflamatorio. Si tuviera síntomas casi diarios o despertares cada semana, subirías a mantenimiento y rescate con el mismo inhalador (MART).',
+      why: ['Usar solo salbutamol aumenta el riesgo de crisis graves; GINA lo desaconseja.', 'Es menos eficaz que el corticoide inhalado y tiene alertas neuropsiquiátricas.', '', 'El LAMA es un agregado de escalones altos, nunca monoterapia en asma.', 'El esteroide oral es para las crisis, no para el control crónico.'],
+      ref: 'GINA 2024' }),
+
+    D({ id: 'dx-pu2', topic: 'epoc', subj: 'neumo', dif: 1,
+      stem: 'Paciente con disnea, tos crónica y exposición a tabaco o humo de leña. ¿Qué resultado de la espirometría confirma la EPOC?',
+      opts: ['FEV₁/FVC menor de 0.70 después del broncodilatador', 'FEV₁ menor del 80% del predicho antes del broncodilatador', 'Aumento del FEV₁ de 12% y 200 mL con salbutamol', 'FVC menor del 80% con FEV₁/FVC normal', 'DLCO baja con FEV₁/FVC mayor de 0.70'],
+      ans: 0,
+      exp: 'EPOC = síntomas + exposición + obstrucción que no se revierte: FEV₁/FVC posbroncodilatador menor de 0.70 (GOLD). El FEV₁ (% del predicho) no hace el diagnóstico: sirve para clasificar la gravedad (GOLD 1 a 4). En México, el humo de leña es causa frecuente en mujeres que nunca fumaron.',
+      why: ['', 'El FEV₁ gradúa la gravedad, pero el diagnóstico exige el cociente posbroncodilatador.', 'Una reversibilidad importante orienta a asma; no confirma EPOC.', 'Es un patrón restrictivo, no obstructivo.', 'Con cociente normal no hay obstrucción; la DLCO baja orienta a enfermedad intersticial o vascular.'],
+      ref: 'GOLD 2025' }),
+
+    D({ id: 'dx-pu3', topic: 'epoc', subj: 'neumo', dif: 2,
+      stem: 'Hombre de 67 años, exfumador, con EPOC confirmada. Disnea al caminar en plano (mMRC 2), CAT de 18 y 2 exacerbaciones el último año tratadas en casa con prednisona. Eosinófilos: 380/µL. No usa ningún inhalador de mantenimiento. ¿Qué inicias?',
+      opts: ['Salbutamol de rescate como único inhalador', 'LABA + LAMA + corticoide inhalado en un dispositivo', 'LABA + corticoide inhalado, sin LAMA', 'LAMA solo y revalorar en 3 meses', 'Azitromicina diaria como primer tratamiento'],
+      ans: 1,
+      exp: 'Con 2 o más exacerbaciones moderadas en un año (o 1 que lo hospitalizó) es grupo E de GOLD: se inicia LABA + LAMA y, si los eosinófilos son de 300/µL o más, se agrega corticoide inhalado (triple terapia, de preferencia en un solo inhalador). Eosinófilos altos = el corticoide inhalado sí reduce exacerbaciones. Su efecto adverso que más se pregunta: neumonía.',
+      why: ['Con exacerbaciones frecuentes necesita mantenimiento, no solo rescate.', '', 'GOLD ya no recomienda LABA + corticoide inhalado; si hay corticoide, va en triple terapia.', 'En grupo E el mínimo es LABA + LAMA, y con eosinófilos de 300 o más se suma el corticoide.', 'Es un agregado en exfumadores que siguen con crisis a pesar de los inhaladores.'],
+      ref: 'GOLD 2025' }),
+
+    D({ id: 'dx-pu4', topic: 'neumonia', subj: 'neumo', dif: 1,
+      stem: 'Hombre de 72 años con 3 días de fiebre, tos con flema y consolidación en la base derecha. Está confundido, FR 32/min, TA 86/50 mmHg y BUN de 30 mg/dL. ¿Cuál es su CURB-65 y qué haces?',
+      opts: ['3 puntos: amoxicilina oral y cita en 48 horas', '4 puntos: observación en urgencias y alta en 24 h', '5 puntos: tratamiento en casa con levofloxacino', '2 puntos: hospitalización corta en piso', '5 puntos: hospitalizar y valorar ingreso a UCI'],
+      ans: 4,
+      exp: 'CURB-65: Confusión, Urea mayor de 7 mmol/L (BUN mayor de 19 mg/dL), FR de 30 o más, PA sistólica menor de 90 o diastólica de 60 o menos, y edad de 65 o más. Tiene los 5. Puntaje 0–1: casa; 2: hospitalizar; 3–5: neumonía grave, valorar UCI. Con hipotensión revisa también los criterios ATS/IDSA de UCI (choque con vasopresor o ventilación mecánica son mayores).',
+      why: ['Tiene 5 puntos, no 3, y con 3 o más no se maneja en casa.', 'Tiene 5 puntos; con hipotensión y confusión no se da de alta.', 'Un CURB-65 de 5 es grave: nunca se trata en casa.', 'Tiene 5 puntos y datos de gravedad.', ''],
+      ref: 'CURB-65 (BTS); ATS/IDSA 2019 neumonía adquirida en la comunidad' }),
+
+    D({ id: 'dx-pu5', topic: 'neumonia', subj: 'neumo', dif: 2,
+      stem: 'Neumonía adquirida en la comunidad que se hospitaliza en piso (no UCI), sin factores de riesgo para SARM ni Pseudomonas. ¿Cuál es el esquema empírico de elección?',
+      opts: ['Amoxicilina oral como monoterapia', 'Vancomicina más piperacilina-tazobactam', 'Ceftriaxona sola, sin cubrir atípicos', 'Ceftriaxona más azitromicina', 'Claritromicina oral como monoterapia'],
+      ans: 3,
+      exp: 'En piso: betalactámico (ceftriaxona, cefotaxima o ampicilina-sulbactam) + macrólido (azitromicina), o una quinolona respiratoria sola (levofloxacino o moxifloxacino). Vancomicina o linezolid y cobertura antipseudomonas solo si hay factores de riesgo: aislamiento previo, o hospitalización con antibiótico IV en los últimos 90 días.',
+      why: ['Es para pacientes ambulatorios sanos, no para hospitalizados.', 'Es para riesgo de SARM y Pseudomonas, que este paciente no tiene.', 'Sin macrólido (o quinolona) no cubres atípicos como Legionella.', '', 'El macrólido solo es para ambulatorios en zonas de baja resistencia.'],
+      ref: 'ATS/IDSA 2019 neumonía adquirida en la comunidad' }),
+
+    // ───────── INFECTOLOGÍA
+    D({ id: 'dx-i1', topic: 'sepsis', subj: 'infecto', dif: 1,
+      stem: 'Mujer de 58 años con pielonefritis: fiebre, TA 82/48 mmHg, FC 118/min y lactato de 4.6 mmol/L. ¿Qué haces en la primera hora?',
+      opts: ['Esperar el urocultivo para elegir el antibiótico', 'Norepinefrina sin líquidos para no sobrecargarla', 'Hidrocortisona IV como primera medida', 'Hemocultivos, antibiótico IV y cristaloide 30 mL/kg', 'Bicarbonato IV para corregir el lactato'],
+      ans: 3,
+      exp: 'Paquete de la primera hora: mide lactato, toma hemocultivos antes del antibiótico (sin retrasarlo), antibiótico de amplio espectro en menos de 1 hora, cristaloide 30 mL/kg si hay hipotensión o lactato de 4 o más, y norepinefrina si la PAM sigue menor de 65 durante o después de los líquidos.',
+      why: ['En choque, cada hora de retraso del antibiótico aumenta la mortalidad.', 'Primero se reanima con cristaloide; la norepinefrina se suma si la PAM sigue baja, no en lugar de los líquidos.', 'Se reserva para el choque que sigue necesitando vasopresor.', '', 'No mejora el pronóstico; el lactato baja al corregir la hipoperfusión.'],
+      ref: 'Surviving Sepsis Campaign 2021' }),
+
+    D({ id: 'dx-i2', topic: 'sepsis', subj: 'infecto', dif: 2,
+      stem: 'En choque séptico que sigue hipotenso después de los líquidos, ¿cuál es el vasopresor de primera línea y su meta?',
+      opts: ['Dopamina, con meta de PAM de 85 mmHg', 'Norepinefrina, con meta de PAM de 65 mmHg', 'Adrenalina, con meta de PAS de 120 mmHg', 'Dobutamina, con meta de PAM de 65 mmHg', 'Vasopresina sola, con meta de PAM de 75 mmHg'],
+      ans: 1,
+      exp: 'Norepinefrina es el vasopresor de primera línea, con meta de PAM de 65 mmHg o más. Si con dosis medias o altas no llegas, agrega vasopresina (en vez de subir más la norepinefrina); adrenalina después. Dobutamina solo si hay disfunción cardiaca con hipoperfusión persistente. Hidrocortisona si sigue necesitando vasopresor.',
+      why: ['La dopamina causa más arritmias, y una meta de 85 no mejora la supervivencia.', '', 'La adrenalina es tercera opción, y la meta es la PAM, no la sistólica.', 'Es un inotrópico, no un vasopresor: no corrige la vasodilatación.', 'La vasopresina se agrega a la norepinefrina; no se inicia sola.'],
+      ref: 'Surviving Sepsis Campaign 2021' }),
+
+    D({ id: 'dx-i3', topic: 'snc', subj: 'infecto', dif: 2,
+      stem: 'Hombre de 30 años, sano, con fiebre, cefalea intensa y rigidez de nuca de 12 horas. Glasgow 15, sin focalización ni papiledema. Ya tomaste hemocultivos. ¿Qué tratamiento empírico das junto con la punción lumbar?',
+      opts: ['Aciclovir IV solo, mientras llega el LCR', 'Penicilina G IV sola, sin esteroide', 'Dexametasona, ceftriaxona y vancomicina', 'Ceftriaxona y ampicilina, sin dexametasona', 'Ceftriaxona sola después de una TAC de cráneo'],
+      ans: 2,
+      exp: 'Meningitis bacteriana probable entre los 2 y 50 años: neumococo y meningococo. Empírico: ceftriaxona (o cefotaxima) + vancomicina (por neumococo resistente) y dexametasona 10 mg IV antes o junto con la primera dosis. Agrega ampicilina (Listeria) si tiene más de 50 años, embarazo o inmunosupresión. TAC antes de la punción solo si hay focalización, papiledema, crisis convulsivas, Glasgow bajo o inmunosupresión.',
+      why: ['El aciclovir es para encefalitis herpética; no cubre bacterias.', 'Hay neumococo resistente a penicilina, y la dexametasona reduce secuelas.', '', 'La ampicilina es para mayores de 50 años o inmunosuprimidos, y falta la dexametasona.', 'No necesita TAC (no hay focalización) y la ceftriaxona sola no cubre el neumococo resistente.'],
+      ref: 'IDSA 2004 y ESCMID 2016 meningitis bacteriana' }),
+
+    D({ id: 'dx-i4', topic: 'vih', subj: 'infecto', dif: 1,
+      stem: 'Persona con diagnóstico reciente de VIH, CD4 de 650 células/µL y sin infecciones oportunistas. ¿Cuándo debe iniciar el tratamiento antirretroviral?',
+      opts: ['Cuando los CD4 bajen de 350 células/µL', 'Cuando la carga viral pase de 100 000 copias', 'Solo si aparece una infección oportunista', 'Después de 6 meses de vigilar los CD4', 'Lo antes posible, sin importar los CD4'],
+      ans: 4,
+      exp: 'Hoy el TAR se inicia en todas las personas con VIH lo antes posible (idealmente el mismo día o en pocos días), sin importar CD4 ni carga viral: reduce enfermedad y muerte (estudio START) y, con carga indetectable, el VIH no se transmite por vía sexual (indetectable = intransmisible). Esquema preferido: un inhibidor de integrasa (bictegravir o dolutegravir) con dos análogos de nucleósido.',
+      why: ['Era el criterio antiguo; START demostró beneficio de iniciar con CD4 altos.', 'La carga viral no define cuándo iniciar.', 'Esperar una infección oportunista aumenta la mortalidad.', 'No se vigila sin tratar: se inicia ya.', ''],
+      ref: 'DHHS 2024; Guía de TAR de México (CENSIDA)' }),
+
+    D({ id: 'dx-i5', topic: 'atb', subj: 'infecto', dif: 2,
+      stem: 'Hombre de 60 años hospitalizado con neumonía necrosante; el cultivo de expectoración reporta Staphylococcus aureus resistente a meticilina (SARM). ¿Qué antibiótico lo cubre?',
+      opts: ['Ceftriaxona IV', 'Vancomicina IV', 'Amoxicilina con clavulanato', 'Piperacilina-tazobactam IV', 'Meropenem IV'],
+      ans: 1,
+      exp: 'El SARM resiste a casi todos los betalactámicos porque cambia su proteína blanco (PBP2a). Opciones: vancomicina (ajusta por función renal y vigila nefrotoxicidad) o linezolid. La daptomicina no sirve en pulmón porque la inactiva el surfactante. Cefalosporina que sí cubre SARM: ceftarolina (quinta generación).',
+      why: ['Es un betalactámico: no cubre SARM.', '', 'El clavulanato vence betalactamasas, no la PBP2a del SARM.', 'Cubre Pseudomonas y anaerobios, pero no SARM.', 'Un carbapenémico tampoco cubre SARM.'],
+      ref: 'IDSA 2011 SARM' })
   ]
 };

@@ -8,7 +8,7 @@ export default {
     dm2: { title: 'Diabetes tipo 2 desde cero', intro: 'Piensa en la insulina como la llave que deja entrar la glucosa a las células. Al terminar vas a poder confirmar el diagnóstico, explicar los síntomas y elegir el fármaco según lo que más tiene el paciente.',
       steps: [
         { h: '1. La llave y la cerradura', html: `
-<p>Piensa en cada célula del cuerpo como una casa con la <b>puerta cerrada</b>. Afuera, en la sangre, espera la <b>glucosa</b>: el combustible. Para que entre, alguien tiene que abrir la puerta con una <b>llave</b>: la <b>insulina</b>.</p>
+<p>Piensa en las células del <b>músculo</b> y de la <b>grasa</b> como casas con la <b>puerta cerrada</b>. Afuera, en la sangre, espera la <b>glucosa</b>: el combustible. Para que entre, alguien tiene que abrir la puerta con una <b>llave</b>: la <b>insulina</b>.</p>
 <p>Las llaves las fabrica el páncreas, en las <b>células β</b> (beta). Cuando comes, sube la glucosa y la célula β suelta más llaves.</p>
 <p>En la <b>diabetes tipo 2 (DM2)</b> fallan dos cosas:</p>
 <ul><li>las <b>cerraduras están duras</b>: la llave entra pero cuesta abrir. Es la <b>resistencia a la insulina</b>, muy ligada a la grasa del abdomen;</li>
@@ -17,12 +17,12 @@ export default {
           check: { q: 'Una persona tiene resistencia a la insulina desde hace 10 años, pero su glucosa sigue normal. ¿Cómo es posible?', opts: ['Su páncreas fabrica más insulina y compensa', 'La resistencia sola nunca sube la glucosa', 'Su hígado dejó de producir glucosa'], a: 0, why: 'Mientras la célula β fabrica llaves de más, las cerraduras duras se abren a la fuerza. La DM2 empieza cuando la célula β ya no puede compensar.' } },
         { h: '2. Qué se rompe y por qué empeora con los años', html: `
 <p>La <b>grasa abdominal</b> (la que rodea los órganos) suelta ácidos grasos y sustancias inflamatorias que endurecen las cerraduras del <b>músculo</b>, el <b>hígado</b> y la propia grasa.</p>
-<p>Además hay otras fugas de glucosa:</p>
+<p>Además, otros órganos echan glucosa de más a la sangre:</p>
 <ul><li>El <b>hígado</b> guarda glucosa. La insulina le dice “ya no saques”. Si no la oye, <b>sigue sacando glucosa</b> aunque sobre; por eso sube la glucosa en <b>ayuno</b>.</li>
 <li>El páncreas suelta <b>glucagón</b>, la orden contraria (“saca glucosa”), y sin freno lo suelta de más.</li>
-<li>El <b>riñón</b> recupera la glucosa que filtra y la regresa a la sangre.</li></ul>
+<li>El <b>riñón</b> recupera de más la glucosa que filtra (con un transportador llamado <b>SGLT2</b>) y la regresa a la sangre.</li></ul>
 <p>Y el cerrajero se cansa más cada año: el exceso de glucosa y de grasa lo sigue dañando (<b>glucotoxicidad</b>). Por eso casi todos necesitan <b>más fármacos con el tiempo</b>, y no siempre es porque el paciente “no se cuida”.</p>`,
-          check: { q: 'Paciente con DM2 controlada con un solo fármaco durante 6 años. Ahora su glucosa sube aunque toma todo bien. ¿Qué lo explica mejor?', opts: ['Dejó de tomar sus pastillas sin decirlo', 'Se convirtió en una diabetes tipo 1', 'Su célula β sigue perdiendo fuerza'], a: 2, why: 'La DM2 es progresiva: la célula β pierde función año con año. Necesitar más tratamiento es lo esperado y no demuestra falta de apego.' } },
+          check: { q: 'Paciente con DM2 controlada con un solo fármaco durante 6 años. Ahora su glucosa sube aunque toma todo bien. ¿Qué lo explica mejor?', opts: ['Su cuerpo se acostumbró al fármaco', 'Se convirtió en una diabetes tipo 1', 'Su célula β sigue perdiendo fuerza'], a: 2, why: 'La DM2 es progresiva: la célula β pierde función año con año. Necesitar más tratamiento es lo esperado y no demuestra falta de apego. Los fármacos no pierden efecto por costumbre, y la DM2 no se vuelve tipo 1.' } },
         { h: '3. Qué le pasa al paciente', html: `
 <p>Al principio la glucosa sube poco y <b>no duele nada</b>: la mayoría no tiene síntomas y se descubre en un análisis. Por eso se busca a <b>todos desde los 35 años</b> (antes si hay sobrepeso y otro factor de riesgo).</p>
 <p>Cuando la glucosa sube mucho, el riñón ya no alcanza a recuperarla y se escapa a la orina. La glucosa <b>jala agua</b> con ella:</p>
@@ -32,7 +32,7 @@ export default {
           check: { q: 'Hombre de 45 años con glucosa de 320 mg/dL dice que se levanta varias veces a orinar. ¿Por qué orina tanto?', opts: ['La insulina le hace orinar más', 'La glucosa en la orina arrastra agua', 'El riñón dañado ya no concentra'], a: 1, why: 'Arriba de cierto nivel el riñón no recupera toda la glucosa; la que se va a la orina se lleva agua. De ahí vienen la sed y la deshidratación.' } },
         { h: '4. Cómo se confirma el diagnóstico', html: `
 <p>Es diabetes con <b>una</b> de estas cifras:</p>
-<ul><li><b>A1c ≥6.5%</b>. La A1c es el porcentaje de hemoglobina que tiene glucosa pegada: refleja el promedio de los últimos <b>3 meses</b>, lo que vive un eritrocito.</li>
+<ul><li><b>A1c ≥6.5%</b>. La A1c es el porcentaje de hemoglobina que tiene glucosa pegada: refleja el promedio de los últimos <b>2 a 3 meses</b>, porque la glucosa se queda pegada al eritrocito mientras vive.</li>
 <li>Glucosa en <b>ayuno ≥126</b> mg/dL.</li>
 <li>Glucosa <b>2 horas</b> después de tomar 75 g de glucosa (curva de tolerancia) <b>≥200</b>.</li>
 <li>Glucosa al azar <b>≥200 con síntomas</b> clásicos (sed, poliuria, baja de peso).</li></ul>
@@ -41,14 +41,16 @@ export default {
 <p class="small muted">Si cambia la vida del eritrocito (anemia, hemólisis, transfusión, embarazo, hemodiálisis), la A1c engaña: usa la glucosa.</p>`,
           check: { q: 'Mujer de 50 años sin síntomas con A1c de 6.8% en un chequeo. ¿Qué haces?', opts: ['Confirmas con una segunda prueba', 'Inicias metformina hoy mismo', 'Le dices que tiene prediabetes'], a: 0, why: 'Sin síntomas, una cifra aislada no diagnostica: hace falta otro resultado anormal. Y 6.8% ya está arriba del rango de prediabetes.' } },
         { h: '5. Los fármacos: cada uno arregla una pieza', html: `
-<ul><li><b>Metformina</b>: le cierra la llave al <b>hígado</b> para que saque menos glucosa. Barata y <b>no da hipoglucemia</b>. Da diarrea al inicio y, con los años, falta de <b>vitamina B12</b>.</li>
+<ul><li><b>Metformina</b>: <b>frena al hígado</b> para que saque menos glucosa. Barata y <b>no da hipoglucemia</b>. Da diarrea al inicio y, con los años, falta de <b>vitamina B12</b>.</li>
 <li><b>iSGLT2</b> (terminan en <b>-flozina</b>): abren el <b>desagüe del riñón</b> y la glucosa sobrante se va por la orina. Protegen <b>corazón y riñón</b>.</li>
 <li><b>arGLP-1</b> (terminan en <b>-glutida</b>): imitan una hormona del intestino (el GLP-1) que avisa “ya comiste”. Sueltan insulina solo si hay glucosa, frenan el glucagón y quitan el hambre: bajan mucho de <b>peso</b> y reducen infartos y EVC.</li>
 <li><b>Sulfonilureas</b> (glibenclamida): <b>exprimen al cerrajero</b> para que suelte llaves aunque la glucosa ya esté normal. Por eso dan <b>hipoglucemia</b> y suben de peso.</li>
+<li><b>Pioglitazona</b>: <b>ablanda las cerraduras</b> (menos resistencia), pero <b>retiene líquido</b>.</li>
+<li><b>iDPP-4</b> (terminan en <b>-gliptina</b>): hacen que el GLP-1 propio dure más. Efecto modesto.</li>
 <li><b>Insulina</b>: llaves traídas de fuera. Es la más potente y no tiene dosis máxima.</li></ul>`,
           check: { q: 'Señor de 78 años que toma glibenclamida llega confundido y sudoroso de madrugada. ¿Qué le pasa?', opts: ['Glucosa muy alta por falta de insulina', 'Efecto de la metformina sobre la B12', 'Glucosa baja: soltó insulina de más'], a: 2, why: 'La sulfonilurea obliga a la célula β a soltar insulina aun con glucosa normal, y en ancianos o con riñón enfermo dura horas. Se cambia por un fármaco que no dé hipoglucemia.' } },
         { h: '6. Cómo eliges: primero mira qué más tiene', html: `
-<p>La meta para la mayoría es <b>A1c menor de 7%</b> (más flexible, <b>menor de 8%</b>, en ancianos frágiles o con hipoglucemias). Pero la primera pregunta no es la A1c, sino <b>qué otra enfermedad tiene</b>:</p>
+<p>La meta para la mayoría es <b>A1c menor de 7%</b> (más flexible, <b>menor de 8%</b>, en adultos mayores con varias enfermedades o con hipoglucemias graves). Pero la primera pregunta no es la A1c, sino <b>qué otra enfermedad tiene</b>:</p>
 <ul><li><b>Insuficiencia cardiaca</b> → <b>iSGLT2</b>.</li>
 <li><b>Enfermedad renal crónica</b> (filtrado bajo o albúmina en orina) → <b>iSGLT2</b>; si no se puede, arGLP-1.</li>
 <li><b>Infarto, EVC</b> o enfermedad arterial → <b>arGLP-1 o iSGLT2</b>, cualquiera.</li>
@@ -63,7 +65,7 @@ export default {
 <li>DM2 + <b>IC o ERC</b> → <b>iSGLT2</b>; DM2 + <b>infarto o EVC</b> → arGLP-1 o iSGLT2, aunque la A1c esté en meta.</li>
 <li>A1c mayor de 10% o baja de peso con cetosis → <b>insulina</b> desde el inicio.</li>
 <li>Años de metformina + neuropatía + anemia macrocítica → falta de <b>B12</b>.</li></ul>
-<p><b>Trampas clásicas</b>: en la IC, la <b>pioglitazona</b> (retiene líquido) y la <b>saxagliptina</b> la empeoran. Y quien toma una flozina puede hacer <b>cetoacidosis con glucosa casi normal</b>.</p>`,
+<p><b>Trampas clásicas</b>: en la IC, la <b>pioglitazona</b> (retiene líquido) y la <b>saxagliptina</b> (un iDPP-4) la empeoran. Y quien toma una flozina puede hacer <b>cetoacidosis con glucosa casi normal</b>.</p>`,
           check: { q: 'Mujer con DM2 e insuficiencia cardiaca con disnea al caminar. ¿Qué fármaco debes evitar?', opts: ['Empagliflozina', 'Metformina', 'Pioglitazona'], a: 2, why: 'La pioglitazona retiene líquido y descompensa la falla. La empagliflozina es justo la indicada en IC.' } }
       ] },
 
@@ -120,7 +122,7 @@ export default {
 <li>TG altos con LDL en meta: calcula el <b>no-HDL</b> (meta = LDL + 30). TG muy altos: <b>fenofibrato</b> y cero alcohol.</li>
 <li>LDL ≥190 + xantomas en el tendón de Aquiles + padre con infarto joven → <b>hipercolesterolemia familiar</b>: estatina alta + ezetimiba y estudiar a la familia.</li></ul>
 <p><b>Trampas clásicas</b>: estatina + <b>gemfibrozilo</b> + orina oscura = <b>rabdomiólisis</b>. Y LDL alto con cansancio, estreñimiento y piel seca: pide <b>TSH</b> antes de la estatina.</p>`,
-          check: { q: 'Mujer con LDL de 210, cansancio, estreñimiento y piel seca. ¿Qué pides antes de tratar?', opts: ['CK', 'TSH', 'Lipasa'], a: 1, why: 'El hipotiroidismo sube el LDL porque el hígado abre menos puertas. Si lo tratas, el LDL baja y quizá no necesites estatina.' } }
+          check: { q: 'Mujer con LDL de 210, cansancio, estreñimiento y piel seca. ¿Qué pides antes de tratar?', opts: ['CK', 'TSH', 'Lipasa'], a: 1, why: 'El hipotiroidismo sube el LDL porque el hígado abre menos puertas, y sin tratar aumenta el daño muscular por estatina. Si lo tratas, el LDL baja y quizá no necesites estatina.' } }
       ] },
 
     hipofnf: { title: 'Hipófisis no funcionante, diabetes insípida y SIADH desde cero', intro: 'Piensa en la hipófisis como la oficina de mando de una empresa, con una bodega donde guarda la orden de ahorrar agua. Al terminar vas a poder reconocer el tumor que aplasta la oficina, el hipopituitarismo, la diabetes insípida y el SIADH, y saber qué hacer en cada uno.',
@@ -128,7 +130,7 @@ export default {
         { h: '1. La oficina de mando y su bodega', html: `
 <p>Piensa en la <b>hipófisis</b> como la <b>oficina de mando</b> de una empresa. Es del tamaño de un garbanzo y vive en un cuarto de hueso muy chico, la <b>silla turca</b>, justo debajo del <b>cruce de los nervios ópticos</b> (el quiasma).</p>
 <ul><li>La parte <b>anterior</b> es el <b>jefe</b>: manda órdenes a las sucursales. TSH a la tiroides, ACTH a la suprarrenal (cortisol), LH y FSH a ovarios y testículos, GH para crecer y prolactina para la leche. Al jefe lo dirige el hipotálamo, que además <b>frena la prolactina</b> con dopamina que baja por el <b>tallo</b>.</li>
-<li>La parte <b>posterior</b> es una <b>bodega</b>: guarda la <b>ADH</b> (hormona antidiurética), la orden que le dice al riñón “<b>ahorra agua</b>”.</li></ul>
+<li>La parte <b>posterior</b> es una <b>bodega</b>: guarda la <b>ADH</b> (hormona antidiurética) que fabrica el hipotálamo, la orden que le dice al riñón “<b>ahorra agua</b>”.</li></ul>
 <p>El tema son 3 problemas: un <b>intruso</b> que aplasta la oficina, la oficina que <b>deja de mandar</b>, y la orden del agua que <b>falta</b> (diabetes insípida) o <b>sobra</b> (SIADH).</p>`,
           check: { q: 'Si se dobla el tallo que une el hipotálamo con la hipófisis, ¿qué hormona sube?', opts: ['ACTH', 'TSH', 'Prolactina'], a: 2, why: 'La prolactina es la única que el hipotálamo frena (con dopamina). Sin tallo se pierde el freno y sube; las demás bajan porque no les llega la orden.' } },
         { h: '2. El intruso que no manda nada', html: `
@@ -148,11 +150,10 @@ export default {
           check: { q: 'Mujer con macroadenoma, T4 libre baja y cortisol bajo. ¿Qué inicias primero?', opts: ['Levotiroxina', 'Hidrocortisona', 'Estrógenos'], a: 1, why: 'La levotiroxina acelera el metabolismo y gasta más cortisol; si no lo hay, precipita una crisis suprarrenal. Primero se cubre el cortisol.' } },
         { h: '4. Falta la orden de ahorrar agua: diabetes insípida', html: `
 <p>La <b>ADH</b> le pone al riñón canales para recuperar agua (acuaporinas). Se suelta cuando la sangre se concentra.</p>
-<p>En la <b>diabetes insípida</b> el riñón no recupera agua: orina <b>mucha</b> (más de 3 L al día) y <b>muy diluida</b>, con mucha sed. Si no puede beber, la sangre se concentra: <b>sodio alto</b>. Hay dos tipos:</p>
+<p>En la <b>diabetes insípida</b> (DI) el riñón no recupera agua: orina <b>mucha</b> (más de 3 L al día) y <b>muy diluida</b>, con mucha sed. Si no puede beber: <b>sodio alto</b>.</p>
 <ul><li><b>Central</b>: la bodega <b>no manda la orden</b> (cirugía de hipófisis, trauma, tumores).</li>
 <li><b>Nefrogénica</b>: la orden llega pero el riñón <b>no la oye</b>. En adultos la causa más común es el <b>litio</b>; también calcio alto o potasio bajo.</li></ul>
-<p>Para separarlas das <b>desmopresina</b> (ADH de farmacia): si la orina se concentra (sube más de 50%), faltaba la orden: <b>central</b>. Si no cambia: <b>nefrogénica</b>.</p>
-<p>No la confundas con la <b>polidipsia primaria</b>: toma tanta agua que orina diluido, pero su sodio está normal o bajo.</p>
+<p>Se estudia en 2 tiempos. Primero <b>quitas el agua</b> unas horas: si la orina se concentra, no es DI sino <b>polidipsia primaria</b> (toma tanta agua que orina diluido; su sodio está normal o bajo). Si sigue diluida, das <b>desmopresina</b> (ADH de farmacia): si ahora se concentra (sube más de 50%), faltaba la orden: <b>central</b>. Si no cambia: <b>nefrogénica</b>.</p>
 <p>Tratamiento: central → <b>desmopresina</b>; nefrogénica → quitar la causa y <b>tiazida</b> (+ amilorida si es por litio).</p>`,
           check: { q: 'Paciente que toma litio orina 6 L al día y tiene sodio de 148. Con desmopresina la orina no se concentra. ¿Qué tiene?', opts: ['DI central por daño a la hipófisis', 'Polidipsia primaria por su psiquiatría', 'DI nefrogénica: el riñón no oye la ADH'], a: 2, why: 'El sodio alto descarta la polidipsia primaria, y que la desmopresina no funcione dice que el riñón no responde: es el litio. Se trata con tiazida y amilorida.' } },
         { h: '5. La orden no se apaga: SIADH', html: `
@@ -172,7 +173,7 @@ export default {
           check: { q: 'Día 2 después de cirugía de hipófisis: orina 5 L al día y sodio de 150. ¿Qué das?', opts: ['Restricción de agua', 'Desmopresina', 'Salina al 3%'], a: 1, why: 'Es la fase de diabetes insípida central: falta la orden, así que se la das con desmopresina. Restringir agua o dar salina hipertónica subiría más el sodio.' } }
       ] },
 
-    cad: { title: 'Cetoacidosis y estado hiperosmolar desde cero', intro: 'Piensa en una casa que se queda sin gas y empieza a quemar sus muebles. Al terminar vas a poder distinguir la cetoacidosis del estado hiperosmolar y tratar cualquiera de los dos en el orden correcto: agua, potasio, insulina y dextrosa.',
+    cad: { title: 'Cetoacidosis y estado hiperosmolar desde cero', intro: 'Piensa en una casa con el tanque de gas lleno pero sin la llave para abrirlo, que empieza a quemar sus muebles. Al terminar vas a poder distinguir la cetoacidosis del estado hiperosmolar y tratar cualquiera de los dos en el orden correcto: agua, potasio, insulina y dextrosa.',
       steps: [
         { h: '1. Una casa que quema sus muebles', html: `
 <p>Imagina una casa en invierno. El <b>gas</b> (la glucosa) está afuera, en el tanque, y lo que lo deja pasar es una <b>llave</b>: la <b>insulina</b>. Sin llave, la casa se enfría aunque el tanque esté lleno.</p>
@@ -185,7 +186,7 @@ export default {
 <p>La CAD es típica de la <b>diabetes tipo 1</b> (a veces es su debut), aunque también se ve en la tipo 2. El EHH es típico del <b>adulto mayor con diabetes tipo 2</b>.</p>
 <p>¿Qué quita la poca insulina que había o aumenta la necesidad? Las <b>“I”</b>:</p>
 <ul><li><b>Insulina</b> omitida o insuficiente: la causa número 1 de CAD.</li>
-<li><b>Infección</b> (neumonía, infección urinaria): la más común en general.</li>
+<li><b>Infección</b> (neumonía, infección urinaria): el detonante más común en general, sobre todo en el EHH.</li>
 <li><b>Infarto</b>, EVC, pancreatitis, alcohol, cocaína, embarazo.</li>
 <li>Fármacos: esteroides, tiazidas, antipsicóticos y las <b>flozinas</b> (iSGLT2).</li></ul>
 <p>Siempre <b>busca el desencadenante</b>: si no lo apagas, la crisis regresa.</p>`,
@@ -200,13 +201,13 @@ export default {
           check: { q: 'Muchacho con glucosa de 450 respira hondo y rápido, pero satura 99%. ¿Por qué respira así?', opts: ['Tiene una neumonía escondida', 'Está sacando ácido como CO₂', 'Le falta oxígeno al cerebro'], a: 1, why: 'La respiración de Kussmaul compensa la acidosis: al tirar CO₂ baja el ácido de la sangre. No es falta de oxígeno, la saturación es normal.' } },
         { h: '4. Qué muestran los análisis', html: `
 <ul><li><b>CAD</b>: glucosa <b>≥200</b> (o diabetes conocida), <b>β-hidroxibutirato ≥3</b> mmol/L (la cetona principal) y acidosis: <b>pH menor de 7.3</b> y/o bicarbonato menor de 18. La <b>brecha aniónica</b> sale alta: hay un ácido extra que no se mide en los electrolitos. Es grave si el pH es menor de 7.0.</li>
-<li><b>EHH</b>: glucosa <b>≥600</b>, osmolaridad efectiva <b>mayor de 300</b> (total mayor de 320), pH ≥7.3 y cetonas mínimas.</li></ul>
+<li><b>EHH</b>: glucosa <b>≥600</b>, osmolaridad efectiva <b>mayor de 300</b> (total mayor de 320), pH ≥7.3, bicarbonato ≥15 y cetonas mínimas.</li></ul>
 <p>El <b>potasio</b> engaña. Sin insulina y con acidosis, el potasio <b>sale de las células</b> a la sangre y se pierde por la orina. El laboratorio puede salir normal o alto, pero el potasio total del cuerpo está <b>muy bajo</b>.</p>
 <p>El <b>sodio</b> sale bajo por dilución: la glucosa jala agua a la sangre. Para conocer el real, se corrige: suma 1.6 por cada 100 de glucosa arriba de 100.</p>
 <p class="small muted">Con una flozina, en el embarazo o en ayuno puede haber CAD con glucosa menor de 250: es la <b>CAD euglucémica</b>.</p>`,
           check: { q: 'Paciente en CAD con potasio de 5.2 al llegar. ¿Cómo está el potasio total de su cuerpo?', opts: ['Bajo: el que ves salió de las células', 'Alto: hay que darle una resina', 'Normal: no hay que hacer nada'], a: 0, why: 'La falta de insulina y la acidosis sacan el potasio de las células, y la orina lo va perdiendo. Cuando la insulina lo meta de regreso, el potasio en sangre se va a desplomar.' } },
         { h: '5. El tratamiento en orden', html: `
-<ul><li><b>1. Agua</b>: cristaloide (solución balanceada o salina 0.9%), <b>1 a 1.5 L la primera hora</b>. Rellena el tanque, mejora el riñón y ya baja la glucosa.</li>
+<ul><li><b>1. Agua</b>: cristaloide (solución balanceada o salina 0.9%), <b>1 a 1.5 L la primera hora</b>. Repone el agua perdida, mejora el riñón y ya baja la glucosa.</li>
 <li><b>2. Potasio</b>: la insulina mete el potasio a las células. Si está <b>menor de 3.5, no inicias insulina</b>: primero lo repones. Entre 3.5 y 5 lo agregas a cada litro; mayor de 5, solo lo vigilas.</li>
 <li><b>3. Insulina</b> regular IV en infusión (<b>0.1 U/kg/h</b>): devuelve la llave, el cuerpo deja de quemar grasa y se apaga el humo.</li>
 <li><b>4. Dextrosa</b> cuando la glucosa baje de <b>250</b>, <b>sin quitar la insulina</b>. La glucosa baja antes que el ácido; si quitas la insulina, el fuego vuelve. Tratas las cetonas, no la glucosa.</li></ul>
@@ -243,7 +244,7 @@ export default {
 <p>Todo el tema es saber cuál de las 3 es, porque el tratamiento cambia.</p>`,
           check: { q: 'Mujer con palpitaciones: TSH de 0.01 y T4 libre alta. ¿Qué te dice la TSH baja?', opts: ['Que la hipófisis está fallando', 'Que sobra hormona y el jefe se calló', 'Que la tiroides no está produciendo'], a: 1, why: 'Con T4 alta, una TSH baja es la respuesta normal del jefe: deja de pedir porque ya sobra. Una hipófisis que falla daría TSH baja con T4 baja.' } },
         { h: '2. Qué se descompone: un impostor o talleres sueltos', html: `
-<p>La causa más común (60–80%) es la <b>enfermedad de Graves</b>, típica de <b>mujeres jóvenes</b>. El sistema inmune fabrica un anticuerpo, el <b>TRAb</b>, que se pega al receptor de TSH y lo aprieta como si fuera el jefe. La fábrica trabaja <b>sin parar</b> y <b>crece pareja</b>: bocio difuso, a veces con soplo.</p>
+<p>La causa más común (60–80%) es la <b>enfermedad de Graves</b>, típica de <b>mujeres jóvenes</b>. El sistema inmune fabrica un anticuerpo, el <b>TRAb</b>, que se pega al receptor de TSH y lo aprieta: es un <b>impostor</b> que se hace pasar por el jefe. La fábrica trabaja <b>sin parar</b> y <b>crece pareja</b>: bocio difuso, a veces con soplo.</p>
 <p>El mismo ataque inmune alcanza el tejido detrás de los ojos y la piel de las espinillas: <b>oftalmopatía</b> (ojos saltones) y <b>mixedema pretibial</b>. Estos dos solo los da Graves.</p>
 <p>En personas mayores es más común que la fábrica tenga <b>talleres que trabajan solos</b>, sin esperar órdenes: el <b>bocio multinodular tóxico</b> (varios nódulos) o el <b>adenoma tóxico</b> (un solo nódulo “caliente”). No dan ojos saltones.</p>`,
           check: { q: 'Mujer de 28 años con tirotoxicosis, bocio difuso y ojos saltones. ¿Cuál es la causa?', opts: ['Bocio multinodular tóxico', 'Tiroiditis silente posparto', 'Enfermedad de Graves'], a: 2, why: 'Los ojos saltones solo los da Graves, porque el mismo anticuerpo ataca el tejido de la órbita. Además el bocio es difuso, no nodular.' } },
@@ -268,8 +269,8 @@ export default {
 <p><b>Captación baja</b>: <b>tiroiditis</b> (la de De Quervain duele y sigue a un catarro; la silente o posparto no duele) o <b>levotiroxina</b> tomada a escondidas. Las separa la <b>tiroglobulina</b>: alta si se rompe la glándula, <b>baja</b> si la hormona viene de pastillas.</p>`,
           check: { q: 'Mujer con tirotoxicosis, tiroides muy dolorosa después de un catarro y captación de yodo baja. ¿Qué tiene?', opts: ['Enfermedad de Graves', 'Tiroiditis de De Quervain', 'Adenoma tóxico'], a: 1, why: 'Captación baja = la glándula no está fabricando, solo derrama la hormona guardada. El dolor tras un cuadro viral es de De Quervain.' } },
         { h: '5. El tratamiento: frenar el efecto y apagar la fábrica', html: `
-<ul><li><b>Betabloqueador</b> (propranolol) para <b>todos</b>: no frena la fábrica, pero bloquea el efecto del acelerador (palpitaciones, temblor).</li>
-<li><b>Metimazol</b>, de elección: frena la producción. En Graves se da <b>12 a 18 meses</b>. El <b>PTU</b> solo en el <b>primer trimestre del embarazo</b> y en la tormenta. Los dos pueden causar <b>agranulocitosis</b> (se acaban los neutrófilos).</li>
+<ul><li><b>Betabloqueador</b> (propranolol) para casi todos los que tienen síntomas (si no hay asma): no frena la fábrica, pero bloquea el efecto del acelerador (palpitaciones, temblor).</li>
+<li><b>Metimazol</b>, de elección: frena la producción. En Graves se da <b>12 a 18 meses</b>. El <b>PTU</b> puede dañar mucho el hígado: solo en el <b>primer trimestre del embarazo</b> (ahí el metimazol causa malformaciones) y en la tormenta. Los dos pueden causar <b>agranulocitosis</b> (se acaban los neutrófilos).</li>
 <li><b>Yodo radiactivo</b>: la fábrica lo jala como materia prima y se destruye por dentro. De elección en <b>nódulos tóxicos</b> y en Graves que recae. Deja <b>hipotiroidismo</b>, está <b>prohibido en el embarazo</b> y <b>empeora los ojos</b> de Graves.</li>
 <li><b>Cirugía</b>: bocio grande que aprieta, nódulo sospechoso, oftalmopatía grave. Riesgos: <b>calcio bajo</b> (paratiroides) y <b>ronquera</b> (nervio laríngeo).</li></ul>
 <p>En la <b>tiroiditis</b> no sirve frenar la fábrica, porque no está produciendo: solo betabloqueador (y antiinflamatorio en De Quervain).</p>`,

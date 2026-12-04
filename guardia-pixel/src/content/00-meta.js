@@ -4,13 +4,12 @@
 export default {
   exam: {
     date: '2026-12-14',
-    start: '2026-11-22',
+    start: '2026-12-04',
     label: 'Examen final de Medicina Interna',
     place: 'Aula por confirmar',
-    weight: 'Curso completo · semanas 1 a 11',
-    classes: { 5: '2026-10-27', 6: '2026-11-03' },
-    sim: ['2026-12-11', '2026-12-12'],
-    also: [{ subj: 'reuma', date: '2026-12-15', label: 'Final de Reumatología' }]
+    weight: 'Curso completo, Reuma incluida',
+    // Otro examen de una sola materia: [{ subj, date, label }]. Vacío: Reumatología entra en este final.
+    also: []
   },
 
   subjects: [
@@ -20,8 +19,8 @@ export default {
     { id: 'hemato', name: 'Hematología', short: 'Hemato', color: '#FF8FD0', icon: 'drop' },
     { id: 'nefro', name: 'Nefrología', short: 'Nefro', color: '#4DB8FF', icon: 'kidney' },
     { id: 'reuma', name: 'Reumatología', short: 'Reuma', color: '#C6E84A', icon: 'bone' },
-    { id: 'infecto', name: 'Infectología', short: 'Infecto', color: '#5EEAD4', icon: 'bug', nodiag: true },
-    { id: 'neumo', name: 'Neumología', short: 'Neumo', color: '#9FD8FF', icon: 'lungs', nodiag: true }
+    { id: 'infecto', name: 'Infectología', short: 'Infecto', color: '#5EEAD4', icon: 'bug' },
+    { id: 'neumo', name: 'Neumología', short: 'Neumo', color: '#9FD8FF', icon: 'lungs' }
   ],
 
   topics: [

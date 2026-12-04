@@ -30,19 +30,29 @@ const SUBJ = Object.fromEntries(C.subjects.map((s) => [s.id, s]));
 const TOP = Object.fromEntries(C.topics.map((t) => [t.id, t]));
 const QMAP = Object.fromEntries(C.questions.map((q) => [q.id, q]));
 const DIAG = C.questions.filter((q) => q.diag);
+const DIAG_PER = Math.max(...C.subjects.map((s) => DIAG.filter((q) => q.subj === s.id).length)); // preguntas por materia
 const bank = (tid) => C.questions.filter((q) => q.topic === tid && !q.diag);
 const hasContent = (tid) => !!C.lessons[tid];
 
 // ───── Estado guardado en este navegador
 const KEY = 'guardia-pixel-v1';
 const fresh = () => ({
-  v: 1, xp: 0,
-  settings: { sound: false, timer: 10, budget: { wk: 90, tue: 150, we: 240 }, vspeed: 1, vvoice: true, vcc: true },
+  v: 1, xp: 0, bv: 2,
+  settings: { sound: false, timer: 10, budget: { wk: 150, tue: 150, we: 150 }, vspeed: 1, vvoice: true, vcc: true },
   act: {}, diag: { done: false, ans: {} }, qs: {}, tp: {}, cards: {}, newCards: { date: '', n: 0 },
   err: {}, errFixed: 0, cases: {}, plan: null, checks: {}, ach: {}, spins: 0, sims: [], cardRev: 0,
   daily: {}, cartas: 0, paid: {}, vid: {}, tutor: { oral: 0, casos: 0, ok: 0, dudas: 0, expl: 0, best: 0 }
 });
-const normalize = (o) => { const f = fresh(); return { ...f, ...o, settings: { ...f.settings, ...o.settings, budget: { ...f.settings.budget, ...(o.settings && o.settings.budget) } }, diag: { ...f.diag, ...o.diag }, tutor: { ...f.tutor, ...(o.tutor && typeof o.tutor === 'object' ? o.tutor : null) } }; };
+// Tiempo por día, versión 2 (bv): antes el default era 90/150/240 min; el sprint usa 150 todos los días.
+// Una sola vez: si tenía exactamente los defaults viejos, pasan a 150; si los había cambiado, se respetan.
+let BUDGET_MOVED = false;
+function migBudget(o) {
+  if (!o || o.bv >= 2) return o;
+  const b = o.settings && o.settings.budget;
+  if (b && b.wk === 90 && b.tue === 150 && b.we === 240) { o = { ...o, settings: { ...o.settings, budget: { wk: 150, tue: 150, we: 150 } } }; BUDGET_MOVED = true; }
+  return { ...o, bv: 2 };
+}
+const normalize = (o) => { o = migBudget(o); const f = fresh(); return { ...f, ...o, settings: { ...f.settings, ...o.settings, budget: { ...f.settings.budget, ...(o.settings && o.settings.budget) } }, diag: { ...f.diag, ...o.diag }, tutor: { ...f.tutor, ...(o.tutor && typeof o.tutor === 'object' ? o.tutor : null) } }; };
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -428,7 +438,7 @@ const ACH = [
   ['r7', 'Semana de guardia', 'Racha de 7 días', () => streak() >= 7],
   ['vid1', 'Primera función', 'Ve un video completo', () => Object.values(S.vid).some((v) => v.done)],
   ['vid10', 'Maratonista', 'Ve 10 videos completos', () => Object.values(S.vid).filter((v) => v.done).length >= 10],
-  ['sim80', 'Listo para el aula 3', 'Saca ≥80% en un simulacro de 20 o más', () => S.sims.some((s) => s.n >= 20 && s.ok / s.n >= 0.8)],
+  ['sim80', 'Listo para el examen', 'Saca ≥80% en un simulacro de 20 o más', () => S.sims.some((s) => s.n >= 20 && s.ok / s.n >= 0.8)],
   ...C.subjects.map((s) => [`s-${s.id}`, SUBJ_ACH[s.id], `15 aciertos en ${s.name}`, () => subjOk(s.id) >= 15])
 ];
 function checkAch() {
@@ -474,15 +484,15 @@ function checkTopicDone(tid) {
   save(); toast(`Tema completado: ${TOP[tid].title}`);
 }
 
-// ═══════════ Plan de estudio día por día
-const P_BASE = { alta: 60, media: 40, baja: 25 };
+// ═══════════ Plan de estudio día por día: sprint hasta el examen
+// Minutos por tema según prioridad (referencia: 9 días de 150 min). buildPlan los escala con f (más días o más
+// minutos: más largos; menos: más cortos, nunca bajo P_FLOOR) para que todos los temas quepan antes del último día.
+const P_TIER = { alta: 22, media: 13, baja: 7 };
+const P_FLOOR = { alta: 10, media: 7, baja: 5 };
 const P_W = { alta: 3, media: 2, baja: 1 };
-function availFrom(t) {
-  const mn = Math.min(...t.weeks);
-  if (mn >= 6) return addDays(C.exam.classes[6], 1);
-  if (mn >= 5) return addDays(C.exam.classes[5], 1);
-  return null;
-}
+const SIM_N = 40, CK_N = 20, LIGHT = { errs: 20, final: 40 };
+const simMin = (n) => Math.round((n * 75) / 60); // 75 s por pregunta, como el simulacro
+const tierMin = (tier, f) => Math.max(P_FLOOR[tier], Math.round(P_TIER[tier] * f));
 // Tema empezado y sin terminar: ya leíste la lección, viste (parte de) el video o contestaste preguntas
 function begun(tid) {
   const tp = S.tp[tid] || {}, v = S.vid[tid] || {};
@@ -493,78 +503,114 @@ function partLeft(tid) {
   const tp = S.tp[tid] || {}, v = S.vid[tid] || {};
   return Math.max(0.5, 1 - (tp.read ? 0.25 : 0) - (v.done ? 0.2 : v.pos ? 0.1 : 0) - Math.min(0.2, answeredIn(tid) * 0.02));
 }
-const topicCost = (t, f = 1) => Math.max(15, Math.round((f * partLeft(t.id) * P_BASE[t.pri] * (1.2 - 0.5 * mastery(t.id))) / 5) * 5);
-// Lo ya empezado va primero; después, prioridad y puntos débiles
 // Exámenes de una materia antes del final (C.exam.also: [{ subj, date, label }]): sus temas van primero hasta esa fecha.
 const ALSO = (C.exam.also || []).filter((x) => x.date < C.exam.date);
 const AFTER = (C.exam.also || []).filter((x) => x.date > C.exam.date); // exámenes de una materia después del final
 const subjDue = (t, d) => ALSO.some((x) => x.subj === t.subj && d && d < x.date);
-const topicScore = (t, d) => (begun(t.id) ? 10 : 0) + (subjDue(t, d) ? 6 : 0) + P_W[t.pri] * (1.25 - mastery(t.id)) - t.n * 0.001;
-// Arma los días desde `from`. Con f < 1 los bloques de tema se acortan para que la primera vuelta
-// de los 30 temas quepa antes del examen; buildPlan prueba de f = 1 hacia abajo.
-function planDays(from, last, firstOn0, pending, f) {
-  const firstOn = { ...firstOn0 }, sched = new Set(), second = new Set(), w6 = new Set(), days = [];
-  const after6 = addDays(C.exam.classes[6], 1);
-  for (let d = from; d <= last; d = addDays(d, 1)) {
-    const type = dayType(d), blocks = [];
-    let rem = S.settings.budget[type];
-    const add = (k, t, min, title, x) => { blocks.push({ k, t: t || '', min, title: title || '', x: x || null }); rem -= min; };
-    if (d === last) {
-      add('final', '', 40, 'Perlas, trampas y mnemotecnias de prioridad alta');
-      add('cards', '', 20, 'Tarjetas y errores pendientes');
-      add('rest', '', 0, 'Duerme 7–8 h. Mañana: aula 3, llega 20 min antes');
-      days.push({ date: d, type, blocks }); continue;
-    }
-    const isSim = C.exam.sim.includes(d);
-    if (!S.diag.done && d === from) add('diag', '', 30);
-    for (const x of ALSO) if (d === addDays(x.date, -1)) add('final', '', 30, `Mañana: ${x.label}. Perlas y trampas de ${SUBJ[x.subj].name}`);
-    if (isSim) add('sim', '', 90, d === C.exam.sim[0] ? 'Simulacro 1 · las seis materias' : 'Simulacro 2 · las seis materias');
-    if (Object.keys(firstOn).length && !isSim) {
-      // El repaso espaciado no se come el día: máximo ~20% del tiempo disponible (mínimo 10 min)
-      const due = Object.entries(firstOn).filter(([, fd]) => [2, 6].includes(diffDays(fd, d))).map(([tid]) => tid);
-      add('review', '', Math.max(10, Math.min(30, 10 + 5 * due.length, Math.round(S.settings.budget[type] * 0.2 / 5) * 5)), '', due);
-    }
-    while (rem >= 15) {
-      const av = pending.filter((t) => !sched.has(t.id) && (!availFrom(t) || d >= availFrom(t) || begun(t.id)));
-      if (!av.length) break;
-      av.sort((a, b) => topicScore(b, d) - topicScore(a, d));
-      // El de mayor prioridad si cabe al menos el 60% de su tiempo; si no, el siguiente que quepa completo
-      // (pero un tema nuevo no se mete antes de uno que ya empezaste).
-      const t = topicCost(av[0], f) * 0.6 <= rem ? av[0] : av.find((x) => topicCost(x, f) <= rem && (begun(x.id) || !begun(av[0].id)));
-      if (!t) break;
-      const cost = topicCost(t, f);
-      add('topic', t.id, Math.min(cost, rem)); sched.add(t.id); firstOn[t.id] = d;
-    }
-    if (isSim && rem >= 15) add('errs', '', Math.min(30, rem));
-    if (d >= after6) for (const t of C.topics) {
-      if (rem >= 20 && t.weeks.includes(5) && t.weeks.includes(6) && firstOn[t.id] && firstOn[t.id] < after6 && !w6.has(t.id)) {
-        add('second', t.id, 20, 'Lo nuevo de la semana 6 (3 nov)'); w6.add(t.id);
-      }
-    }
-    // Tiempo sobrante: segunda vuelta de los temas más débiles (en simulacro, o si ya no hay temas nuevos que quepan)
-    const weak = C.topics.filter((t) => firstOn[t.id] && firstOn[t.id] < d && !second.has(t.id))
-      .sort((a, b) => mastery(a.id) - mastery(b.id) || P_W[b.pri] - P_W[a.pri]);
-    for (const t of weak.slice(0, isSim ? 6 : 3)) { if (rem < 20) break; add('second', t.id, 20, isSim ? 'Tema débil según tu práctica' : 'Segunda vuelta: preguntas falladas y perlas'); second.add(t.id); }
-    days.push({ date: d, type, blocks });
+// Orden del sprint: alta → media → baja (lo que ya dominas va con lo corto); dentro de cada nivel, por materia,
+// primero tus materias más débiles (diagnóstico y práctica) y, sin datos, el orden del temario.
+function planOrder(pending, M, d) {
+  const out = [];
+  for (const tr of ['alta', 'media', 'baja']) {
+    const by = {};
+    for (const t of pending) if (M[t.id].tier === tr) (by[t.subj] || (by[t.subj] = [])).push(t);
+    const avg = (a) => Math.round((a.reduce((s, t) => s + M[t.id].m, 0) / a.length) * 100);
+    const first = (a) => Math.min(...a.map((t) => t.n));
+    const subs = Object.values(by).sort((a, b) => (subjDue(b[0], d) ? 1 : 0) - (subjDue(a[0], d) ? 1 : 0) || avg(a) - avg(b) || first(a) - first(b));
+    for (const a of subs) out.push(...a.sort((x, y) => (begun(y.id) ? 1 : 0) - (begun(x.id) ? 1 : 0) || M[x.id].m - M[y.id].m || x.n - y.n));
   }
-  return { days, left: pending.filter((t) => !sched.has(t.id)).map((t) => t.id) };
+  return out;
+}
+// Arma los días desde `from`. f escala los minutos por tema; con lastOk el último día también admite temas cortos.
+function planDays(from, last, firstOn0, order, f, M, mark, lastOk) {
+  const firstOn = { ...firstOn0 }, queue = order.slice(), second = new Set(), days = [];
+  const mins = (t) => Math.max(P_FLOOR[M[t.id].tier], Math.round(tierMin(M[t.id].tier, f) * (begun(t.id) ? partLeft(t.id) : 1)));
+  for (let d = from; d <= last; d = addDays(d, 1)) {
+    const type = dayType(d), bud = S.settings.budget[type], blocks = [];
+    let rem = bud;
+    const add = (k, t, min, title, x) => { blocks.push({ k, t: t || '', min, title: title || '', x: x || null }); rem -= min; };
+    // Lo que ya palomeaste hoy se queda en el día y cuenta en su tiempo (el plan se puede rehacer a media jornada)
+    const pre = d === from ? mark.pre : [], has = (k) => pre.some((b) => b.k === k);
+    for (const b of pre) { blocks.push(b); rem -= b.min; }
+    // Cada día desde el segundo abre con repaso espaciado (~15 min): errores y tarjetas de días anteriores
+    if (!has('review') && (d > mark.anchor || mark.hist)) {
+      const due = Object.entries(firstOn).filter(([, fd]) => [1, 3, 6].includes(diffDays(fd, d))).map(([tid]) => tid);
+      add('review', '', clamp(Math.round((bud * 0.1) / 5) * 5, 10, 15), '', due);
+    }
+    // El diagnóstico va el primer día; si lo terminaste hoy, sigue contando en el tiempo de hoy
+    if (d === from && (!S.diag.done || S.diag.at === d)) add('diag', '', 30);
+    for (const x of ALSO) if (d === addDays(x.date, -1)) add('final', '', 30, `Mañana: ${x.label}. Perlas y trampas de ${SUBJ[x.subj].name}`);
+    if (d === last) {
+      // Último día ligero: tus errores, perlas y trampas de todo; nada nuevo salvo los temas cortos que falten.
+      if (!has('errs')) add('errs', '', clamp(rem, 10, LIGHT.errs), 'Tu cuaderno de errores: todo lo pendiente');
+      if (!has('final') && rem >= 20) add('final', '', Math.min(LIGHT.final, rem), `Perlas y trampas de las ${C.subjects.length} materias`);
+    } else if (has('sim')) {
+      // ya hiciste el simulacro o el checkpoint de hoy
+    } else if (d === mark.sim && simMin(SIM_N) <= rem + 10) {
+      add('sim', '', simMin(SIM_N), `Simulacro · ${SIM_N} preguntas de las ${C.subjects.length} materias`, { n: SIM_N });
+      if (rem >= 10) add('errs', '', Math.min(20, rem), 'Revisa los errores del simulacro');
+    } else if ((d === mark.ck || d === mark.sim) && simMin(CK_N) <= rem + 10) {
+      add('sim', '', simMin(CK_N), `Checkpoint · ${CK_N} preguntas mezcladas`, { n: CK_N });
+    }
+    while (queue.length) {
+      const pool = d !== last ? queue : lastOk ? queue.filter((t) => M[t.id].tier === 'baja') : [];
+      if (!pool.length) break;
+      const t0 = pool[0], tr = M[t0.id].tier;
+      let t = pool.find((x) => M[x.id].tier === tr && mins(x) <= rem + 5), min = t ? mins(t) : 0;
+      // Si no cabe completo, el siguiente se acorta un poco (hasta ¾ de su tiempo) para no tirar el resto del día
+      if (!t && d !== last && rem >= Math.max(P_FLOOR[tr], 0.75 * mins(t0))) { t = t0; min = rem; }
+      if (!t) break;
+      queue.splice(queue.indexOf(t), 1);
+      add('topic', t.id, min, '', M[t.id].hi ? { s: 1 } : null); firstOn[t.id] = d;
+    }
+    // Ya no quedan temas nuevos: el tiempo que sobra va a una segunda vuelta de lo más débil (no el último día)
+    if (!queue.length && d !== last) {
+      const weak = C.topics.filter((t) => firstOn[t.id] && firstOn[t.id] < d && !second.has(t.id)).sort((a, b) => M[a.id].m - M[b.id].m || P_W[b.pri] - P_W[a.pri]);
+      for (const t of weak.slice(0, 4)) { if (rem < 15) break; add('second', t.id, 15, 'Segunda vuelta: preguntas falladas y perlas'); second.add(t.id); }
+    }
+    if (d === last && !has('rest')) add('rest', '', 0, `Duerme 7–8 h. Mañana: llega 20 min antes (${C.exam.place}). En la mañana, solo 10 min de tus errores`);
+    days.push({ date: d, type, blocks, rem });
+  }
+  return { days, left: queue.map((t) => t.id) };
 }
 function buildPlan() {
   const td = today(), start = C.exam.start, last = addDays(C.exam.date, -1);
   const from = td > start ? td : start;
+  // Primer día del sprint: fija el checkpoint aunque el plan se rehaga cada día
+  if (!S.sprint || S.sprint < start || S.sprint > from) S.sprint = from;
+  const anchor = S.sprint, span = diffDays(anchor, last) + 1;
+  const sim = addDays(last, -1) >= from ? addDays(last, -1) : null;
+  let ck = span >= 7 ? addDays(anchor, Math.floor((span - 1) / 2)) : null;
+  if (ck && (ck < from || (sim && ck >= addDays(sim, -1)))) ck = null;
+  // Historial previo al sprint (errores o tarjetas que no vienen de un diagnóstico hecho ya en el sprint): repaso desde el día 1
+  const mark = { anchor, sim, ck, hist: (Object.keys(S.err).length > 0 || Object.keys(S.cards).length > 0) && !(S.diag.at && S.diag.at >= anchor) };
+  if (S.diag.done && S.diag.at === from) S.checks[`${from}|diag|`] = true;
+  const prev = S.plan && S.plan.days && S.plan.days.find((d) => d.date === from);
+  mark.pre = prev ? prev.blocks.filter((b) => b.k !== 'diag' && S.checks[bkey(from, b)]) : [];
   const keep = ((S.plan && S.plan.days) || []).filter((d) => d.date < from && d.date >= start);
   const done = topicsDone();
   const firstOn = {};
   for (const d of keep) for (const b of d.blocks) if (b.k === 'topic' && done.has(b.t) && !firstOn[b.t]) firstOn[b.t] = d.date;
   for (const tid of done) if (!firstOn[tid]) firstOn[tid] = (S.tp[tid] && S.tp[tid].doneOn) || addDays(from, -1);
-  const pending = C.topics.filter((t) => !done.has(t.id));
+  const M = {};
+  // Ya lo dominas: 70% o más con al menos 5 preguntas de práctica del tema (el diagnóstico solo no basta)
+  for (const t of C.topics) { const m = mastery(t.id), hi = answeredIn(t.id) >= 5 && m >= 0.7; M[t.id] = { m, hi, tier: hi ? 'baja' : t.pri }; }
+  const order = planOrder(C.topics.filter((t) => !done.has(t.id)), M, from);
+  // El f más grande con el que todo cabe antes del último día; si no alcanza, el último día admite temas cortos.
   let r = null, f = 1;
-  for (f of [1, 0.85, 0.7, 0.55, 0.4]) { r = planDays(from, last, firstOn, pending, f); if (!r.left.length) break; }
-  const { days, left } = r;
-  // Si ni comprimido alcanza (poco tiempo por día), lo que falte entra como perlas rápidas antes del examen.
-  const simDay = days.find((x) => x.date === C.exam.sim[1]) || days[days.length - 2] || days[days.length - 1];
-  if (simDay) for (const tid of left) simDay.blocks.push({ k: 'quick', t: tid, min: 10, title: '', x: null });
-  // Después del final: días de repaso para el examen de otra materia (p. ej., Reuma al día siguiente)
+  for (const lastOk of [false, true]) {
+    for (let k = 32; k >= 6; k--) { f = k / 20; r = planDays(from, last, firstOn, order, f, M, mark, lastOk); if (!r.left.length) break; }
+    if (!r.left.length) break;
+  }
+  const { days } = r;
+  // Si ni así alcanza, lo que falte entra como perlas rápidas donde quede un hueco (sin pasarse del tiempo del día)
+  const left = r.left.filter((tid) => {
+    const d = days.find((x) => x.date !== last && x.rem >= 5);
+    if (!d) return true;
+    d.blocks.push({ k: 'quick', t: tid, min: 5, title: '', x: null }); d.rem -= 5; return false;
+  });
+  for (const d of days) delete d.rem;
+  // Después del final: días de repaso para el examen de otra materia (si hubiera uno en C.exam.also)
   for (const x of AFTER) for (let d = C.exam.date; d < x.date; d = addDays(d, 1)) {
     if (d < from || days.some((y) => y.date === d)) continue;
     const ts = C.topics.filter((t) => t.subj === x.subj).map((t) => t.id);
@@ -573,28 +619,34 @@ function buildPlan() {
       { k: 'final', t: '', min: 40, title: `Mañana: ${x.label}. Perlas y trampas de ${SUBJ[x.subj].name}`, x: null },
       { k: 'review', t: '', min: 30, title: '', x: ts }] });
   }
-  S.plan = { built: td, start, days: [...keep, ...days], left, fit: f };
+  S.plan = { built: td, start, days: [...keep, ...days], left, fit: f, sim, ck, tiers: { alta: tierMin('alta', f), media: tierMin('media', f), baja: tierMin('baja', f) } };
   save();
 }
-function topicParts(tid) {
-  if (!hasContent(tid)) return 'Con tus apuntes';
-  const p = C.lessons[tid].video ? ['Video', 'lección'] : ['Lección'];
-  if (C.lessons[tid].anim) p.push('animación');
-  p.push('preguntas');
-  if (C.cases.some((c) => c.topic === tid)) p.push('guardia');
-  p.push('tarjetas', 'videos');
-  return p.join(', ').replace(/, ([^,]+)$/, ' y $1');
+// Receta con tiempos para un bloque de tema, según su nivel y lo que de verdad tiene ese tema en la app
+function topicRecipe(tid, min, short) {
+  const t = TOP[tid], L = C.lessons[tid];
+  if (!L) return `Con tus apuntes (${min} min)`;
+  const nb = bank(tid).length, gu = C.cases.some((c) => c.topic === tid), fc = !!(C.facil && C.facil[tid]);
+  const nq = (m) => Math.max(3, Math.min(nb, Math.round(m / 1.1)));
+  const vid = (a) => !!L.video && vMin(tid) <= a + 3;
+  if (short || t.pri === 'baja') { const a = Math.max(2, Math.round(min * 0.4)); return `${short ? 'Ya lo dominas: ' : ''}Perlas y trampas (${a} min) · ${nq(min - a)} preguntas`; }
+  if (t.pri === 'media') {
+    const q = Math.round(min * 0.45), a = Math.max(2, min - q - 2);
+    return `${vid(a) ? 'Video o lección' : 'Lección'} (${a} min) · ${nq(q)} preguntas (${q} min) · tus errores`;
+  }
+  const q = Math.round(min * 0.4), a = Math.max(3, min - q - 3 - (gu ? 2 : 0));
+  return `${fc ? 'Desde cero' : 'Lección'}${vid(a) ? ' o video' : ''} (${a} min) · ${nq(q)} preguntas (${q} min) · tus errores (3 min)${gu ? ' · guardia si sobra tiempo' : ''}`;
 }
 function blockInfo(b) {
   const t = TOP[b.t];
   switch (b.k) {
-    case 'topic': return { title: `Tema ${t.n} · ${t.title}`, sub: (begun(t.id) ? 'Continúa lo que empezaste · ' : '') + topicParts(t.id), go: ['topic', t.id] };
+    case 'topic': return { title: `Tema ${t.n} · ${t.title}`, sub: (begun(t.id) ? 'Continúa · ' : '') + topicRecipe(t.id, b.min, !!(b.x && b.x.s)), go: ['topic', t.id] };
     case 'second': return { title: `2ª vuelta · ${t.title}`, sub: b.title, go: ['topic', t.id] };
-    case 'quick': return { title: `Perlas rápidas · ${t.title}`, sub: 'No alcanzó el tiempo para la vuelta completa', go: ['topic', t.id] };
-    case 'review': return { title: 'Repaso espaciado', sub: b.x && b.x.length ? 'Toca: ' + b.x.map((id) => TOP[id].title).join(', ') : 'Tarjetas y cuaderno de errores del día', go: ['repaso'] };
-    case 'diag': return { title: 'Diagnóstico inicial', sub: '30 preguntas · ajusta tu plan', go: ['diag'] };
-    case 'sim': return { title: b.title, sub: 'Con reloj, como el examen', go: ['sim'] };
-    case 'errs': return { title: 'Cuaderno de errores', sub: 'Todo lo pendiente', go: ['errores'] };
+    case 'quick': return { title: `Perlas rápidas · ${t.title}`, sub: 'No alcanzó el tiempo para más: perlas y trampas', go: ['topic', t.id] };
+    case 'review': return { title: 'Repaso espaciado', sub: 'Tus errores y tarjetas pendientes' + (b.x && b.x.length ? ` · toca: ${b.x.length === 1 ? TOP[b.x[0]].title : `${b.x.length} temas de días anteriores`}` : ''), go: ['repaso'] };
+    case 'diag': return { title: 'Diagnóstico inicial', sub: `${DIAG.length} preguntas · ajusta tu plan`, go: ['diag'] };
+    case 'sim': return { title: b.title, sub: `Con reloj (${b.min} min), como el examen`, go: ['sim'] };
+    case 'errs': return { title: 'Cuaderno de errores', sub: b.title || 'Todo lo pendiente', go: ['errores'] };
     case 'final': return { title: 'Repaso final', sub: b.title, go: ['perlas'] };
     case 'cards': return { title: 'Tarjetas', sub: b.title, go: ['repaso'] };
     default: return { title: 'Descanso', sub: b.title, go: null };
@@ -686,10 +738,11 @@ function dailyCard() {
 }
 function todayBlocks() {
   const td = today();
-  if (td >= C.exam.date) return '<p class="muted">El examen ya pasó. Puedes seguir practicando con todo lo que hay en la app.</p>';
+  if (td === C.exam.date) return '<p><b>Hoy es el examen.</b> Desayuna y llega 20 min antes. Si quieres, solo 10 min de tu cuaderno de errores; nada nuevo.</p>';
+  if (td > C.exam.date) return '<p class="muted">El examen ya pasó. Puedes seguir practicando con todo lo que hay en la app.</p>';
   const d = S.plan && S.plan.days.find((x) => x.date === td);
   if (!d) return td < C.exam.start
-    ? `<p>Tu plan empieza ${diffDays(td, C.exam.start) === 1 ? 'mañana, ' : 'el '}<b>${fmtLong(C.exam.start)}</b>, con ${S.diag.done ? 'tu primer tema' : 'el diagnóstico de 30 preguntas (~30 min) y tu primer tema'}. Hoy descansa; si te sobran 5 minutos, abre la carta misteriosa.</p>`
+    ? `<p>Tu plan empieza ${diffDays(td, C.exam.start) === 1 ? 'mañana, ' : 'el '}<b>${fmtLong(C.exam.start)}</b>, con ${S.diag.done ? 'tu primer tema' : `el diagnóstico de ${DIAG.length} preguntas (~30 min) y tu primer tema`}. Hoy descansa; si te sobran 5 minutos, abre la carta misteriosa.</p>`
     : `<p class="muted">Tu plan empieza el ${fmtLong(C.exam.start)}.</p>`;
   return `<ul class="blks">${d.blocks.map((b) => blockRow(td, b)).join('')}</ul>`;
 }
@@ -718,7 +771,7 @@ VIEWS.home = (m) => {
     <div class="meter"><span>Tiempo</span><div class="seg" style="--p:${el / tot}"><i></i></div><span>${el}/${tot} d</span></div>
     <div class="meter"><span>Temario</span><div class="seg ok" style="--p:${done / C.topics.length}"><i></i></div><span>${done}/${C.topics.length}</span></div>
   </section>
-  ${S.diag.done ? '' : `<section class="panel cta-diag"><p class="eyebrow">Empieza aquí</p><h2>${diagN ? 'Termina tu diagnóstico' : 'Diagnóstico inicial'}</h2><p class="muted">30 preguntas, 5 por materia, con explicación al momento. Al final ves tus temas débiles en un mapa de calor y el plan se reacomoda día por día hasta el ${fmtLong(addDays(C.exam.date, -1))}.</p>${diagN ? `<div class="seg cy" style="--p:${diagN / 30}"><i></i></div><p class="small muted">${diagN} de 30 respondidas · tu avance se guarda</p>` : ''}<button class="btn gold-btn big" data-act="startDiag">${diagN ? 'Continuar' : 'Empezar'} · unos 25 min</button></section>`}
+  ${S.diag.done ? '' : `<section class="panel cta-diag"><p class="eyebrow">Empieza aquí</p><h2>${diagN ? 'Termina tu diagnóstico' : 'Diagnóstico inicial'}</h2><p class="muted">${DIAG.length} preguntas, ${DIAG_PER} por materia, con explicación al momento. Al final ves tus temas débiles en un mapa de calor y el plan se reacomoda día por día hasta el ${fmtLong(addDays(C.exam.date, -1))}.</p>${diagN ? `<div class="seg cy" style="--p:${diagN / DIAG.length}"><i></i></div><p class="small muted">${diagN} de ${DIAG.length} respondidas · tu avance se guarda</p>` : ''}<button class="btn gold-btn big" data-act="startDiag">${diagN ? 'Continuar' : 'Empezar'} · unos 30 min</button></section>`}
   <section class="panel"><div class="row"><h2 class="grow">Hoy · ${fmtDay(td)}</h2><span class="dtype">${TYPE_LABEL[dayType(td)]}</span></div>${todayBlocks()}<button class="btn small ghost" data-go="plan" style="align-self:flex-start">Ver el plan completo</button></section>
   ${mixPanel()}${tutorHomePanel()}
   <div class="duo">
@@ -772,30 +825,33 @@ function openCarta(el) {
 // ═══════════ Diagnóstico
 function startDiag() {
   const order = [], by = C.subjects.map((s) => DIAG.filter((q) => q.subj === s.id));
-  for (let i = 0; i < 5; i++) by.forEach((a) => a[i] && order.push(a[i].id));
+  for (let i = 0; i < DIAG_PER; i++) by.forEach((a) => a[i] && order.push(a[i].id));
   const pending = order.filter((id) => !(id in S.diag.ans));
   if (!pending.length) { finishDiag(); return; }
   startQuiz({ mode: 'diag', title: 'Diagnóstico inicial', qids: pending, offset: order.length - pending.length, total: order.length, tab: 'home', back: 'home', onEnd: finishDiag });
 }
 function finishDiag() {
-  if (!S.diag.done) { S.diag.done = true; S.diag.at = today(); buildPlan(); gain(100, 'Diagnóstico terminado'); }
+  if (!S.diag.done) { S.diag.done = true; S.diag.at = today(); buildPlan(); gain(100, 'Diagnóstico terminado'); } else buildPlan();
   go('diagres');
 }
 VIEWS.diag = (m) => {
   if (S.diag.done) { VIEWS.diagres(m); return; }
   const n = Object.keys(S.diag.ans).length;
-  m.innerHTML = `<h1>Diagnóstico inicial</h1><section class="panel"><p>30 preguntas tipo caso clínico, 5 de cada materia: Cardiología, Endocrinología, Gastroenterología, Hematología, Nefrología y Reumatología. Después de cada respuesta ves la explicación.</p><p class="muted">Puedes salir cuando quieras: lo que contestes se guarda. Al terminar, el plan pone primero tus temas débiles de prioridad alta.</p><button class="btn gold-btn big" data-act="startDiag">${n ? `Continuar (${n}/30)` : 'Empezar'}</button></section>`;
+  m.innerHTML = `<h1>Diagnóstico inicial</h1><section class="panel"><p>${DIAG.length} preguntas (casos clínicos y directas), ${DIAG_PER} de cada materia: ${C.subjects.map((s) => s.name).join(', ').replace(/, ([^,]+)$/, ' y $1')}. Después de cada respuesta ves la explicación.</p><p class="muted">Puedes salir cuando quieras: lo que contestes se guarda. Al terminar, el plan pone primero tus temas débiles de prioridad alta.</p><button class="btn gold-btn big" data-act="startDiag">${n ? `Continuar (${n}/${DIAG.length})` : 'Empezar'}</button></section>`;
   ACT.startDiag = startDiag;
 };
 VIEWS.diagres = (m) => {
   if (!S.diag.done) { VIEWS.diag(m); return; }
   const ok = DIAG.filter((q) => S.diag.ans[q.id]).length, missed = DIAG.filter((q) => S.diag.ans[q.id] === false);
+  const n = DIAG.filter((q) => q.id in S.diag.ans).length || 1, todo = DIAG.filter((q) => !(q.id in S.diag.ans));
+  const todoS = C.subjects.filter((s) => todo.some((q) => q.subj === s.id)).map((s) => s.short).join(' y ');
   m.innerHTML = `
-  <section class="panel"><p class="eyebrow">Diagnóstico inicial · ${S.diag.at ? fmtDay(S.diag.at) : ''}</p><div class="row"><span class="score">${ok}/30</span><span class="muted">${pct(ok / 30)}% de aciertos</span></div><p>Es tu punto de partida, no una calificación. El plan ya pone primero tus temas débiles de prioridad alta.</p><button class="btn gold-btn big" data-go="plan">Ver mi plan día por día</button></section>
+  <section class="panel"><p class="eyebrow">Diagnóstico inicial · ${S.diag.at ? fmtDay(S.diag.at) : ''}</p><div class="row"><span class="score">${ok}/${n}</span><span class="muted">${pct(ok / n)}% de aciertos</span></div><p>Es tu punto de partida, no una calificación. El plan ya pone primero tus temas débiles de prioridad alta.</p><button class="btn gold-btn big" data-go="plan">Ver mi plan día por día</button>${todo.length ? `<button class="btn" data-act="startDiag">Opcional: ${todo.length} preguntas nuevas de ${esc(todoS)}</button>` : ''}</section>
   <section class="panel"><h2>Por materia</h2>${subjBars()}</section>
   <section class="panel"><h2>Mapa de calor por tema</h2><p class="small muted">Cada cuadro es un tema con su número oficial. Se actualiza con lo que practicas.</p>${heatMap()}</section>
   ${missed.length ? `<section class="panel"><h2>Las que fallaste</h2><p class="small muted">También están en tu cuaderno de errores para mañana.</p><ul class="missed">${missed.map(missedItem).join('')}</ul></section>` : ''}
   <button class="btn ghost" data-act="redoDiag">Repetir el diagnóstico</button>`;
+  ACT.startDiag = startDiag;
   ACT.redoDiag = () => confirmBox('¿Repetir el diagnóstico?', 'Se borran tus respuestas del diagnóstico. Tu XP y tu práctica se quedan.', 'Repetir', () => { S.diag = { done: false, ans: {} }; save(); startDiag(); });
 };
 function missedItem(q) {
@@ -803,19 +859,21 @@ function missedItem(q) {
 }
 
 // ═══════════ Plan
-const BUDGET_OPTS = { wk: [30, 45, 60, 90, 120, 150, 180], tue: [60, 90, 120, 150, 180, 240, 300], we: [60, 120, 180, 240, 300, 360, 420] };
+const BUDGET_OPTS = { wk: [30, 45, 60, 90, 120, 150, 180], tue: [60, 90, 120, 150, 180, 240, 300], we: [60, 90, 120, 150, 180, 240, 300, 360, 420] };
 const hm = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h${min % 60 ? ' ' + (min % 60) : ''}`);
 VIEWS.plan = (m) => {
   if (!S.plan) buildPlan();
   const td = today(), days = S.plan.days.filter((d) => d.date >= C.exam.start);
   const sel = (k, lab) => `<div class="field"><label for="b-${k}">${lab}</label><select id="b-${k}" data-chg="budget" data-k="${k}">${BUDGET_OPTS[k].map((v) => `<option value="${v}"${S.settings.budget[k] === v ? ' selected' : ''}>${hm(v)}</option>`).join('')}</select></div>`;
-  const left = S.plan.left || [];
+  const left = S.plan.left || [], P = S.plan, last = addDays(C.exam.date, -1), T = P.tiers || {};
+  const quick = days.filter((d) => d.date >= td).flatMap((d) => d.blocks).filter((b) => b.k === 'quick').length;
   m.innerHTML = `
   <button class="btn small ghost" data-go="home" style="align-self:flex-start">← Inicio</button>
   <h1>Plan hasta el examen</h1>
-  <p class="muted">Ordenado por prioridad y por tus puntos débiles. Lo que ya empezaste va primero. Cubre los ${C.topics.length} temas del curso; el ${fmtDay(C.exam.sim[0])} y el ${fmtDay(C.exam.sim[1])} son de simulacro y el día antes del examen es de repaso final.</p>
-  <section class="panel"><h2>¿Cuánto tiempo tienes al día?</h2><div class="budget">${sel('wk', 'Lun, mié a vie (después del hospital)')}${sel('tue', 'Martes académico')}${sel('we', 'Sábado y domingo')}</div><button class="btn" data-act="replan">Rehacer el plan desde hoy</button>${S.diag.done ? '' : '<p class="small muted">Haz el diagnóstico para que el plan use tus temas débiles; por ahora solo usa la prioridad.</p>'}</section>
-  ${left.length ? `<div class="note"><b>Con este tiempo no alcanza la vuelta completa de ${left.length} tema(s)</b>: ${left.map((id) => esc(TOP[id].title)).join(', ')}. Quedaron como “perlas rápidas” el ${fmtDay(C.exam.sim[1])}. Si puedes, sube tu tiempo diario.</div>` : `<div class="note"><b>Los ${C.topics.length} temas entran en el plan antes del examen.</b>${(S.plan.fit || 1) < 1 ? ' Para que quepan, los bloques de tema son más cortos de lo ideal: prioriza preguntas y perlas, y si puedes sube tu tiempo diario.' : ''}</div>`}
+  <p class="muted">Primero prioridad alta, luego media y baja; por materia, tus materias débiles primero. Desde el 2.º día, cada día abre con un repaso corto.</p>
+  <p class="small">${P.ck ? `<b>${fmtDay(P.ck)}</b> · checkpoint de ${CK_N} preguntas<br>` : ''}${P.sim ? `<b>${fmtDay(P.sim)}</b> · simulacro de ${SIM_N} y sus errores<br>` : ''}<b>${fmtDay(last)}</b> · día ligero: errores, perlas y trampas<br><b>${fmtDay(C.exam.date)}</b> · examen: solo 10 min de tus errores</p>
+  <section class="panel"><h2>¿Cuánto tiempo tienes al día?</h2><div class="budget">${sel('wk', 'Lun, mié a vie')}${sel('tue', 'Martes')}${sel('we', 'Sáb y dom')}</div><button class="btn" data-act="replan">Rehacer el plan desde hoy</button>${S.diag.done ? '' : '<p class="small muted">Haz el diagnóstico para que el plan use tus temas débiles; por ahora solo usa la prioridad.</p>'}</section>
+  ${left.length ? `<div class="note"><b>Con este tiempo no alcanzan ${left.length} tema(s)</b>: ${left.map((id) => esc(TOP[id].title)).join(', ')}. Si puedes, sube tu tiempo diario.</div>` : quick ? `<div class="note"><b>Todos los temas entran, pero ${quick} solo como perlas rápidas de 5 min.</b> Si puedes, sube tu tiempo diario.</div>` : `<div class="note"><b>Los ${C.topics.length} temas entran antes del examen.</b> Minutos por tema: alta ${T.alta}, media ${T.media}, baja ${T.baja}; lo que ya dominas va en corto.</div>`}
   <ol class="days">${days.map((d) => dayCard(d, d.date === td ? 'today' : d.date < td ? 'past' : '')).join('')}</ol>`;
   CHG.budget = (el) => { S.settings.budget[el.dataset.k] = +el.value; buildPlan(); toast('Plan actualizado con tu nuevo tiempo'); render(); };
   ACT.replan = () => { buildPlan(); toast('Plan rehecho desde hoy'); render(); };
@@ -3341,7 +3399,7 @@ VIEWS.perlas = (m) => {
 // ═══════════ Más: herramientas
 VIEWS.mas = (m) => {
   const tiles = [
-    ...tutorTile(), ['plan', 'Plan', 'Día por día hasta el examen'], ['diag', 'Diagnóstico', S.diag.done ? 'Ver tu mapa de calor' : '30 preguntas para empezar'],
+    ...tutorTile(), ['plan', 'Plan', 'Día por día hasta el examen'], ['diag', 'Diagnóstico', S.diag.done ? 'Ver tu mapa de calor' : `${DIAG.length} preguntas para empezar`],
     ['sim', 'Simulacro', 'Con reloj, como el examen'], ['taller', 'Taller', 'Algoritmos, ECG, gasometría y simuladores'], ['calc', 'Calculadoras', 'Escalas que te explican el resultado'],
     ['comp', 'Comparadores', 'Lado a lado: × '], ['ruleta', 'Ruleta', '¿Cuál será tu enfermedad?'],
     ['videos', 'Videos', 'Un video por tema, con voz'], ['perlas', 'Perlas', 'Repaso final de un vistazo'], ['logros', 'Logros', `${Object.keys(S.ach).length} de ${ACH.length}`],
@@ -3364,7 +3422,7 @@ VIEWS.ajustes = (m) => {
   m.innerHTML = `<button class="btn small ghost" data-go="mas" style="align-self:flex-start">← Más</button><h1>Ajustes</h1>
   <section class="panel"><h2>Sonido</h2><p class="muted">Efectos 8-bit al acertar, fallar y girar la ruleta.</p><button class="btn" data-act="snd">${S.settings.sound ? 'Apagar sonido' : 'Activar sonido'}</button></section>
   <section class="panel"><h2>Reloj del modo guardia</h2><div class="field"><label for="tmr">Segundos para cada decisión A/B</label><select id="tmr" data-chg="timer">${[0, 5, 10, 15, 20, 30].map((v) => `<option value="${v}"${S.settings.timer === v ? ' selected' : ''}>${v ? v + ' segundos' : 'Sin reloj'}</option>`).join('')}</select></div><p class="small muted">5 segundos es modo difícil: primero aprende con 15 o 20.</p></section>
-  <section class="panel"><h2>Tiempo de estudio</h2><p class="muted">Se ajusta en el plan, y el plan se rehace solo.</p><button class="btn" data-go="plan">Abrir el plan</button></section>
+  <section class="panel"><h2>Tiempo de estudio</h2><p class="muted">Ahora: ${((b) => (b.wk === b.tue && b.tue === b.we ? `${hm(b.wk)} cada día` : `${hm(b.wk)} entre semana, ${hm(b.tue)} el martes y ${hm(b.we)} el fin de semana`))(S.settings.budget)}. Se cambia en el plan, y el plan se rehace solo.</p><button class="btn" data-go="plan">Abrir el plan</button></section>
   <section class="panel"><h2>Tu progreso en tu cuenta</h2><p class="muted" id="syncst">${esc(syncText())}</p>${SY.ref ? '<button class="btn" data-act="syncNow">Sincronizar ahora</button>' : ''}</section>
   <section class="panel"><h2>Respaldo</h2><p class="muted">Tu progreso vive solo en este navegador. Copia el código para pasarlo a otro dispositivo o guardarlo.</p><button class="btn" data-act="bkCopy">Copiar mi respaldo</button><div class="field"><label for="bk">Pega aquí un respaldo para restaurarlo</label><textarea id="bk" spellcheck="false"></textarea></div><button class="btn" data-act="bkLoad">Restaurar</button></section>
   <section class="panel"><h2>Empezar de cero</h2><button class="btn" data-act="wipe" style="border-color:var(--bad);color:var(--bad)">Borrar todo mi progreso</button></section>`;
@@ -3405,7 +3463,7 @@ const WHEEL = { rot: -Math.PI / 2 - Math.PI / 6, busy: false, last: null };
 VIEWS.ruleta = (m) => {
   WHEEL.busy = false;
   m.innerHTML = `<h1>¿Cuál será tu enfermedad?</h1><p class="muted">Gira: te toca una materia y un caso clínico al azar. Si aciertas, XP ×1.5.</p>
-  <div class="wheel-wrap gold">${GEMS}<div class="pointer"></div><canvas id="wheel" width="72" height="72" role="img" aria-label="Ruleta con las seis materias"></canvas></div>
+  <div class="wheel-wrap gold">${GEMS}<div class="pointer"></div><canvas id="wheel" width="72" height="72" role="img" aria-label="Ruleta con las ${C.subjects.length} materias"></canvas></div>
   <button class="btn gold-btn big" data-act="spin">Girar</button><div id="wres" aria-live="polite"></div>`;
   const cv = $('#wheel'), ctx = cv.getContext('2d'), g = Pix(ctx), img = ctx.createImageData(72, 72);
   const seg = Math.PI / 3, TAU = Math.PI * 2, norm = (a) => ((a % TAU) + TAU) % TAU;
@@ -3627,8 +3685,9 @@ function start(data) {
   const r = data && data.route;
   if (r && VIEWS[r.v]) route = r;
   // El plan se reacomoda una vez al día: lo pendiente de días pasados vuelve a entrar desde hoy.
-  if (!S.plan || S.plan.built !== today() || S.plan.start !== C.exam.start) buildPlan();
+  if (!S.plan || S.plan.built !== today() || S.plan.start !== C.exam.start || BUDGET_MOVED) buildPlan();
   render();
+  if (BUDGET_MOVED) { BUDGET_MOVED = false; toast('Tu plan ahora usa 2 h 30 min cada día. Puedes cambiarlo en Más › Ajustes.'); }
   syncInit();
 }
 if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
