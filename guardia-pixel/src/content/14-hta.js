@@ -410,7 +410,7 @@ export default {
       start: { FC: 82, PAS: 212, PAD: 124, SpO2: 97, FR: 16, X: 3.2 },
       nodes: [
         { tag: 'Llegada', ecg: 'normal',
-          text: 'Se le acabaron sus pastillas hace 10 días. Está asintomático. Exploración neurológica y fondo de ojo normales; ECG y creatinina sin cambios. K 3.2 mEq/L.',
+          text: 'Se le acabaron sus pastillas hace 10 días. PA 196/118 mm Hg en dos tomas. Está asintomático. Exploración neurológica y fondo de ojo normales; ECG y creatinina sin cambios. K 3.2 mEq/L.',
           q: '¿Cómo lo manejas?',
           A: { t: 'Captopril 25 mg SL y alta cuando la PA baje a <140/90 en urgencias', ok: false, res: 'Pasa 6 h en urgencias persiguiendo una cifra: sin daño agudo a órgano blanco, bajarla rápido no aporta y puede causar hipoperfusión.' },
           B: { t: 'Reiniciar su tratamiento oral, bajar la PA en 24–48 h y cita en 1 semana', ok: true, res: 'Reinicias losartán y amlodipino. A las 2 h está en 178/104 y se va con cita en 1 semana.', vit: { PAS: 178, PAD: 104 } },

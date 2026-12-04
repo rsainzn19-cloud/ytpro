@@ -441,7 +441,7 @@ export default {
           B: { t: 'Suspenderla 3 días antes y reiniciarla cuando coma y esté estable', ok: true, res: 'Le das las indicaciones por escrito, para él y para el cirujano.' },
           why: 'Los iSGLT2 se suspenden 3 días antes de una cirugía programada (ertugliflozina, 4) por el riesgo de cetoacidosis euglucémica.' },
         { tag: 'Postoperatorio, día 1', ecg: 'tachy', vit: { FC: 116, PAS: 104, PAD: 64, SpO2: 97, FR: 28, X: 196 },
-          text: 'En el otro hospital no leyeron tu nota y siguió con la empagliflozina. Lleva 36 h de ayuno. Náusea, vómito, dolor abdominal y respiración profunda. pH 7.18, HCO₃ 11, brecha aniónica 24, β-hidroxibutirato alto.',
+          text: 'En el otro hospital no leyeron tu nota y siguió con la empagliflozina. Lleva 36 h de ayuno. Náusea, vómito, dolor abdominal y respiración profunda. Glucosa 186 mg/dL, pH 7.18, HCO₃ 11, brecha aniónica 24, β-hidroxibutirato alto.',
           q: '¿Qué está pasando?',
           A: { t: 'Cetosis de ayuno: solución glucosada y antiemético, sin insulina porque la glucosa es <250', ok: false, res: 'Cuatro horas después: pH 7.08 y más taquipnea. Lo pasan a terapia intensiva.', vit: { FC: 128, PAS: 92, PAD: 56, FR: 32 } },
           B: { t: 'Cetoacidosis euglucémica por iSGLT2: suspenderlo, líquidos, insulina IV con dextrosa y potasio', ok: true, res: 'En 18 h se cierra la brecha aniónica. Pasa a insulina subcutánea y luego a su esquema.', ecg: 'normal', vit: { FC: 92, PAS: 122, PAD: 76, FR: 18, X: 150 } },

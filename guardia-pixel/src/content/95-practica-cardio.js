@@ -200,7 +200,7 @@ export default {
           q: '¿Qué haces con el metoprolol?',
           A: { t: 'Suspenderlo y reevaluar el bloqueo en 48 h', ok: true, res: 'A las 48 h sigue en bloqueo completo.' },
           B: { t: 'Bajar la dosis a la mitad y reevaluar en 48 h', ok: false, res: 'Con media dosis sigue en bloqueo completo y vuelve a desmayarse; tampoco sabes si el fármaco era la causa.' },
-          why: 'Antes del marcapasos definitivo, descarta causas reversibles como fármacos.' },
+          why: 'Antes del marcapasos definitivo se retiran las causas reversibles (fármacos, potasio, isquemia). Con escape ancho casi nunca es solo el fármaco: si el bloqueo persiste, marcapasos.' },
         { tag: 'Día 3', ecg: 'normal', vit: { FC: 70, PAS: 126, PAD: 74, SpO2: 97, FR: 16 },
           text: 'Persiste el bloqueo completo sin el fármaco.',
           q: '¿Qué indicas?',

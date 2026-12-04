@@ -85,13 +85,13 @@ export default {
         { tag: 'Hora 4', ecg: 'normal', vit: { FC: 102, X: 3.9 },
           text: 'K 3.9, glucosa 300.',
           q: '¿Qué agregas?',
-          A: { t: 'KCl 20 mEq por litro a los líquidos', ok: true, res: 'K estable en 4.2.', vit: { X: 4.2 } },
-          B: { t: 'Nada: el K está normal', ok: false, res: 'A las 2 h el K es 2.9 con ondas U y extrasístoles.', ecg: 'stdep', vit: { X: 2.9 } },
+          A: { t: 'KCl 20 mEq por litro en los líquidos desde ahora', ok: true, res: 'K estable en 4.2.', vit: { X: 4.2 } },
+          B: { t: 'Ninguno mientras el K siga por arriba de 3.5', ok: false, res: 'A las 2 h el K es 2.9 con ondas U y extrasístoles.', ecg: 'stdep', vit: { X: 2.9 } },
           why: 'Entre 3.5 y 5.0: agrega K a los líquidos; la insulina lo sigue metiendo a la célula.' },
         { tag: 'Hora 7', ecg: 'normal', vit: { FC: 96, PAS: 112, PAD: 70, FR: 22, X: 4.2 },
           text: 'Glucosa 228, pH 7.2, BHB 2.4.',
           q: '¿Qué haces con la insulina?',
-          A: { t: 'Suspenderla porque la glucosa ya bajó', ok: false, res: 'La cetosis regresa: pH 7.12.' },
+          A: { t: 'Iniciar glargina y suspender ya la infusión', ok: false, res: 'La cetosis regresa: pH 7.12.' },
           B: { t: 'Agregar dextrosa 10% y bajar la insulina a 0.05 U/kg/h', ok: true, res: 'A las 16 h: BHB 0.4, pH 7.34. Glargina 2 h antes de quitar la infusión.', vit: { FR: 16, FC: 84 } },
           why: 'Se trata la cetosis, no la glucosa: dextrosa y seguir con insulina hasta resolver.' }
       ] }

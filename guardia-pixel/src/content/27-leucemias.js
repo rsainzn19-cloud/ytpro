@@ -355,15 +355,15 @@ export default {
         { tag: 'Coagulopatía', ecg: 'tachy',
           text: 'Fibrinógeno 88 mg/dL, plaquetas 16,000, sangrado gingival activo.',
           q: '¿Cómo manejas la CID?',
-          A: { t: 'Heparina en infusión', ok: false, res: 'Aumenta el sangrado.' },
-          B: { t: 'Crioprecipitado (fibrinógeno >150) y plaquetas (>30–50 mil)', ok: true, res: 'Fibrinógeno 168; el sangrado cede.', vit: { X: 168 } },
+          A: { t: 'Ácido tranexámico 1 g IV c/8 h y plaquetas si bajan de 10 mil', ok: false, res: 'Sigue sangrando: el fibrinógeno cae a 70 y el antifibrinolítico suma riesgo de trombosis.' },
+          B: { t: 'Crioprecipitado para fibrinógeno >150 y plaquetas >30–50 mil', ok: true, res: 'Fibrinógeno 168; el sangrado cede.', vit: { X: 168 } },
           why: 'En la LPA se repone agresivamente: plaquetas, fibrinógeno y plasma, mientras el ATRA corrige la coagulopatía.' },
         { tag: 'Día 6', ecg: 'tachy', vit: { FC: 116, SpO2: 89, FR: 28 },
           text: 'Fiebre de 38.4 °C, disnea, infiltrados bilaterales y derrame pleural; subió 4 kg. Creatinina en aumento.',
           q: '¿Qué agregas?',
           A: { t: 'Dexametasona 10 mg IV cada 12 h', ok: true, res: 'A las 48 h mejora la oxigenación.', vit: { FC: 94, SpO2: 95, FR: 20 } },
-          B: { t: 'Suspender el ATRA de forma definitiva', ok: false, res: 'Pierdes el tratamiento que cura la enfermedad.' },
-          why: 'Síndrome de diferenciación: dexametasona; el ATRA solo se pausa si es grave.' }
+          B: { t: 'Meropenem 1 g IV cada 8 h, sin esteroide', ok: false, res: 'Sin esteroide, el síndrome de diferenciación progresa a insuficiencia respiratoria.' },
+          why: 'Síndrome de diferenciación: dexametasona de inmediato aunque también se cubra infección; el ATRA se pausa si es grave.' }
       ] }
   ]
 };

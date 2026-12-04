@@ -336,21 +336,21 @@ export default {
         { tag: 'Decisión', ecg: 'tachy',
           text: 'Esquistocitos, coagulación normal, alteración neurológica. Puntaje PLASMIC 7 (alto). ADAMTS13 tardará 3 días.',
           q: '¿Qué haces?',
-          A: { t: 'Esperar el ADAMTS13 para confirmar', ok: false, res: 'Al día siguiente presenta una crisis convulsiva.', vit: { FC: 124, X: 8 } },
-          B: { t: 'Recambio plasmático hoy + glucocorticoides', ok: true, res: 'Se coloca catéter y se inicia el recambio en las primeras horas.' },
+          A: { t: 'Metilprednisolona y recambio cuando el ADAMTS13 confirme <10%', ok: false, res: 'Al día siguiente presenta una crisis convulsiva.', vit: { FC: 124, X: 8 } },
+          B: { t: 'Recambio plasmático hoy más glucocorticoides', ok: true, res: 'Se coloca catéter y se inicia el recambio en las primeras horas.' },
           why: 'El PTT se trata con la sospecha: cada hora sin recambio aumenta la mortalidad.' },
         { tag: 'Enfermería pregunta', ecg: 'normal', vit: { FC: 96, X: 18 },
-          text: 'La enfermera ve que tiene 18,000 plaquetas y propone transfundir dos aféresis antes del catéter.',
+          text: 'La enfermera ve que tiene 12,000 plaquetas y propone transfundir dos aféresis antes del catéter.',
           q: '¿Qué contestas?',
-          A: { t: 'Sí, transfundir para colocar el catéter con seguridad', ok: false, res: 'La transfusión puede alimentar los microtrombos.' },
-          B: { t: 'No de rutina: se coloca el catéter con técnica cuidadosa; plaquetas solo si hay sangrado grave', ok: true, res: 'El catéter se coloca guiado por ultrasonido sin complicaciones.' },
+          A: { t: 'Sí: transfundir las dos aféresis antes de puncionar la yugular', ok: false, res: 'La transfusión puede alimentar los microtrombos.' },
+          B: { t: 'No: colocar el catéter guiado por ultrasonido, sin plaquetas', ok: true, res: 'El catéter se coloca guiado por ultrasonido sin complicaciones.' },
           why: 'En PTT la transfusión de plaquetas se reserva para sangrado que amenaza la vida.' },
         { tag: 'Día 3', ecg: 'normal', vit: { FC: 84, PAS: 120, PAD: 74, X: 96 },
           text: 'ADAMTS13 <5% con inhibidor positivo. Plaquetas subiendo, LDH bajando.',
           q: '¿Qué agregas para reducir recaídas?',
-          A: { t: 'Rituximab (± caplacizumab mientras persista la enzima baja)', ok: true, res: 'Egresa al día 9 con plaquetas de 180,000.', vit: { X: 180 } },
-          B: { t: 'Esplenectomía urgente', ok: false, res: 'No es el siguiente paso; existe inmunosupresión eficaz.' },
-          why: 'El PTT inmune se debe a autoanticuerpos anti-ADAMTS13: rituximab reduce las recaídas.' }
+          A: { t: 'Rituximab 375 mg/m² IV semanal por 4 dosis', ok: true, res: 'Egresa al día 9 con plaquetas de 180,000.', vit: { X: 180 } },
+          B: { t: 'Eculizumab 900 mg IV semanal por 4 dosis', ok: false, res: 'Es el tratamiento del SHU atípico; aquí la causa es el anticuerpo anti-ADAMTS13.' },
+          why: 'El PTT inmune se debe a autoanticuerpos anti-ADAMTS13: rituximab reduce las recaídas; eculizumab es para el SHU atípico.' }
       ] }
   ]
 };
