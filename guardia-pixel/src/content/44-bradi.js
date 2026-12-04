@@ -73,7 +73,7 @@ export default {
 <tr><td><b>1er grado</b></td><td>PR &gt;200 ms, todas conducen</td><td>Nodo AV</td><td>Observar</td></tr>
 <tr><td><b>2º Mobitz I</b> (Wenckebach)</td><td>PR que se alarga hasta que una P no conduce; RR que se acorta</td><td>Nodo AV</td><td>Observar; atropina si hay síntomas</td></tr>
 <tr><td><b>2º Mobitz II</b></td><td>PR fijo; P bloqueada de forma súbita; QRS a menudo ancho</td><td>His-Purkinje</td><td><b>Marcapasos</b> aun sin síntomas</td></tr>
-<tr><td><b>2:1 y avanzado</b></td><td>2 o más P seguidas sin conducir</td><td>Variable</td><td>Marcapasos si es infranodal o sintomático</td></tr>
+<tr><td><b>2:1 y avanzado</b></td><td>2:1: una P conduce y la siguiente no; avanzado: 2 o más P seguidas sin conducir</td><td>Variable</td><td>Avanzado: <b>marcapasos</b> aun sin síntomas; 2:1: si es infranodal o sintomático</td></tr>
 <tr><td><b>3er grado</b></td><td>Disociación AV: P regulares, QRS regulares, sin relación</td><td>Nodo o infranodal</td><td><b>Marcapasos</b></td></tr>
 </table></div>
 <ul>

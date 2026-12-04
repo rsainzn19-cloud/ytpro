@@ -64,7 +64,7 @@ export default {
           stages: [
             { l: 'Normal', P: { rate: 72 }, t: 'Un ECG normal hace poco probable la IC con FEVI reducida, pero no la descarta: pide BNP y eco.' },
             { l: 'Hipertrofia del VI', P: { rate: 74 }, m: HVI, hl: ['V1', 'V5', 'V6', 'I', 'aVL'], t: '<b>S profunda en V1 + R alta en V5–V6</b> (Sokolow ≥35 mm) con patrón de sobrecarga (ST abajo y T invertida). HTA de años: la causa #1 de IC con FEVI preservada.' },
-            { l: 'Hipertrofia + FA', P: { rhythm: 'af', rate: 124 }, m: HVI, hl: ['II', 'V1'], t: 'La FA es la causa más común de descompensación: pierdes la patada auricular y se acorta el llenado. Controla frecuencia y anticoagula.' },
+            { l: 'Hipertrofia + FA', P: { rhythm: 'af', rate: 124 }, m: HVI, hl: ['II', 'V1'], t: 'La FA es causa frecuente de descompensación: pierdes la patada auricular y se acorta el llenado. Controla frecuencia y anticoagula.' },
             { l: 'Bloqueo de rama izquierda', P: { rate: 78, qrsW: 1.75, ext: 0.02 }, m: BRI, hl: ['V1', 'I', 'aVL', 'V5', 'V6'], t: 'Los ventrículos se contraen desfasados. Con <b>FEVI ≤35% y QRS ≥150 ms</b> pese a tratamiento óptimo: <b>resincronización</b>.' },
             { l: 'Hiperkalemia por espironolactona', P: { rate: 70, tMul: 1.9, tw: 0.75, pMul: 0.6 }, hl: ['V2', 'V3', 'V4', 'II'], t: '<b>T picudas</b>: vigila el K con espironolactona + ARNI, sobre todo si la TFG baja. Suspende si K ≥5.5.' }
           ] }

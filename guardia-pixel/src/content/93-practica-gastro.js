@@ -93,7 +93,7 @@ export default {
         nocomp: { end: 'No complicada: manejo ambulatorio', d: 'Dieta líquida y analgesia; antibiótico solo si hay riesgo. Colonoscopia en 6 a 8 semanas.' },
         abs: { end: 'Antibiótico IV + drenaje percutáneo', d: 'Hinchey I a II. Abscesos pequeños pueden manejarse solo con antibiótico.' },
         cir: { end: 'Cirugía: Hartmann o resección', d: 'Hinchey III o IV.' },
-        colo: { end: 'Colonoscopia en 24 h tras preparación', d: 'Diagnóstica y terapéutica (clips).' },
+        colo: { end: 'Colonoscopia no urgente tras preparación', d: 'Durante el internamiento; diagnóstica y terapéutica (clips).' },
         angio: { end: 'Angio-TC y embolización', d: 'Si persiste, cirugía. En sangrado masivo descarta primero una fuente alta.' }
       },
       cases: [

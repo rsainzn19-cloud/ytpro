@@ -33,8 +33,8 @@ export default {
         { ch: 'Sangrado diverticular', sc: [
           { v: { k: 'list', t: 'Sangrado diverticular', items: ['Causa #1 de sangrado bajo en adultos', 'Hematoquecia abundante e INDOLORA', 'Más en colon derecho', 'Cede solo en 80%'] },
             say: 'El sangrado diverticular es la causa más común de sangrado digestivo bajo en adultos: hematoquecia abundante y sin dolor, más del colon derecho, que cede solo en ochenta por ciento de los casos. Duele la diverticulitis; el sangrado, no.' },
-          { v: { k: 'flow', t: 'Manejo', steps: ['Reanimar', 'Sangrado masivo: descartar fuente alta', 'Estable: colonoscopia tras preparación en 24 h', 'Inestable: angio-TC y embolización', 'Persiste: cirugía'] },
-            say: 'Se reanima primero. Si el sangrado es masivo, se descarta una fuente alta con endoscopia, porque un sangrado alto rápido también puede salir rojo. Si está estable, colonoscopia en las primeras veinticuatro horas tras preparación, que diagnostica y puede poner clips. Si está inestable, angiotomografía y embolización. Y si persiste, cirugía.' },
+          { v: { k: 'flow', t: 'Manejo', steps: ['Reanimar', 'Sangrado masivo: descartar fuente alta', 'Estable: colonoscopia tras preparación, no urgente', 'Inestable: angio-TC y embolización', 'Persiste: cirugía'] },
+            say: 'Se reanima primero. Si el sangrado es masivo, se descarta una fuente alta con endoscopia, porque un sangrado alto rápido también puede salir rojo. Si está estable, colonoscopia tras preparación durante el internamiento, sin necesidad de hacerla en las primeras veinticuatro horas; diagnostica y puede poner clips. Si está inestable, angiotomografía y embolización. Y si persiste, cirugía.' },
           { v: { k: 'quiz', q: 'Mujer de 78 años con hematoquecia abundante sin dolor, PA 86/50 que no mejora con volumen. ¿Siguiente paso?', opts: ['Colonoscopia mañana tras preparación', 'Angio-TC para localizar y embolizar', 'Observar: cede sola'], a: 1 },
             say: 'Pausa. Mujer de setenta y ocho años con hematoquecia abundante sin dolor, presión de ochenta y seis sobre cincuenta que no mejora con volumen. ¿Qué sigue?',
             exp: 'Angiotomografía para localizar el sitio y embolizar. Inestable a pesar de la reanimación no puede esperar la preparación de una colonoscopia.' }
@@ -59,7 +59,7 @@ export default {
         { h: 'Sangrado diverticular', html: `
 <ul>
 <li>La <b>causa más común de sangrado digestivo bajo</b> en adultos: hematoquecia abundante e <b>indolora</b>; más en colon derecho; cede espontáneamente en ~80 %.</li>
-<li>Manejo: reanimación; descartar fuente alta (si es masivo, endoscopia alta); <b>colonoscopia</b> tras preparación en 24 h (diagnóstica y terapéutica con clips). Si es masivo e inestable: <b>angio-TC</b> → embolización. Cirugía si persiste.</li>
+<li>Manejo: reanimación; descartar fuente alta (si es masivo, endoscopia alta); <b>colonoscopia</b> tras preparación, no urgente, durante el internamiento (diagnóstica y terapéutica con clips; hacerla antes de 24 h no reduce el resangrado). Si es masivo e inestable: <b>angio-TC</b> → embolización. Cirugía si persiste.</li>
 </ul>` },
         { h: 'Diverticulitis', html: `
 <ul>

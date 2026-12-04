@@ -54,7 +54,7 @@ export default {
         { ch: 'Cierre del caso', sc: [
           { v: { k: 'list', t: 'Alfonso: final del caso', items: ['Sacubitrilo-valsartán, carvedilol, espironolactona, dapagliflozina', 'Furosemida según congestión', 'Ferritina 60: hierro IV', 'A los 3 meses FEVI 32%: DAI', 'Sal menor de 2 g, pesarse diario'] },
             say: 'Alfonso recibe los cuatro pilares y furosemida según su congestión. Su ferritina es de sesenta, así que recibe hierro intravenoso. A los tres meses su fracción es de treinta y dos por ciento con QRS estrecho: se le coloca un desfibrilador. Aprende a pesarse diario y a consultar si sube dos kilos en tres días.' },
-          { v: { k: 'tip', kind: 'pearl', t: 'Los iSGLT2 reducen hospitalizaciones también en FEVI preservada: son el único fármaco con beneficio claro ahí.' },
+          { v: { k: 'tip', kind: 'pearl', t: 'Los iSGLT2 reducen hospitalizaciones también en FEVI preservada: son el fármaco de primera línea ahí.' },
             say: 'Perla: los inhibidores de SGLT dos reducen hospitalizaciones también en la fracción preservada, donde casi nada más funciona. Ahí, además, se controla la presión y se trata la congestión.' },
           { v: { k: 'mnemo', t: 'Cuatro pilares: ARNI, BB, ARM, iSGLT2', d: 'FEVI ≤40% reducida. BNP normal casi descarta. Edema agudo: CPAP + nitroglicerina + furosemida. DAI si FEVI ≤35% tras 3 meses.' },
             say: 'Llévate los cuatro pilares: ARNI, betabloqueador, antagonista de mineralocorticoides e inhibidor de SGLT dos. Ahora prueba el simulador de ECG de la insuficiencia cardiaca y el algoritmo del taller.' }
@@ -136,7 +136,7 @@ export default {
         'Gasto alto: embarazo, anemia, fístulas AV, hipertiroidismo, beriberi, sepsis.',
         'BNP &gt;35 y NT-proBNP &gt;125 pg/mL; alto valor predictivo negativo. Eco TT es el mejor estudio inicial; RX con índice cardiotorácico &gt;0.5 y líneas B de Kerley.',
         'Mal pronóstico: BNP alto, <b>hiponatremia</b>, PAS &lt;120, DM, anemia, S3, hospitalizaciones frecuentes.',
-        'Aguda descompensada: furosemida y nitroglicerina; evitar BB en esa etapa. Crónica: BB, IECA/ARA, espironolactona, iSGLT2 reducen mortalidad; diuréticos y digoxina solo síntomas.'
+        'Aguda descompensada: furosemida y nitroglicerina; no iniciar BB en esa etapa (si ya lo tomaba, se mantiene salvo choque). Crónica: BB, IECA/ARA, espironolactona, iSGLT2 reducen mortalidad; diuréticos y digoxina solo síntomas.'
       ],
       ojo: [
         'Tu guía pone FEVI reducida en ≤35–40 %; hoy el corte es <b>≤40 %</b> y existe la categoría “levemente reducida” (41–49 %).',
