@@ -3,9 +3,11 @@
 Uso: python tools/narrate.py segmentos.json carpeta-de-voz [temas]
 - segmentos.json: {tema: [[hash, texto], ...]} (lo genera tools/narrate.cjs)
 - carpeta-de-voz: modelo Piper (.onnx + .onnx.json), p. ej. es_MX-claude-high
-Escribe audio/<tema>.mp3 y src/voice/<tema>.json ({hash: [inicio, fin]} en segundos).
+Escribe audio/<tema>.<hash8>.mp3 y src/voice/<tema>.json ({hash: [inicio, fin]} en segundos, más "_file": el nombre
+del mp3). El nombre lleva el hash del contenido: una regrabación tiene otra dirección, así que el teléfono nunca mezcla
+el mapa nuevo con una copia vieja del audio guardada en caché. Borra el mp3 anterior del tema.
 """
-import array, glob, json, os, subprocess, sys, tempfile, wave
+import array, glob, hashlib, json, os, subprocess, sys, tempfile, wave
 from piper import PiperVoice
 
 segs_path, voice_dir = sys.argv[1], sys.argv[2]
@@ -35,8 +37,14 @@ for tid, items in segs.items():
         wav = tmp.name
     with wave.open(wav, 'wb') as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(pcm.tobytes())
-    out = os.path.join(root, 'audio', f'{tid}.mp3')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k', out], check=True)
+    tmp_mp3 = os.path.join(root, 'audio', f'.{tid}.tmp.mp3')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k', '-f', 'mp3', tmp_mp3], check=True)
     os.unlink(wav)
+    name = f"{tid}.{hashlib.sha256(open(tmp_mp3, 'rb').read()).hexdigest()[:8]}.mp3"
+    out = os.path.join(root, 'audio', name)
+    for old in glob.glob(os.path.join(root, 'audio', f'{tid}.mp3')) + glob.glob(os.path.join(root, 'audio', f'{tid}.????????.mp3')):
+        os.unlink(old)
+    os.replace(tmp_mp3, out)
+    mapa['_file'] = name
     json.dump(mapa, open(os.path.join(root, 'src', 'voice', f'{tid}.json'), 'w', encoding='utf-8'), separators=(',', ':'))
     print(f'{tid}: {len(items)} frases, {len(pcm) / rate / 60:.1f} min, {os.path.getsize(out) / 1e6:.1f} MB', flush=True)

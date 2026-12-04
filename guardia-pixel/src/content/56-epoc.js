@@ -6,7 +6,7 @@ const SRC = { short: 'De tu Guía Neumo', vs: 'tu guía', name: 'Guía Neumo · 
 export default {
   lessons: {
     epoc: {
-      hook: 'EPOC = FEV₁/FVC <0.7 después del broncodilatador en alguien expuesto (tabaco o humo de leña). Lo único que reduce mortalidad: dejar de fumar y oxígeno crónico si hay hipoxemia. Los broncodilatadores de larga acción (LAMA/LABA) son el pilar.',
+      hook: 'EPOC = FEV₁/FVC <0.7 después del broncodilatador en alguien expuesto (tabaco o humo de leña). Lo que más reduce mortalidad: dejar de fumar, oxígeno crónico si hay hipoxemia y VMNI en la exacerbación hipercápnica. Los broncodilatadores de larga acción (LAMA/LABA) son el pilar.',
       nn: [], yt: 'COPD GOLD 2024 treatment exacerbation',
       video: [
         { ch: 'Qué es la EPOC', sc: [
