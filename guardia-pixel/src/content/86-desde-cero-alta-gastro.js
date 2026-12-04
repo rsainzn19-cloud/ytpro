@@ -14,12 +14,12 @@ export default {
           check: { q: '¿Qué es lo que casi siempre falla cuando aparece una úlcera?', opts: ['El estómago produce el doble de ácido', 'Se daña la capa que protege la pared', 'Se tapa la salida del estómago'], a: 1, why: 'El ácido siempre está ahí; la úlcera aparece cuando falla el forro que protege la pared. Por eso las causas principales son las que dañan esa defensa.' } },
         { h: '2. Quién rompe el impermeabilizante: H. pylori y AINE', html: `
 <p>Casi todas las úlceras tienen uno de dos culpables:</p>
-<ul><li><b><i>H. pylori</i></b>: una bacteria que vive pegada a la pared. Fabrica <b>ureasa</b>, una enzima que produce amoniaco para protegerse del ácido; con eso inflama y debilita el forro. También se asocia a cáncer gástrico y a linfoma MALT.</li>
+<ul><li><b><i>H. pylori</i></b>: una bacteria que vive pegada a la pared. Se protege del ácido con una enzima, la <b>ureasa</b>, que fabrica amoniaco (por eso la detecta la prueba de aliento con urea). Ella y la inflamación que provoca adelgazan el forro. También se asocia a cáncer gástrico y a linfoma MALT.</li>
 <li><b>AINE y aspirina</b> (ibuprofeno, naproxeno, diclofenaco): bloquean la enzima <b>COX-1</b>, que fabrica las prostaglandinas. Sin prostaglandinas nadie repara el impermeabilizante. El riesgo sube con edad >65, úlcera previa, anticoagulantes o esteroides.</li></ul>
 <p>El lugar del hoyo cambia el dolor:</p>
 <ul><li>En el <b>duodeno</b> la comida amortigua el ácido: el dolor <b>mejora al comer</b> y regresa 2–3 h después o de noche.</li>
 <li>En el <b>estómago</b> la comida estimula más ácido: el dolor <b>empeora al comer</b>. La úlcera gástrica siempre se biopsia, porque puede ser cáncer.</li></ul>`,
-          check: { q: 'Señor de 70 años que toma naproxeno diario por artrosis y tiene una úlcera. ¿Por qué se le formó?', opts: ['El naproxeno aumenta la producción de ácido', 'El naproxeno corroe la pared al pasar por ella', 'El naproxeno frena las prostaglandinas del forro'], a: 2, why: 'Los AINE bloquean la COX-1 y, sin prostaglandinas, el forro deja de repararse. El problema no es el contacto con la pastilla: por eso la protección es un IBP (o misoprostol).' } },
+          check: { q: 'Señor de 70 años que toma naproxeno diario por artrosis y tiene una úlcera. ¿Por qué se le formó?', opts: ['El naproxeno aumenta la producción de ácido', 'El naproxeno eleva la gastrina en la sangre', 'El naproxeno frena las prostaglandinas del forro'], a: 2, why: 'Los AINE bloquean la COX-1 y, sin prostaglandinas, el forro deja de repararse. El ácido es el de siempre, pero ahora encuentra la pared sin defensa. Por eso se protege con un IBP (omeprazol y similares, que apagan el ácido) o con misoprostol (repone la prostaglandina).' } },
         { h: '3. La fuga: cómo se ve el sangrado alto', html: `
 <p>Cuando el hoyo alcanza una tubería, la sangre cae dentro del tubo digestivo. Lo que ves depende de cuánto tiempo la tocó el ácido:</p>
 <ul><li><b>Hematemesis</b>: vomita sangre roja; la fuga es rápida.</li>
@@ -30,9 +30,9 @@ export default {
           check: { q: 'Hombre con melena desde ayer: BUN 60 y creatinina 1.0. ¿Qué te dice ese BUN alto?', opts: ['Que la sangre viene del tubo digestivo alto', 'Que tiene una lesión renal por el sangrado', 'Que el sangrado viene del intestino grueso'], a: 0, why: 'La sangre que se digiere a lo largo del intestino se absorbe como proteína y sube la urea sin que la creatinina cambie. Un cociente mayor de 30 apunta al tubo alto.' } },
         { h: '4. Primero el paciente, luego el plomero', html: `
 <p>El que repara la fuga es el endoscopista: el <b>plomero</b>. Pero antes hay que mantener estable al paciente, y el orden importa:</p>
-<ul><li><b>Reanimar</b>: dos vías gruesas y cristaloides.</li>
+<ul><li><b>Reanimar</b>: dos vías gruesas y suero (cristaloides).</li>
 <li><b>Transfundir</b> solo si la Hb es <b>menor de 7</b> (≈8 si tiene enfermedad del corazón). Transfundir de más no ayuda y aumenta el resangrado.</li>
-<li><b>IBP IV</b> a dosis altas: el coágulo que tapa la fuga se disuelve en ácido; si quitas el ácido, el coágulo aguanta.</li>
+<li><b>IBP IV</b> (inhibidor de la bomba de protones) a dosis altas: el coágulo que tapa la fuga se deshace en ácido; si quitas el ácido, el coágulo aguanta.</li>
 <li><b>Eritromicina IV</b> 30–120 min antes: vacía el estómago y el plomero ve mejor.</li>
 <li><b>Endoscopia en ≤24 h</b>, ya reanimado. Hacerla antes de 6 h no baja la mortalidad.</li></ul>
 <p>No sirven: la sonda nasogástrica de rutina ni el <b>ácido tranexámico</b>.</p>`,
@@ -90,21 +90,21 @@ export default {
 <li>Con poco volumen y mucha inflamación fallan los órganos: <b>pulmón</b>, <b>riñón</b> y <b>circulación</b> (choque).</li></ul>
 <p>La clasificación de <b>Atlanta revisada</b> mide la gravedad por esa falla de órganos:</p>
 <ul><li><b>Leve</b>: sin falla orgánica ni complicaciones.</li>
-<li><b>Moderadamente grave</b>: falla que se quita en <b>menos de 48 h</b>, o complicaciones locales.</li>
+<li><b>Moderadamente grave</b>: falla que se quita en <b>menos de 48 h</b>, o complicaciones locales (colecciones de líquido, necrosis) o sistémicas.</li>
 <li><b>Grave</b>: falla orgánica que dura <b>más de 48 h</b>.</li></ul>
 <p class="small muted">BISAP: BUN >25, alteración mental, SRIS (inflamación en todo el cuerpo), edad >60 y derrame pleural. Con ≥3 puntos sube la mortalidad.</p>`,
           check: { q: 'Paciente con pancreatitis que necesita oxígeno por insuficiencia respiratoria; al tercer día sigue igual. ¿Qué gravedad tiene?', opts: ['Grave: la falla ya dura más de 48 h', 'Moderadamente grave: tuvo una falla', 'Leve: la lipasa ya está bajando'], a: 0, why: 'Atlanta no mira la lipasa sino los órganos. Si la falla persiste más de 48 h es grave; si se hubiera quitado antes, sería moderadamente grave.' } },
         { h: '5. El tratamiento: líquidos, comida y paciencia', html: `
 <p>No hay un fármaco que apague la fábrica. Lo que haces es sostener al paciente mientras la fábrica se repara sola:</p>
-<ul><li><b>Líquidos</b>: <b>Ringer lactato</b> para reponer lo que se fugó, en cantidad <b>moderada</b> y reevaluando seguido (pulso, presión, orina, BUN). Dar litros “a chorro” no ayudó y causó sobrecarga de líquidos (estudio WATERFALL).</li>
+<ul><li><b>Líquidos</b>: <b>Ringer lactato</b> para reponer lo que se fugó, en cantidad <b>moderada</b> y reevaluando seguido (pulso, presión, orina, BUN). Dar litros “a chorro” no mejoró la evolución y causó más sobrecarga de líquidos (estudio WATERFALL).</li>
 <li><b>Analgesia</b> suficiente; los opioides se pueden usar.</li>
 <li><b>Comida temprana</b>: dieta oral baja en grasa en cuanto la tolere, en las primeras 24–72 h. No esperes a que baje la lipasa. Comer mantiene sana la pared del intestino y evita que sus bacterias pasen a la sangre. Si no tolera, sonda al intestino antes que alimentación por la vena.</li>
 <li><b>Sin antibióticos profilácticos</b>, ni siquiera si hay necrosis: al principio la necrosis es estéril.</li></ul>`,
           check: { q: 'Día 2 de una pancreatitis leve: ya no tiene náusea, pide comer y la lipasa sigue alta. ¿Qué haces?', opts: ['Ayuno hasta que baje la lipasa', 'Nutrición por la vena unos días', 'Le das dieta oral baja en grasa'], a: 2, why: 'La lipasa no decide cuándo comer: si tiene hambre y tolera, come. Alimentar el intestino lo protege; el ayuno prolongado y la vía por la vena se asocian a más infecciones.' } },
         { h: '6. Destapar la salida y evitar que se repita', html: `
-<ul><li><b>CPRE urgente (en menos de 24 h)</b> solo si hay <b>colangitis</b>: infección de la vía biliar tapada (fiebre, ictericia y dolor en hipocondrio derecho). Si no hay colangitis, la CPRE urgente no ayuda y tiene sus propios riesgos.</li>
+<ul><li><b>CPRE urgente (en menos de 24 h)</b> solo si hay <b>colangitis</b>: infección de la vía biliar tapada (fiebre, ictericia y dolor en hipocondrio derecho). Sin colangitis, la CPRE urgente no ayuda y tiene sus propios riesgos; casi siempre el lito ya salió solo.</li>
 <li><b>Colecistectomía en la misma hospitalización</b> en la pancreatitis biliar leve: la vesícula es la que fabrica los litos; si se queda, vuelve a pasar.</li>
-<li><b>Necrosis infectada</b>: sospéchala si hay <b>gas en la necrosis</b> en la TC o si empeora después de 7–10 días. Ahí sí: <b>carbapenémico</b> y drenaje por pasos (primero percutáneo o endoscópico; la cirugía, diferida, idealmente después de 4 semanas).</li>
+<li><b>Necrosis infectada</b>: sospéchala si hay <b>gas en la necrosis</b> en la TC o si empeora después de 7–10 días. Ahí sí: <b>carbapenémico</b> (antibiótico amplio que sí entra al páncreas) y drenaje por pasos (primero percutáneo o endoscópico; la cirugía, diferida, idealmente después de 4 semanas).</li>
 <li><b>Triglicéridos muy altos</b>: <b>insulina IV</b> con dextrosa (o plasmaféresis) y después un fibrato.</li></ul>`,
           check: { q: 'Pancreatitis biliar leve; al día 3 ya come y no tiene dolor. Sin fiebre y con bilirrubina normal. ¿Qué sigue?', opts: ['CPRE urgente para sacar el lito', 'Colecistectomía antes del alta', 'Alta y cirugía en unos meses'], a: 1, why: 'Sin colangitis la CPRE no aporta. La vesícula sigue fabricando litos y, si esperas, muchos pacientes regresan con otra pancreatitis: por eso se opera en la misma hospitalización.' } },
         { h: '7. Lo que te preguntan en el examen', html: `
@@ -134,13 +134,13 @@ export default {
 <p>Cuando un hepatocito se lastima, se rompe y su contenido sale a la sangre: eso son la <b>ALT</b> y la <b>AST</b>. La ALT está casi solo en el hígado, por eso es más específica. Lo que importa es <b>cuánto</b> suben:</p>
 <ul><li><b>Miles</b> (muchos cocineros heridos de golpe): <b>virus agudo</b>, <b>paracetamol</b>, <b>isquemia</b> (“hígado de choque” tras una hipotensión) y a veces hepatitis autoinmune.</li>
 <li><b>Cientos</b> (daño lento): <b>hígado graso</b>, hepatitis crónicas, fármacos.</li>
-<li><b>AST más del doble que la ALT</b> (AST:ALT >2), con AST que casi nunca pasa de 300–400: <b>alcohol</b>. El alcohol lastima sobre todo la parte de la célula que guarda la AST.</li></ul>
+<li><b>AST más del doble que la ALT</b> (AST:ALT >2), con AST que casi nunca pasa de 300–400: <b>alcohol</b>. El alcohol daña las mitocondrias, donde se guarda mucha AST, y al bebedor le falta vitamina B6, que la ALT necesita.</li></ul>
 <p>Unas transaminasas muy altas dicen que hay daño, no qué tan mal le irá al paciente. El pronóstico lo da la producción: si en un daño agudo el <b>INR</b> sube, la cocina ya no está sirviendo.</p>`,
-          check: { q: 'Hombre que bebe a diario: AST 240, ALT 90 y GGT alta. ¿Qué patrón es?', opts: ['Hepatitis alcohólica', 'Hepatitis viral aguda', 'Hígado de choque'], a: 0, why: 'La AST es más del doble de la ALT y no llega a los miles: es la huella del alcohol. Un virus agudo o la isquemia suben las transaminasas a miles.' } },
+          check: { q: 'Hombre que bebe a diario: AST 240, ALT 90 y GGT alta. ¿Qué patrón es?', opts: ['Daño hepático por alcohol', 'Hepatitis viral aguda', 'Hígado de choque por hipotensión'], a: 0, why: 'La AST es más del doble de la ALT y no llega a los miles: es la huella del alcohol. Un virus agudo o la isquemia suben las transaminasas a miles.' } },
         { h: '3. El desagüe tapado: el patrón colestásico', html: `
 <p>Si la bilis no puede salir (<b>colestasis</b>), se acumula y las células de los conductos producen más <b>fosfatasa alcalina (FA)</b> y <b>GGT</b>.</p>
 <ul><li>La FA también sale del <b>hueso</b>. Para saber de dónde viene, mira la <b>GGT</b>: si está alta, es el hígado; si es normal, la FA viene del hueso.</li>
-<li>Causas: un <b>lito</b> en el colédoco, un <b>tumor</b> de páncreas o de vía biliar, la <b>colangitis biliar primaria</b> (mujer, anticuerpos antimitocondriales), la colangitis esclerosante (asociada a CUCI) y fármacos como amoxicilina con clavulanato.</li>
+<li>Causas: un <b>lito</b> en el colédoco, un <b>tumor</b> de páncreas o de vía biliar, la <b>colangitis biliar primaria</b> (mujer, anticuerpos antimitocondriales), la colangitis esclerosante (asociada a colitis ulcerosa, CUCI) y fármacos como amoxicilina con clavulanato.</li>
 <li>Primer estudio: <b>ultrasonido</b>, para ver si la vía biliar está dilatada (tapón fuera del hígado) o no.</li></ul>
 <p>La <b>bilirrubina</b> también orienta. Si sube solo la <b>indirecta</b>, llega demasiada (<b>hemólisis</b>) o la cocina la procesa lento (<b>Gilbert</b>: benigno, se nota con ayuno o estrés). Si sube la <b>directa</b>, la cocina ya la procesó pero no la puede sacar.</p>`,
           check: { q: 'Mujer de 50 años con comezón: FA alta, GGT alta y transaminasas casi normales. ¿Primer estudio?', opts: ['Biopsia hepática percutánea', 'Serología para hepatitis virales', 'Ultrasonido de hígado y vía biliar'], a: 2, why: 'FA con GGT alta es desagüe tapado. El ultrasonido dice si el tapón está fuera del hígado (vía dilatada, como un lito o un tumor) o dentro, y eso decide los siguientes pasos.' } },
@@ -163,8 +163,8 @@ export default {
           check: { q: 'Enfermera con anti-HBs positivo, HBsAg negativo y anti-HBc negativo. ¿Qué significa?', opts: ['Tuvo hepatitis B y se curó', 'Tiene una hepatitis B aguda', 'Está vacunada contra la B'], a: 2, why: 'La vacuna solo contiene la chamarra del virus, así que deja anti-HBs sin anti-HBc. Si se hubiera infectado y curado, también tendría anti-HBc.' } },
         { h: '6. Otros que atacan a los cocineros', html: `
 <ul><li><b>Paracetamol</b>: en dosis altas (>7.5–10 g, o >150 mg/kg) el hígado agota su “antídoto” natural (el glutatión) y se acumula un tóxico. La <b>N-acetilcisteína</b> repone ese antídoto y funciona mejor en las primeras 8 h. Si la dosis es tóxica o no sabes a qué hora la tomó, dala sin esperar.</li>
-<li><b>Hepatitis alcohólica</b>: AST:ALT >2, ictericia, fiebre e hígado grande y doloroso. Si es grave (escala de <b>Maddrey ≥32</b>) → <b>prednisolona</b>, y siempre abstinencia.</li>
-<li><b>Autoinmune</b>: mujer joven, IgG alta, ANA y anti-músculo liso → prednisona ± azatioprina.</li>
+<li><b>Hepatitis alcohólica</b>: AST:ALT >2, ictericia, fiebre e hígado grande y doloroso. Si es grave (<b>Maddrey ≥32</b>, una cuenta con el TP y la bilirrubina; o MELD >20) → <b>prednisolona</b>, y siempre abstinencia.</li>
+<li><b>Autoinmune</b>: mujer joven, IgG alta, anticuerpos antinucleares (ANA) y anti-músculo liso → prednisona ± azatioprina.</li>
 <li><b>Hígado graso</b> (MASLD): obesidad y diabetes; ALT un poco más alta que la AST. Se trata bajando 7–10% del peso.</li></ul>
 <p>En cualquier hepatitis aguda, si aparecen <b>confusión</b> (encefalopatía) e <b>INR ≥1.5</b>, ya es <b>falla hepática aguda</b>: envía al paciente a un centro de trasplante.</p>`,
           check: { q: 'Joven que tomó 30 tabletas de paracetamol de 500 mg hace 6 h; se siente bien y sus transaminasas son normales. ¿Qué haces?', opts: ['Observarlo, porque aún no hay daño', 'Iniciar N-acetilcisteína de inmediato', 'Repetir transaminasas en 24 horas'], a: 1, why: 'Tomó 15 g, una dosis tóxica. Las transaminasas suben hasta 1 o 2 días después, y la N-acetilcisteína protege más mientras más pronto se dé, sobre todo en las primeras 8 h.' } },
@@ -174,7 +174,7 @@ export default {
 <li><b>Embarazada con hepatitis fulminante tras un viaje</b> → hepatitis E.</li>
 <li><b>AST:ALT >2</b> en un bebedor → alcohol. <b>FA alta con GGT normal</b> → hueso.</li>
 <li><b>Paracetamol en dosis tóxica</b> → <b>N-acetilcisteína</b>, mejor en las primeras 8 h.</li></ul>
-<p class="small muted">Trampa clásica: el periodo de ventana. HBsAg y anti-HBs negativos no descartan hepatitis B: si el anti-HBc IgM es positivo, es una infección aguda. Y en el daño agudo el marcador de función es el INR, no la albúmina.</p>`,
+<p class="small muted">Trampa clásica: el periodo de ventana. HBsAg y anti-HBs negativos no descartan hepatitis B: si el anti-HBc IgM es positivo, es una infección aguda. Y en el daño agudo el marcador de función es el INR, no la albúmina (la albúmina tarda semanas en bajar).</p>`,
           check: { q: 'Paciente con ictericia: HBsAg negativo, anti-HBs negativo y anti-HBc IgM positivo. ¿Qué tiene?', opts: ['Hepatitis B en periodo de ventana', 'Nunca ha tenido hepatitis B', 'Hepatitis B crónica sin replicar'], a: 0, why: 'El anti-HBc IgM solo aparece si el virus entró hace poco. El HBsAg ya se fue y el anti-HBs aún no llega: es la ventana de una infección aguda que se está resolviendo.' } }
       ] },
 
@@ -207,7 +207,7 @@ export default {
 <p>Ante toda <b>ascitis nueva</b>, o un cirrótico con ascitis que se hospitaliza o empeora, haz <b>paracentesis diagnóstica</b> (sacar un poco de líquido con una aguja). Mira dos cosas:</p>
 <ul><li><b>GASA</b> (albúmina del suero menos la del líquido): <b>≥1.1</b> = el agua salió por <b>presión</b> (hipertensión portal). Menor de 1.1 = salió por otra causa (cáncer, tuberculosis).</li>
 <li><b>Neutrófilos (PMN) ≥250/mm³</b> = <b>peritonitis bacteriana espontánea (PBE)</b>: bacterias del intestino que pasan al líquido. Se trata con <b>cefotaxima o ceftriaxona + albúmina IV</b>; la albúmina protege al riñón.</li></ul>
-<p>El tratamiento de la ascitis ataca la retención de sodio: <b>sal menor de 2 g al día</b> y <b>espironolactona + furosemida</b> (proporción 100:40). Si en una paracentesis sacas más de <b>5 L</b>, repón <b>albúmina</b> (6–8 g por litro).</p>`,
+<p>El tratamiento de la ascitis ataca la retención de sodio: <b>sodio menor de 2 g al día</b> (unos 5 g de sal) y <b>espironolactona + furosemida</b> (proporción 100:40). Si en una paracentesis sacas más de <b>5 L</b>, repón <b>albúmina</b> (6–8 g por litro).</p>`,
           check: { q: 'Cirrótico con ascitis, fiebre y dolor abdominal leve. El líquido tiene 420 PMN/mm³ y crece un solo germen. ¿Qué das?', opts: ['Cirugía urgente por perforación', 'Diuréticos y restricción de sal', 'Ceftriaxona más albúmina IV'], a: 2, why: 'PMN ≥250 con un solo germen es PBE: antibiótico, y albúmina para proteger al riñón. Varios gérmenes, glucosa baja y LDH alta harían pensar en una perforación (peritonitis secundaria).' } },
         { h: '5. Revienta un desvío: sangrado por várices', html: `
 <p>Una várice esofágica rota sangra mucho y rápido. Cada paso tiene su lógica:</p>

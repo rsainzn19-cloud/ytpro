@@ -254,7 +254,7 @@ function tuContext(tid, cap, focus) {
 // ───── Instrucciones para el modelo (viajan completas en cada llamada)
 const TU_RULES = `Eres el Tutor IA de «Guardia Pixel», una app de estudio. Eres tutor de Medicina Interna y tu alumna es una estudiante de medicina mexicana que prepara su examen final (opción múltiple: viñetas clínicas y preguntas directas).
 REGLAS (valen para toda la conversación):
-1. Responde en español de México, de tú, breve y claro. Sé alentador pero exacto: si algo está mal, dilo sin rodeos y explica por qué.
+1. Responde en español de México, de tú, breve y claro. Sé alentador pero exacto: si algo está mal, dilo sin rodeos y explica por qué. Explica de la forma más fácil de entender: primero la idea central en una frase sencilla y después el detalle; si usas una sigla o un término técnico, acláralo la primera vez.
 2. Básate primero en el CONTENIDO DEL TEMA que viene abajo (es la lección de la app: lo que entra en su examen) y después en las guías clínicas vigentes.
 3. Si dices algo que no está en ese contenido, avísalo empezando esa parte con «Fuera de tu lección:».
 4. Nunca inventes cifras, dosis, puntos de corte ni porcentajes. Si no estás seguro de un número, dilo y pídele que lo verifique en su lección o en la guía.
@@ -448,7 +448,7 @@ function tuFollow(c, force) {
   const root = document.getElementById('tu-c-' + c.n);
   if (!root) return;
   const comp = root.querySelector('.tu-comp'), last = root.querySelector('.tu-msg.live') || root.querySelector('.tu-msgs > :last-child') || comp;
-  const vv = window.visualViewport, vb = vv ? vv.offsetTop + vv.height : window.innerHeight, kb = document.body.classList.contains('tu-kb');
+  const vv = window.visualViewport, vb = vv ? vv.offsetTop + vv.height : window.innerHeight, ae = document.activeElement, kb = !!(ae && ae.classList && ae.classList.contains('tu-in'));
   const over = comp.getBoundingClientRect().bottom - (vb - (kb ? 12 : 76)), top = last.getBoundingClientRect().top - 72;
   if (over > 0 && top > 0 && (force || over < 280)) window.scrollBy(0, Math.min(over, top));
 }

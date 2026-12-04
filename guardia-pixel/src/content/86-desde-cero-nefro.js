@@ -17,9 +17,9 @@ export default {
 <p>Es la causa <b>más frecuente</b>. El filtro está sano, pero la manguera le trae poca sangre:</p>
 <ul><li><b>Falta líquido</b>: vómito, diarrea, hemorragia, diuréticos.</li>
 <li><b>La sangre no llega con fuerza</b>: insuficiencia cardiaca, cirrosis, sepsis.</li>
-<li><b>Fármacos que le quitan su defensa</b>. Cuando llega poca sangre, el glomérulo (la parte que filtra) se defiende: abre su llave de entrada y aprieta la de salida para conservar la presión. Los antiinflamatorios (<b>AINE</b>: ibuprofeno, naproxeno) le cierran la entrada. Los antihipertensivos <b>IECA</b> (terminan en “pril”) y <b>ARA-II</b> (“sartán”) le abren la salida. Si además un <b>diurético</b> quita volumen, es el <b>“triple golpe”</b>.</li></ul>
-<p>Como el filtro está sano, responde bien: <b>ahorra sal y agua</b>. Sale poca orina, concentrada y casi sin sodio. Eso lo mide la <b>FENa</b> (el porcentaje del sodio filtrado que termina en la orina): <b>menor de 1%</b>. Al microscopio la orina sale limpia o con <b>cilindros hialinos</b> (moldes transparentes, sin células).</p>
-<p>Si repones líquidos y quitas la causa, mejora en 1 a 3 días.</p>`,
+<li><b>Fármacos que le quitan su defensa</b>. Con poca sangre, el glomérulo (la parte que filtra) abre su llave de entrada y aprieta la de salida para conservar la presión. Los <b>AINE</b> (ibuprofeno, naproxeno) cierran la entrada. Los <b>IECA</b> (“pril”) y <b>ARA-II</b> (“sartán”) abren la salida. Si además un <b>diurético</b> quita volumen, es el <b>“triple golpe”</b>.</li></ul>
+<p>Como el filtro está sano, <b>ahorra sal y agua</b>: poca orina, concentrada y casi sin sodio. Lo mide la <b>FENa</b> (el porcentaje del sodio filtrado que sale en la orina): <b>menor de 1%</b>. Al microscopio, orina limpia o con <b>cilindros hialinos</b> (moldes transparentes, sin células).</p>
+<p>Si corriges la causa, mejora en 1 a 3 días. Ojo: si la manguera trae poca sangre porque <b>el corazón no bombea</b>, no se dan líquidos: se trata el corazón.</p>`,
           check: { q: 'Señora de 76 años que toma losartán e hidroclorotiazida empieza ibuprofeno por dolor de rodilla. A la semana sube su creatinina; FENa de 0.4%. ¿Qué pasó?', opts: ['El ibuprofeno dañó el filtro por dentro', 'Un cálculo tapó la salida de la orina', 'Triple golpe: cayó la presión del filtro'], a: 2, why: 'El AINE cierra la entrada, el ARA-II abre la salida y el diurético quita volumen: el glomérulo se queda sin presión. La FENa menor de 1% dice que el filtro está sano y ahorrando sodio: es prerrenal.' } },
         { h: '3. En el filtro: la necrosis tubular aguda (intrínseca)', html: `
 <p>Aquí el daño está en el filtro mismo. La causa más frecuente es la <b>necrosis tubular aguda (NTA)</b>: mueren las células del <b>túbulo</b>, el tubito que recupera la sal y el agua después de filtrar. Las mata una de dos cosas:</p>
@@ -50,7 +50,7 @@ export default {
           check: { q: 'Paciente con LRA, potasio de 7.1 y QRS ancho en el electrocardiograma. ¿Qué le pones primero?', opts: ['Gluconato de calcio intravenoso', 'Insulina rápida con glucosa al 50%', 'Furosemida intravenosa a dosis alta'], a: 0, why: 'Si el electrocardiograma ya cambió, lo urgente es que el corazón no se pare, y el calcio lo protege en minutos. Después se baja el potasio con insulina y glucosa, y al final se saca del cuerpo.' } },
         { h: '6. Tratamiento: quitar la causa y saber cuándo dializar', html: `
 <p>Ningún fármaco repara el filtro. Se quita la causa y se le da tiempo:</p>
-<ul><li><b>Prerrenal</b>: líquidos intravenosos (soluciones como Hartmann) y suspender el triple golpe.</li>
+<ul><li><b>Prerrenal</b>: si le falta líquido, solución intravenosa (como Hartmann). Siempre, suspender el triple golpe.</li>
 <li><b>NTA</b>: soporte. Se retira todo lo tóxico para el riñón y se ajustan las dosis de los fármacos.</li>
 <li><b>Posrenal</b>: destapar.</li></ul>
 <p>La <b>furosemida no trata la LRA</b>: hacer orinar a un riñón dañado no lo protege. Solo sirve si sobra líquido.</p>
@@ -63,14 +63,14 @@ export default {
 <p><b>Ninguna cifra de creatinina</b> es indicación por sí sola.</p>`,
           check: { q: 'NTA con creatinina de 6.8. El paciente está alerta, con potasio de 4.9, pH de 7.36 y pulmones limpios. ¿Necesita diálisis urgente?', opts: ['Sí: la creatinina ya pasó de 6', 'No: no cumple ninguna de las AEIOU', 'Sí: para que el riñón descanse'], a: 1, why: 'La diálisis urgente se decide por complicaciones que no ceden (ácido, potasio, líquido, uremia), no por el número de creatinina. A este paciente se le vigila a diario.' } },
         { h: '7. Lo que te preguntan en el examen', html: `
-<ul><li>LRA = creatinina que sube <b>0.3 mg/dL en 48 horas</b> o <b>1.5 veces en 7 días</b>. Estadios: 1 (de 1.5 a 1.9 veces), 2 (de 2 a 2.9 veces) y 3 (3 veces o más, o creatinina de 4 o más).</li>
+<ul><li>LRA = creatinina que sube <b>0.3 mg/dL en 48 horas</b> o <b>1.5 veces en 7 días</b>. Estadios: 1 (de 1.5 a 1.9 veces, o sube 0.3), 2 (de 2 a 2.9 veces) y 3 (3 veces o más, o creatinina de 4 o más).</li>
 <li>Causa más frecuente: <b>prerrenal</b>. Intrínseca más frecuente: <b>NTA</b>.</li>
 <li><b>FENa menor de 1%</b> y cilindros hialinos = prerrenal → líquidos. <b>FENa mayor de 2%</b> y cilindros granulosos “café lodoso” = NTA → soporte.</li>
 <li>Si toma <b>diurético</b>, la FENa sale falsamente alta. Pide <b>FEUrea</b> (la misma cuenta, con urea): menor de 35% = prerrenal.</li>
 <li>Globo vesical → <b>sonda vesical</b>. Potasio alto con cambios en el electrocardiograma → <b>gluconato de calcio</b> primero.</li></ul>
 <p><b>La trampa clásica</b>: “furosemida para que orine más” en una NTA, y “dializar porque la creatinina es de 6”. Las dos son incorrectas: sin AEIOU no hay urgencia.</p>
 <p class="small muted">Otra trampa: una FENa menor de 1% después de contraste o de rabdomiólisis no significa prerrenal.</p>`,
-          check: { q: 'Paciente con insuficiencia cardiaca que toma furosemida llega con LRA: FENa de 2.8%, FEUrea de 28% y cilindros hialinos. ¿Qué es?', opts: ['Prerrenal: con diurético manda la FEUrea', 'NTA: la FENa mayor de 2% lo confirma', 'Posrenal: la FEUrea baja indica un tapón'], a: 0, why: 'La furosemida obliga a tirar sodio y sube la FENa aunque el túbulo esté sano. La urea casi no se afecta: una FEUrea menor de 35% con cilindros hialinos dice que es prerrenal.' } }
+          check: { q: 'Paciente con insuficiencia cardiaca que toma furosemida llega con LRA: FENa de 2.8%, FEUrea de 28% y cilindros hialinos. ¿Qué es?', opts: ['Prerrenal: con diurético vale la FEUrea', 'NTA: la FENa mayor de 2% lo confirma', 'Posrenal: la FEUrea baja indica un tapón'], a: 0, why: 'La furosemida obliga a tirar sodio y sube la FENa aunque el túbulo esté sano. La urea casi no se afecta: una FEUrea menor de 35% con cilindros hialinos dice que es prerrenal.' } }
       ] },
 
     hta: { title: 'Hipertensión arterial desde cero', intro: 'Piensa en una bomba, una manguera y el agua que corre por ella. Con esa imagen vas a poder confirmar el diagnóstico, elegir los fármacos sabiendo qué hace cada uno y distinguir una urgencia de una emergencia.',
@@ -83,7 +83,7 @@ export default {
 <p>En fórmula: <b>presión = gasto cardiaco × resistencia</b>.</p>
 <p>En <b>9 de cada 10</b> no hay una causa única: se suman herencia, sal, obesidad y edad. Es la <b>hipertensión esencial</b>. En el resto hay una causa que se puede buscar: la <b>secundaria</b>.</p>
 <p>Casi nunca da síntomas. El daño es lento, en los órganos que reciben esa presión: <b>corazón, cerebro, riñón, ojos y arterias</b>. Se llaman <b>órganos blanco</b>.</p>`,
-          check: { q: 'Un hipertenso reduce la sal de su dieta y a las semanas su presión baja. ¿Qué cambió en el sistema?', opts: ['Hay menos agua dentro de la manguera', 'La bomba dejó de latir con fuerza', 'Las arterias perdieron su resistencia'], a: 0, why: 'La sal arrastra agua: con menos sal el riñón retiene menos líquido y baja el volumen que circula. Es el mismo efecto que buscan los diuréticos.' } },
+          check: { q: 'Un hipertenso reduce la sal de su dieta y a las semanas su presión baja. ¿Qué cambió en el sistema?', opts: ['Hay menos agua dentro de la manguera', 'La bomba dejó de latir con fuerza', 'La manguera se apretó todavía más'], a: 0, why: 'La sal arrastra agua: con menos sal el riñón retiene menos líquido y baja el volumen que circula. Es el mismo efecto que buscan los diuréticos.' } },
         { h: '2. ¿De verdad es hipertenso? Confírmalo fuera del consultorio', html: `
 <p>La presión cambia todo el día y sube con los nervios de la consulta. Por eso <b>una sola toma no hace el diagnóstico</b>.</p>
 <p>Primero mídela bien: paciente sentado 5 minutos, brazalete de su tamaño, brazo a la altura del corazón y 2 o 3 tomas.</p>
@@ -95,7 +95,7 @@ export default {
 <p class="small muted">Pregunta cuál usa tu profesor.</p>`,
           check: { q: 'Hombre de 45 años, sin molestias, con 148/92 en una sola consulta. ¿Qué sigue?', opts: ['Iniciar dos fármacos hoy mismo', 'Confirmar con MAPA o tomas en casa', 'Citarlo en un año para repetirla'], a: 1, why: 'Una toma aislada puede ser solo bata blanca. Antes de etiquetarlo y darle tratamiento de por vida, se confirma con mediciones fuera del consultorio.' } },
         { h: '3. El regulador de presión y la hipertensión secundaria', html: `
-<p>El sistema tiene un regulador automático, y su sensor está en el <b>riñón</b>. Cuando el riñón siente poca presión suelta <b>renina</b>, que inicia una cadena hasta formar <b>angiotensina II</b>. Esta hace dos cosas:</p>
+<p>El sistema tiene un regulador automático con su sensor en el <b>riñón</b>. Si siente poca presión, suelta <b>renina</b>, que inicia una cadena hasta formar <b>angiotensina II</b>. Esta hace dos cosas:</p>
 <ul><li><b>Aprieta la manguera</b>: cierra las arterias pequeñas.</li>
 <li>Le ordena a la glándula suprarrenal (encima del riñón) soltar <b>aldosterona</b>, que hace al riñón <b>guardar sal y agua</b> y tirar potasio.</li></ul>
 <p>Si una causa concreta sube la presión, es <b>hipertensión secundaria</b>. Tres que preguntan:</p>
@@ -103,7 +103,7 @@ export default {
 <li><b>Estenosis de la arteria renal</b>: la arteria estrecha engaña al sensor, que cree que falta presión.</li>
 <li><b>Feocromocitoma</b>: tumor de la suprarrenal que suelta adrenalina en crisis de dolor de cabeza, palpitaciones y sudor. Se estudia con <b>metanefrinas</b> (restos de la adrenalina) en sangre u orina.</li></ul>
 <p>Sospéchala si empieza muy joven, empeora de golpe o no cede con 3 fármacos.</p>`,
-          check: { q: 'Mujer de 38 años con presión alta a pesar de 3 fármacos. Su potasio es de 3.1 y no toma diuréticos. ¿Qué estudio pides?', opts: ['Metanefrinas libres en plasma', 'Doppler de las arterias renales', 'Cociente aldosterona/renina'], a: 2, why: 'La aldosterona de más guarda sodio (sube la presión) y tira potasio (por eso está bajo). El cociente detecta que la suprarrenal la produce aunque la renina esté apagada.' } },
+          check: { q: 'Hombre de 52 años con 165/100 a pesar de losartán y amlodipino. Su potasio es de 3.1 sin tomar diuréticos. ¿Qué estudio pides?', opts: ['Metanefrinas libres en plasma', 'Doppler de las arterias renales', 'Cociente aldosterona/renina'], a: 2, why: 'Presión difícil de controlar con potasio bajo sin diurético es la pista del hiperaldosteronismo primario, la causa endocrina más frecuente. La aldosterona de más guarda sodio y tira potasio; el cociente detecta que la suprarrenal la produce aunque la renina esté apagada.' } },
         { h: '4. Tratamiento: tres maneras de bajar la presión (A + C + D)', html: `
 <p>Para todos: <b>menos sal</b>, bajar de peso, ejercicio y poco alcohol. Después hay tres familias de primera línea, y cada una actúa en una parte del sistema:</p>
 <ul><li><b>A</b>: <b>IECA</b> (terminan en “pril”) o <b>ARA-II</b> (“sartán”). Apagan el regulador: el IECA impide que se forme la angiotensina II y el ARA-II le tapa su receptor. La manguera se afloja y baja la aldosterona.</li>
@@ -168,7 +168,7 @@ export default {
 <p>No hay forma de contratar nefronas nuevas. Lo que sí se puede es <b>quitarles las horas extra</b>: bajar la presión dentro de cada glomérulo para que duren más años.</p>
 <ul><li><b>IECA</b> (terminan en “pril”) o <b>ARA-II</b> (“sartán”), si hay albuminuria: dilatan el vaso de <b>salida</b> del glomérulo.</li>
 <li><b>iSGLT2</b> (dapagliflozina, empagliflozina), con TFG de <b>20 o más</b>: hacen orinar glucosa y sodio, y con eso se cierra un poco el vaso de <b>entrada</b>. Sirven con o sin diabetes.</li>
-<li><b>Finerenona</b> (bloquea la aldosterona): se agrega en la diabetes tipo 2 si la albuminuria persiste.</li>
+<li><b>Finerenona</b> (bloquea la aldosterona): se agrega en la diabetes tipo 2 si la albuminuria persiste y el potasio es normal.</li>
 <li>Presión arterial controlada, estatina para el colesterol, <b>nada de AINE</b> (ibuprofeno, naproxeno) y dosis de fármacos ajustadas a la TFG.</li></ul>
 <p>Al bajar la presión del glomérulo, cada nefrona filtra un poco menos. Por eso la creatinina puede <b>subir hasta 30%</b> al iniciar un IECA o un ARA-II, y algo parecido pasa con los iSGLT2. Es lo esperado y <b>no se suspenden</b>: las nefronas trabajan más despacio, pero duran más.</p>`,
           check: { q: 'Diabético con ERC y albuminuria inicia losartán. A las 2 semanas su creatinina pasó de 1.5 a 1.8 (20% más); potasio de 4.8. ¿Qué haces?', opts: ['Suspenderlo: está dañando al riñón', 'Continuarlo y vigilar los laboratorios', 'Agregar enalapril para proteger más'], a: 1, why: 'Una subida de hasta 30% indica que bajó la presión dentro del glomérulo, que es justo lo que se busca. Se revisa o se suspende solo si sube más de 30% o el potasio se eleva.' } },
@@ -216,7 +216,7 @@ export default {
 <li>El hígado intenta reponer proteínas y de paso fabrica más grasas: <b>colesterol alto</b> y grasa en la orina.</li>
 <li>Por el colador también se escapan proteínas que frenan la coagulación (antitrombina): hay riesgo de <b>trombosis</b>, y la típica es la de la <b>vena renal</b>.</li>
 <li>Se escapan anticuerpos: más <b>infecciones</b>.</li></ul>
-<p>Como no hay inflamación, al inicio la presión y la creatinina suelen ser normales y la orina <b>no trae sangre</b>.</p>`,
+<p>Como no hay inflamación, al inicio la presión y la creatinina suelen ser normales y la orina <b>casi no trae sangre</b> (nunca cilindros de eritrocitos).</p>`,
           check: { q: 'Hombre de 48 años con síndrome nefrótico. De pronto tiene dolor en un flanco, sangre en la orina y la creatinina sube. ¿Qué complicación buscas?', opts: ['Trombosis de la vena renal', 'Infección urinaria complicada', 'Cálculo atorado en el uréter'], a: 0, why: 'Por el colador se pierde antitrombina, que frena la coagulación, y la sangre se coagula de más. La vena renal es el sitio clásico, sobre todo en la nefropatía membranosa.' } },
         { h: '3. Nefrítico: el colador inflamado', html: `
 <p>Aquí se depositan en el glomérulo anticuerpos o <b>complejos inmunes</b> (un anticuerpo pegado a su antígeno). Activan el <b>complemento</b>, un grupo de proteínas de defensa, y atraen leucocitos. La inflamación hace dos cosas:</p>
@@ -227,8 +227,8 @@ export default {
           check: { q: 'Niña con orina oscura, presión de 150/95 y párpados hinchados. ¿Qué hallazgo al microscopio demuestra que la sangre viene del glomérulo?', opts: ['Eritrocitos redondos y coágulos', 'Cilindros eritrocitarios', 'Cilindros con gotas de grasa'], a: 1, why: 'Los eritrocitos solo forman cilindros si entraron a la orina desde el glomérulo y se compactaron en el túbulo. Si la sangre viene de la vejiga o de un cálculo, salen sueltos, redondos y a veces con coágulos.' } },
         { h: '4. Ponerle nombre al nefrótico: edad y pistas', html: `
 <ul><li><b>Niño</b>: casi siempre <b>enfermedad de cambios mínimos</b>. Con el microscopio común el glomérulo se ve sano; solo el electrónico muestra los “dedos” de los podocitos fusionados. Responde a <b>prednisona</b> y por eso se trata <b>sin biopsia</b>.</li>
-<li><b>Adulto</b>: piensa en <b>nefropatía membranosa</b> (anticuerpos que se depositan bajo los podocitos). Su marcador en sangre es el <b>anti-PLA2R</b>. Si sale negativo, busca una causa detrás: <b>cáncer</b>, lupus o hepatitis B. Es la que más se trombosa.</li>
-<li><b>Glomeruloesclerosis focal y segmentaria</b> (cicatrices en parte de algunos glomérulos): adultos; se asocia a <b>VIH</b>, obesidad y heroína.</li>
+<li><b>Adulto, sobre todo mayor</b>: <b>nefropatía membranosa</b> (anticuerpos que se depositan bajo los podocitos). Su marcador en sangre es el <b>anti-PLA2R</b>. Si sale negativo, busca una causa detrás: <b>cáncer</b>, lupus o hepatitis B. Es la que más se trombosa.</li>
+<li><b>Glomeruloesclerosis focal y segmentaria</b> (cicatrices en parte de algunos glomérulos): adulto joven, frecuente en población hispana; se asocia a <b>VIH</b>, obesidad y heroína.</li>
 <li><b>Diabetes</b>: la causa secundaria más frecuente. Empieza con poca albúmina en la orina y avanza con los años.</li>
 <li><b>Amiloidosis</b>: una proteína anormal que se deposita en el riñón, la lengua y el corazón.</li></ul>
 <p>En las tres primeras el <b>complemento es normal</b>. En el adulto casi siempre hace falta una <b>biopsia renal</b> para saber cuál es.</p>`,
@@ -261,7 +261,7 @@ export default {
         { h: '7. Lo que te preguntan en el examen', html: `
 <ul><li>Nefrótico: proteinuria <b>mayor de 3.5 g/día</b>, albúmina baja, edema y lípidos altos. Nefrítico: hematuria con <b>cilindros eritrocitarios</b>, hipertensión y creatinina alta.</li>
 <li>Niño con nefrótico → <b>cambios mínimos</b>: prednisona sin biopsia.</li>
-<li>Adulto con nefrótico → membranosa (<b>anti-PLA2R</b>); si es negativo, buscar cáncer.</li>
+<li>Adulto mayor con nefrótico → membranosa (<b>anti-PLA2R</b>); si es negativo, buscar cáncer.</li>
 <li>Complemento bajo: <b>postinfecciosa, lupus y membranoproliferativa</b>. Normal: IgA, anti-MBG y ANCA.</li>
 <li>Hemoptisis con falla renal rápida → <b>síndrome pulmón-riñón</b>: tratar sin esperar la biopsia.</li></ul>
 <p><b>La trampa clásica</b>: confundir IgA con postestreptocócica. Las dos dan orina oscura después de una faringitis: mira el tiempo y el C3. <b>1 a 2 días con C3 normal = IgA</b>. <b>1 a 3 semanas con C3 bajo = postestreptocócica</b>.</p>`,
@@ -318,7 +318,7 @@ export default {
 <p>Los inmunosupresores cuidan al riñón nuevo, pero cobran dos facturas.</p>
 <p><b>Primera: la toxicidad del tacrolimus.</b> Daña al mismo riñón que protege, porque cierra el vaso de entrada del glomérulo (la parte que filtra). Si sus niveles suben: creatinina alta, <b>temblor</b>, potasio alto, hipertensión y diabetes.</p>
 <p>Sus niveles cambian con otros fármacos que usan la misma enzima del hígado:</p>
-<ul><li>Lo <b>suben</b>: <b>claritromicina</b> (y otros macrólidos), <b>fluconazol</b> (y otros azoles) y diltiazem.</li>
+<ul><li>Lo <b>suben</b>: <b>claritromicina</b> (y eritromicina), <b>fluconazol</b> (y otros azoles) y diltiazem.</li>
 <li>Lo <b>bajan</b>, con riesgo de rechazo: rifampicina, fenitoína y carbamazepina.</li></ul>
 <p><b>Segunda: infecciones y cáncer</b>, por tener la defensa apagada.</p>
 <ul><li><b>Citomegalovirus</b> y <b>virus BK</b>. El BK daña al riñón trasplantado y se trata <b>bajando</b> la inmunosupresión.</li>

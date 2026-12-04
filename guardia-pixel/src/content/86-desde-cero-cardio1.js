@@ -8,8 +8,8 @@ export default {
         { h: '1. Una tubería que se tapa de golpe', html: `
 <p>El corazón es un músculo que nunca descansa. Su sangre con oxígeno le llega por tuberías propias: las <b>arterias coronarias</b>.</p>
 <p>Con los años, en la pared de esas tuberías se pega “sarro”: la <b>placa</b> de colesterol. Mientras está quieta, solo estrecha el paso. El problema agudo empieza cuando la placa <b>se rompe</b>: el cuerpo la trata como una herida y la cubre con un coágulo (<b>trombo</b>). Ese coágulo es el tapón.</p>
-<ul><li><b>Tapón parcial</b>: pasa un hilito de sangre. El músculo sufre por falta de oxígeno (<b>isquemia</b>).</li>
-<li><b>Tapón total</b>: no pasa nada. El músculo empieza a morir en minutos (<b>infarto</b>).</li></ul>
+<ul><li><b>Tapón parcial</b>: pasa un hilito de sangre. El músculo sufre por falta de oxígeno (<b>isquemia</b>) y, si dura, puede morir una parte.</li>
+<li><b>Tapón total</b>: no pasa nada. El músculo muere en todo su grosor, empezando en minutos (<b>infarto</b>).</li></ul>
 <p>Todo el tema se reduce a dos preguntas: ¿el tapón es parcial o total? y ¿qué tan rápido hay que destapar? Por eso se dice <b>“tiempo es músculo”</b>.</p>`,
           check: { q: 'Un hombre tiene una placa coronaria desde hace años, sin molestias. Hoy llega con dolor intenso en reposo. ¿Qué cambió en su tubería?', opts: ['La placa creció poco a poco hasta cerrarla', 'La placa se rompió y se le formó un coágulo', 'La arteria se endureció más por la edad'], a: 1, why: 'Un síndrome coronario agudo empieza cuando la placa se rompe y encima se forma un coágulo que tapa de golpe. Por eso el tratamiento va contra el coágulo.' } },
         { h: '2. Tres nombres según el tapón', html: `
@@ -90,7 +90,7 @@ export default {
 <li>se quita en <b>minutos</b> con reposo o nitroglicerina.</li></ul>
 <p>Con 2 de 3 es <b>atípica</b>. Con 1 o ninguno es dolor <b>no anginoso</b>.</p>
 <p>Hay dos anginas en las que el problema no es el sarro:</p>
-<ul><li><b>Vasoespástica (de Prinzmetal)</b>: la tubería se cierra sola por un espasmo. Duele <b>en reposo y de madrugada</b>, en fumadores o con cocaína, y durante el dolor el segmento ST del ECG <b>se eleva</b> unos minutos. Se trata con un <b>calcioantagonista</b> (fármaco que relaja la pared de las arterias) y nitratos. Evita el propranolol, un betabloqueador no selectivo: bloquea también el receptor que dilata las arterias y empeora el espasmo.</li>
+<ul><li><b>Vasoespástica (de Prinzmetal)</b>: la tubería se cierra sola por un espasmo. Duele <b>en reposo y de madrugada</b>, en fumadores o con cocaína, y durante el dolor el segmento ST del ECG <b>se eleva</b> unos minutos. Se trata con un <b>calcioantagonista</b> (fármaco que relaja la pared de las arterias) y nitratos. Evita el propranolol, un betabloqueador no selectivo: apaga también el receptor que dilata las arterias y deja sin freno al que las cierra. El espasmo empeora.</li>
 <li><b>Microvascular</b>: hay angina, pero las coronarias grandes no tienen obstrucción. Fallan los vasos pequeños. Es más frecuente en mujeres.</li></ul>`,
           check: { q: 'Mujer de 44 años, fumadora. Dolor de pecho en reposo a las 5 a. m.; el ECG durante el dolor muestra ST elevado que se normaliza solo. ¿Qué fármaco evitas?', opts: ['Amlodipino', 'Nitroglicerina', 'Propranolol'], a: 2, why: 'Es angina vasoespástica: la arteria se cierra por espasmo. El propranolol bloquea el receptor que la dilata y el espasmo empeora; se trata con calcioantagonista y nitratos.' } },
         { h: '4. ¿Qué estudio pido? Ver el tubo o abrir las llaves', html: `
@@ -123,9 +123,9 @@ export default {
 <li><b>Cirugía de puentes</b>: se conecta un tubo nuevo (como la arteria mamaria) que rodea la parte estrecha.</li></ul>
 <p>Se hace por dos razones:</p>
 <ul><li><b>Por síntomas</b>: la angina sigue a pesar del mejor tratamiento con fármacos.</li>
-<li><b>Para vivir más</b>: lesión del <b>tronco</b> (la tubería principal izquierda, de donde salen las demás) <b>mayor de 50%</b>; enfermedad de <b>3 vasos</b> con mucha isquemia; o un ventrículo con <b>FEVI de 35% o menos</b> (la FEVI es el porcentaje de sangre que expulsa en cada latido).</li></ul>
+<li><b>Para vivir más</b>: lesión del <b>tronco</b> (la tubería principal izquierda, de donde salen las demás) <b>mayor de 50%</b>; enfermedad de <b>3 vasos</b> con mucha isquemia; o un ventrículo debilitado por isquemia, con <b>FEVI de 35% o menos</b> (la FEVI es el porcentaje de sangre que expulsa en cada latido). En este último caso ayuda la cirugía, no el stent.</li></ul>
 <p>Fuera de esos casos, en un paciente estable, revascularizar de rutina <b>no reduce</b> infartos ni muertes: solo mejora la angina (estudio ISCHEMIA).</p>
-<p>¿Stent o cirugía? La cirugía se prefiere en <b>diabéticos con varios vasos</b>, lesión compleja del tronco o FEVI baja.</p>`,
+<p>¿Stent o cirugía? La cirugía se prefiere en <b>diabéticos con varios vasos</b> y en la lesión compleja del tronco.</p>`,
           check: { q: 'Hombre con angina controlada con fármacos. Lesión de 70% en la circunfleja, sin lesión de tronco y con FEVI de 60%. ¿Qué sigue?', opts: ['Seguir con el tratamiento médico', 'ICP con stent para evitar un infarto', 'Cirugía de puentes por la lesión'], a: 0, why: 'Está estable, sin síntomas y sin anatomía de alto riesgo. En ese escenario abrir la arteria no reduce infartos ni muertes (ISCHEMIA); se reserva para cuando la angina no cede.' } },
         { h: '7. Lo que te preguntan en el examen', html: `
 <ul><li>Angina con ECG normal y probabilidad baja a moderada → <b>angiotomografía coronaria</b>.</li>
@@ -194,7 +194,7 @@ export default {
 <p><b>Crónica</b>: el daño es lento y el ventrículo tiene años para dilatarse y adaptarse. Se opera si es grave y:</p>
 <ul><li>hay <b>síntomas</b>; o</li>
 <li>no hay síntomas, pero el ventrículo empieza a fallar: <b>FEVI de 50% o menos</b>, o está muy dilatado (diámetro al final de la sístole <b>mayor de 50 mm</b>).</li></ul>
-<p>La hipertensión se trata con vasodilatadores (IECA, amlodipino). Evita los fármacos que frenan el corazón: una diástole más larga da más tiempo para que la sangre se regrese.</p>
+<p>La hipertensión se trata con vasodilatadores (IECA, amlodipino). Evita los que frenan el corazón, como los betabloqueadores: una diástole más larga da más tiempo para que la sangre se regrese.</p>
 <p><b>Aguda</b>: la puerta se rompe de golpe por una <b>endocarditis</b> o una <b>disección de aorta</b>. El ventrículo no tuvo tiempo de dilatarse: su presión sube de inmediato y se regresa al pulmón. Hay <b>edema pulmonar y choque</b>, con soplo corto y <b>sin</b> pulsos saltones. Es <b>cirugía urgente</b>.</p>
 <p class="small muted">En la aguda está contraindicado el balón de contrapulsación: se infla dentro de la aorta en diástole y empuja más sangre hacia atrás.</p>`,
           check: { q: 'Joven con endocarditis de la válvula aórtica. De pronto: edema pulmonar, presión de 85/40 y un soplo diastólico corto. ¿Qué necesita?', opts: ['Cirugía valvular urgente', 'Balón de contrapulsación', 'Betabloqueador intravenoso'], a: 0, why: 'Es insuficiencia aórtica aguda: el ventrículo no se adaptó y solo se resuelve cambiando la válvula. El balón aumenta el reflujo y el betabloqueador alarga la diástole: los dos lo empeoran.' } },
@@ -240,8 +240,8 @@ export default {
 <li><b>Radiografía de tórax</b>: casi siempre <b>normal</b>. Mucha falta de aire con una radiografía limpia es una pista.</li></ul>`,
           check: { q: 'Posoperado de cadera con falta de aire súbita y respiración de 30 por minuto. Sospechas TEP. ¿Qué esperas en la gasometría?', opts: ['Hipoxemia con acidosis respiratoria', 'Hipoxemia con alcalosis respiratoria', 'Oxígeno normal con acidosis metabólica'], a: 1, why: 'El oxígeno baja porque hay zonas con aire sin sangre. Como respira rápido elimina CO₂ de más, y eso da alcalosis respiratoria, no acidosis.' } },
         { h: '4. Diagnóstico: dos preguntas antes de buscar el tráiler', html: `
-<p><b>1. ¿Está inestable?</b> (choque o presión sistólica menor de 90) → <b>ecocardiograma a la cabecera</b>. Si el ventrículo derecho está dilatado y no puede ir a tomografía, se trata como TEP de alto riesgo.</p>
-<p><b>2. Si está estable, ¿qué tan probable es?</b> Se calcula con la escala de <b>Wells</b>: da puntos por signos de TVP, taquicardia, cirugía o inmovilización reciente, TVP o TEP previos, cáncer, tos con sangre y porque el TEP sea el diagnóstico más probable.</p>
+<p><b>1. ¿Está inestable?</b> (choque o presión sistólica menor de 90) → <b>ecocardiograma a la cabecera</b>. Si el ventrículo derecho está dilatado y la tomografía no se puede hacer de inmediato, se trata como TEP de alto riesgo.</p>
+<p><b>2. Si está estable, ¿qué tan probable es?</b> Se calcula con la escala de <b>Wells</b>: da puntos por signos de TVP, taquicardia, cirugía o inmovilización reciente, TVP o TEP previos, cáncer, tos con sangre y que el TEP sea el diagnóstico más probable.</p>
 <ul><li><b>Wells de 4 o menos (improbable)</b> → <b>dímero D</b>: un fragmento que queda en la sangre cuando el cuerpo deshace un coágulo. <b>Negativo descarta</b> el TEP. Positivo no confirma (sube por muchas causas): sigue la angiotomografía.</li>
 <li><b>Wells mayor de 4 (probable)</b> → <b>angiotomografía pulmonar directa</b>: una tomografía con contraste que muestra el coágulo dentro de la arteria.</li></ul>
 <p class="small muted">En mayores de 50 años el corte del dímero D es edad × 10. Si no se puede usar contraste (alergia, riñón dañado): gammagrama de ventilación/perfusión.</p>`,
@@ -250,15 +250,15 @@ export default {
 <p>Ya confirmaste el tráiler. Ahora importa cuánto estorba, y eso se ve en el <b>ventrículo derecho</b>. Es una bomba de pared delgada: si de golpe le cierran el paso, se dilata y su músculo sufre. Por eso sube la <b>troponina</b>, una proteína que suelta el músculo del corazón cuando se daña.</p>
 <p>Hay tres escalones:</p>
 <ul><li><b>Riesgo alto</b>: <b>choque o hipotensión</b>. Pasa muy poca sangre al lado izquierdo.</li>
-<li><b>Riesgo intermedio</b>: presión normal, pero puntaje <b>sPESI de 1 o más</b>. Es <b>intermedio-alto</b> si se juntan las dos señales de que el ventrículo derecho sufre: <b>dilatado</b> en el eco o la tomografía <b>y troponina alta</b>. Con una o ninguna, intermedio-bajo.</li>
+<li><b>Riesgo intermedio</b>: presión normal, pero <b>sPESI de 1 o más</b> (una escala de gravedad; sus datos están abajo). Es <b>intermedio-alto</b> si se juntan las dos señales de que el ventrículo derecho sufre: <b>dilatado</b> en el eco o la tomografía <b>y troponina alta</b>. Con una o ninguna, intermedio-bajo.</li>
 <li><b>Riesgo bajo</b>: sPESI de <b>0</b> y ventrículo derecho normal.</li></ul>
 <p class="small muted">El sPESI da 1 punto por cada dato: más de 80 años, cáncer, enfermedad crónica del corazón o del pulmón, frecuencia de 110 o más, sistólica menor de 100 y saturación menor de 90%.</p>`,
           check: { q: 'TEP confirmado. Presión de 124/78, sPESI de 2, ventrículo derecho dilatado en la tomografía y troponina alta. ¿Qué riesgo tiene?', opts: ['Riesgo alto', 'Riesgo intermedio-alto', 'Riesgo intermedio-bajo'], a: 1, why: 'La presión es normal, así que no es riesgo alto. Pero tiene las dos señales de que el ventrículo derecho sufre (dilatado y troponina alta): intermedio-alto.' } },
         { h: '6. Tratamiento: ¿solo anticoagular o quitar el tráiler?', html: `
-<p>El <b>anticoagulante</b> no quita el tráiler: impide que el coágulo crezca y que lleguen más, mientras el cuerpo lo disuelve solo. Lo reciben <b>todos</b>.</p>
+<p>El <b>anticoagulante</b> no quita el tráiler: impide que el coágulo crezca y que lleguen más, mientras el cuerpo lo disuelve solo. Lo reciben <b>todos</b>, salvo que esté sangrando.</p>
 <ul><li>De elección, un <b>anticoagulante oral directo</b>: <b>apixabán</b> o <b>rivaroxabán</b>.</li>
 <li><b>Embarazo</b>: heparina de bajo peso molecular (enoxaparina).</li>
-<li>Síndrome antifosfolípido: <b>warfarina</b>.</li></ul>
+<li>Síndrome antifosfolípido (sobre todo triple positivo): <b>warfarina</b>.</li></ul>
 <p>La <b>trombólisis</b> (alteplasa por la vena) sí disuelve el coágulo rápido, pero puede causar hemorragias graves, incluso en el cerebro. Solo vale ese riesgo en el <b>riesgo alto</b>: choque o hipotensión.</p>
 <p>En el <b>intermedio-alto</b> (estable, con ventrículo derecho dilatado y troponina alta) <b>no</b> se tromboliza de entrada: se anticoagula y se vigila de cerca. Solo se tromboliza si se descompensa.</p>
 <p><b>¿Cuánto tiempo?</b> <b>3 meses</b> si lo provocó algo pasajero, como una cirugía. Si no hubo causa o el factor sigue presente, se considera indefinido.</p>`,
@@ -308,7 +308,7 @@ export default {
         { h: '4. Estenosis: medirla y abrir la puerta', html: `
 <p>El <b>ecocardiograma</b> mide el área de la válvula. Lo normal es de 4 a 6 cm². Es <b>significativa con 1.5 cm² o menos</b>.</p>
 <p>Los fármacos alivian, pero no abren la puerta. Si es significativa y da síntomas, se interviene:</p>
-<ul><li><b>Valvuloplastia con balón</b> (comisurotomía mitral percutánea): un catéter entra por la vena femoral y llega a la válvula. Ahí se infla un balón que <b>despega los bordes</b> fusionados. Va primero si se cumplen tres condiciones: anatomía favorable (<b>puntaje de Wilkins de 8 o menos</b> en el eco), <b>sin coágulo</b> en la aurícula y <b>sin insuficiencia mitral</b> mayor que leve.</li>
+<ul><li><b>Valvuloplastia con balón</b> (comisurotomía mitral percutánea): un catéter entra por la vena femoral y llega a la válvula. Ahí se infla un balón que <b>despega los bordes</b> fusionados. Va primero si se cumplen tres condiciones: anatomía favorable (<b>puntaje de Wilkins de 8 o menos</b>: mide en el eco qué tan rígida y calcificada está), <b>sin coágulo</b> en la aurícula y <b>sin insuficiencia mitral</b> mayor que leve.</li>
 <li><b>Cirugía</b> si alguna no se cumple.</li></ul>
 <p>Las tres tienen lógica: una válvula muy calcificada no cede con el balón; un coágulo se puede soltar con el catéter; y una puerta que ya dejaba regresar sangre queda peor si la abres a la fuerza.</p>
 <p class="small muted">El coágulo se busca antes con un eco transesofágico (con la sonda en el esófago).</p>`,
@@ -325,7 +325,7 @@ export default {
 <p><b>Primaria grave</b>: cirugía, y mejor <b>reparar</b> la válvula que cambiarla. Se opera si hay <b>síntomas</b> o, sin ellos, si el ventrículo empieza a fallar: <b>FEVI de 60% o menos</b> o diámetro al final de la sístole de <b>40 mm o más</b>.</p>
 <p>¿Por qué 60 y no 50? La FEVI (el porcentaje de sangre que el ventrículo expulsa en cada latido) aquí <b>se ve mejor de lo que es</b>: una parte se va a la aurícula, que casi no opone resistencia.</p>
 <p><b>Secundaria</b>: primero se trata la insuficiencia cardiaca. Si los síntomas siguen, o en una primaria con riesgo quirúrgico alto: un <b>clip por catéter</b> que une las dos valvas por el centro.</p>
-<p><b>Aguda</b>: de <b>2 a 7 días después de un infarto inferior</b> puede romperse un músculo papilar, el que detiene la puerta. La sangre se regresa de golpe a una aurícula pequeña: <b>edema pulmonar súbito y choque</b>. El soplo puede ser corto o no oírse. <b>Cirugía urgente</b>.</p>`,
+<p><b>Aguda</b>: de <b>2 a 7 días después de un infarto inferior</b> puede romperse un <b>músculo papilar</b>: el ancla que, con sus cuerdas, sostiene la puerta. La sangre se regresa de golpe a una aurícula pequeña: <b>edema pulmonar súbito y choque</b>. El soplo puede ser corto o no oírse. <b>Cirugía urgente</b>.</p>`,
           check: { q: 'Día 4 de un infarto inferior: falta de aire súbita, estertores en ambos pulmones, presión de 86/54 y un soplo sistólico nuevo. ¿Qué haces?', opts: ['Antiinflamatorio y colchicina', 'Eco urgente y cirugía urgente', 'Eco de control en tres meses'], a: 1, why: 'Se rompió un músculo papilar: insuficiencia mitral aguda. La aurícula no tuvo tiempo de adaptarse y la presión se va al pulmón; solo la cirugía lo resuelve.' } },
         { h: '7. Lo que te preguntan en el examen', html: `
 <ul><li>Mujer joven con fiebre reumática en la infancia, falta de aire, fibrilación auricular y <b>retumbo diastólico</b> → <b>estenosis mitral</b>; anticoagula con <b>warfarina</b>.</li>
@@ -395,7 +395,7 @@ export default {
 <ul><li>El eco sugiere; el <b>cateterismo derecho confirma</b>: presión media de la arteria pulmonar <b>mayor de 20 mmHg</b>.</li>
 <li>Causa más común: <b>grupo 2</b> (corazón izquierdo). Presión de enclavamiento mayor de 15 mmHg = grupo 2.</li>
 <li>Falta de aire que sigue meses después de una tromboembolia pulmonar → <b>gammagrama de ventilación/perfusión</b>. Si es HPTEC: endarterectomía.</li>
-<li>Mujer joven con falta de aire progresiva, desmayo con el esfuerzo y segundo ruido intenso, sin enfermedad del corazón izquierdo ni del pulmón → <b>HAP</b>: cateterismo derecho con prueba de vasorreactividad.</li>
+<li>Mujer joven con falta de aire progresiva, desmayo con el esfuerzo y segundo ruido intenso, sin enfermedad del corazón izquierdo ni del pulmón → <b>HAP</b>: eco, gammagrama para descartar coágulos y cateterismo derecho con prueba de vasorreactividad.</li>
 <li>Esclerosis sistémica → búsqueda <b>anual</b> de HAP.</li></ul>
 <p><b>Trampas clásicas</b>: sildenafil en el grupo 2 (no está indicado y puede causar edema pulmonar). Y agregar <b>riociguat o nitratos</b> a quien ya toma sildenafil: actúan sobre la misma vía y juntos causan hipotensión grave.</p>
 <p class="small muted">Muchos libros todavía ponen el corte en 25 mmHg. La guía actual (2022) dice más de 20.</p>`,
