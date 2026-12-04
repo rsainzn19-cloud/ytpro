@@ -53,8 +53,11 @@ node tools/organs3d/sprites.mjs --frames 30 --size 128 --sheet /tmp/hojas   # ta
   cámara inicial del visor (`home()`), pintada como el visor (causa naranja, afectado rojo, contexto apagado, el resto como
   silueta fantasma que nunca tapa lo pintado). Debajo va su **mapa de ids** (16 colores puros) con el que la app sabe qué
   píxel es cada estructura, dónde rotular y en qué cuadro se ve mejor.
-- Acabado pixel art: sin antialias, alfa duro, paleta de 28 colores (`--colors`), PNG indexado. Promedio actual ≈30 KB por
-  combinación (30 temas, 913 KB en total; la más pesada, diálisis, 49.5 KB).
+- Encuadre ajustado: la cámara de `home()` deja mucho aire (mide por la diagonal de la caja), así que la herramienta mide en
+  píxeles, en toda la vuelta, lo que la vista enfoca (focus o la vista por defecto; si no, todo lo dibujado) y recorta la
+  vista a ese cuadro: el órgano llena el sprite (nunca aleja; acerca como mucho 1.7 veces). Cambiar esto sube `SPR_VERSION`.
+- Acabado pixel art: sin antialias, alfa duro, paleta de 28 colores (`--colors`), PNG indexado. Promedio actual ≈48 KB por
+  combinación (61 temas, 2.6 MB en total).
 - `<tema>.json` = `{ s, n, rows: [{ sc, stg, key, ids, px }] }`. `key` resume el modelo y los colores de sus estructuras
   (`organs.json`), los códigos de cond3d de esa combinación, focus, ctx, N y S (`tools/organs3d/sprkey.mjs`, compartido con el build): si cambias cond3d o el modelo, la clave cambia y
   el build avisa «falta el sprite / está viejo … Corre: node tools/organs3d/sprites.mjs --only <tema>». Mientras tanto la

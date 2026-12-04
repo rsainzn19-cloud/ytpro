@@ -1,6 +1,6 @@
 // Lo que comparten la herramienta de sprites (sprites.mjs) y el build (build.mjs): qué combinaciones de un tema se dibujan,
 // qué estructuras van en el mapa de ids y la clave corta que cambia cuando cambia algo del dibujo.
-export const SPR_VERSION = 1;
+export const SPR_VERSION = 2; // 2: encuadre ajustado (el órgano llena el cuadro)
 
 // Hallazgos de una escala y una etapa, como o3find() del visor: la etapa agrega o cambia los de su órgano
 export function sprFind(D, sc, stg) {

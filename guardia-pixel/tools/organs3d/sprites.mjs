@@ -83,7 +83,7 @@ const IDC = [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0], [255, 0, 255]
 
 // ───── Dibujo dentro de la página (three.js): una fila de color y una de ids por combinación
 async function renderOrgan(organ, rows) {
-  return page.evaluate(async ({ organ, M, rows, N, S, IDC }) => {
+  return page.evaluate(async ({ organ, M, rows, N, S, IDC, FIT, ZMAX }) => {
     const L = window.__L || (window.__L = await import('/vendor/three3d.js'));
     const r = await fetch('/models3d/web/' + M.file.replace(/\.glb$/, '.json'));
     if (!r.ok) throw new Error('modelo ' + organ + ': HTTP ' + r.status);
@@ -134,14 +134,35 @@ async function renderOrgan(organ, rows) {
         if (L2 === 2) { m.userData.idm.emissive.setRGB(...IDC[idOf[id]].map((x) => x / 255)); m.userData.idm.emissive.convertSRGBToLinear(); m.userData.idm.emissiveIntensity = 1; }
       }
       const show = (which, idPass) => { for (const [id, ms] of meshes) { const L2 = layer(id); for (const m of ms) { m.visible = L2 === which; m.material = idPass ? m.userData.idm : m.userData.lit; } } };
+      const place = (i) => {
+        const a = (i / N) * Math.PI * 2, o = off.clone().applyAxisAngle(new L.Vector3(0, 1, 0), a);
+        cam.position.copy(c).add(o); cam.up.set(0, 1, 0);
+        if (Math.abs(o.clone().normalize().y) > 0.995) cam.up.set(0, 0, -1);
+        cam.lookAt(c); cam.updateProjectionMatrix();
+      };
+      // Encuadre ajustado: home() mide por la diagonal de la caja y deja mucho aire (el corazón ocupaba la mitad del cuadro).
+      // Aquí se mide en píxeles, en toda la vuelta, lo que la vista enfoca (focus o la vista por defecto; si no, todo lo que
+      // se dibuja) y la vista se recorta a ese cuadro: el órgano llena el sprite. Nunca aleja, y acerca como mucho ZMAX veces.
+      const span = (pred) => {
+        for (const [id, ms] of meshes) { const on = layer(id) !== null && pred(id); for (const m of ms) { m.visible = on; m.material = m.userData.lit; } }
+        sg.clearRect(0, 0, strip.width, strip.height);
+        for (let i = 0; i < N; i++) { place(i); R.clear(); R.render(stage, cam); sg.drawImage(cv, i * S, 0); }
+        const d = sg.getImageData(0, 0, strip.width, strip.height).data, W = S * N;
+        let hw = 0, y0 = S, y1 = -1;
+        for (let y = 0; y < S; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] >= 128) { hw = Math.max(hw, Math.abs((x % S) + 0.5 - S / 2)); if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        return y1 < 0 ? null : { hw, y0, y1 };
+      };
+      cam.clearViewOffset();
+      const fo = new Set(row.focus || v.ids || []), sp = (fo.size && span((id) => fo.has(id))) || span(() => true);
+      if (sp) {
+        const side = Math.max(Math.max(2 * sp.hw, sp.y1 - sp.y0 + 1) / FIT, S / ZMAX);
+        if (side < S * 0.97) cam.setViewOffset(S, S, (S - side) / 2, (sp.y0 + sp.y1 + 1) / 2 - side / 2, side, side);
+      }
       const res = { color: null, id: null };
       for (const pass of ['color', 'id']) {
         sg.clearRect(0, 0, strip.width, strip.height);
         for (let i = 0; i < N; i++) {
-          const a = (i / N) * Math.PI * 2, o = off.clone().applyAxisAngle(new L.Vector3(0, 1, 0), a);
-          cam.position.copy(c).add(o); cam.up.set(0, 1, 0);
-          if (Math.abs(o.clone().normalize().y) > 0.995) cam.up.set(0, 0, -1);
-          cam.lookAt(c); cam.updateProjectionMatrix();
+          place(i);
           R.clear();
           if (pass === 'color') {
             // Silueta tenue primero; luego ctx y lo pintado encima (se limpia la profundidad entre capas: nada pintado queda oculto)
@@ -162,7 +183,7 @@ async function renderOrgan(organ, rows) {
     R.dispose(); R.forceContextLoss();
     scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.userData.lit && o.userData.lit.dispose(); o.userData.idm && o.userData.idm.dispose(); } });
     return out;
-  }, { organ, M: ORG[organ], rows, N, S, IDC });
+  }, { organ, M: ORG[organ], rows, N, S, IDC, FIT: 0.94, ZMAX: 1.7 });
 }
 
 // ───── PNG (paleta indexada o RGBA), sin dependencias
