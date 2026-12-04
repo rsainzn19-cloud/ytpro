@@ -32,3 +32,37 @@ un archivo trae un `data:` URI con un formato que no sabe revisar. Por eso:
   prefijo al cargarlo.
 - En `vendor/three3d.js`, las dos imágenes de prueba de WebP y AVIF del GLTFLoader están escritas como `"da"+"ta:image/…"`.
   Si se regenera el paquete de three.js hay que repetir ese cambio.
+
+## Sprites para las escenas `organ` de los videos
+
+Las escenas `{ k: 'organ' }` (ver VIDEOS.md, «Escenas que enseñan con dibujos») no abren el visor: dibujan una vuelta del
+órgano ya pintada, en pixel art, desde `models3d/spr/<tema>.<hash8>.png` + `<tema>.json` (que anota el nombre de la hoja en
+`file`; el hash es del contenido, así una hoja regenerada nunca choca con una copia vieja en caché). Esa hoja la hace
+`tools/organs3d/sprites.mjs` con Chromium sin pantalla (Playwright; si no se importa normal, usa `/opt/node-tools/node_modules`):
+
+```
+node tools/organs3d/sprites.mjs                 # solo lo que falta o cambió (por clave)
+node tools/organs3d/sprites.mjs --only sca,ar   # unos temas
+node tools/organs3d/sprites.mjs --force         # rehace todo
+node tools/organs3d/sprites.mjs --frames 30 --size 128 --sheet /tmp/hojas   # tamaño, y hojas de contacto para revisar
+```
+
+- Necesita `models3d/web/<órgano>.json` (ver «Publicar») y `models3d/organs.json`.
+- Una fila por combinación (escala, etapa): siempre la (0, 0) y además cada una que pida una escena `organ` (en un video, en
+  el «entonces» de un predict o en un paso de Desde cero). Cada fila es una vuelta completa de N cuadros de S×S desde la
+  cámara inicial del visor (`home()`), pintada como el visor (causa naranja, afectado rojo, contexto apagado, el resto como
+  silueta fantasma que nunca tapa lo pintado). Debajo va su **mapa de ids** (16 colores puros) con el que la app sabe qué
+  píxel es cada estructura, dónde rotular y en qué cuadro se ve mejor.
+- Acabado pixel art: sin antialias, alfa duro, paleta de 28 colores (`--colors`), PNG indexado. Promedio actual ≈30 KB por
+  combinación (30 temas, 913 KB en total; la más pesada, diálisis, 49.5 KB).
+- `<tema>.json` = `{ s, n, rows: [{ sc, stg, key, ids, px }] }`. `key` resume el modelo y los colores de sus estructuras
+  (`organs.json`), los códigos de cond3d de esa combinación, focus, ctx, N y S (`tools/organs3d/sprkey.mjs`, compartido con el build): si cambias cond3d o el modelo, la clave cambia y
+  el build avisa «falta el sprite / está viejo … Corre: node tools/organs3d/sprites.mjs --only <tema>». Mientras tanto la
+  escena muestra la leyenda en lugar del dibujo; nunca se rompe.
+- `px` = píxeles máximos de cada estructura en la vuelta; si una sale 0 (o menos de 5) el build lo avisa (tapada o muy chica a
+  128 px; hoy `paracortex` en linfo y `pancreatic-duct` en pancrea no se ven y `follicles` en linfo ocupa 2): no la uses en `ids`.
+- Si un tema falla (su modelo no carga, más de 16 estructuras pintadas…), la herramienta lo dice, deja sus sprites como
+  estaban, sigue con los demás y termina con código 1.
+- `models3d/spr/` se publica junto a la página igual que `models3d/web/` (rutas relativas; si van como assets, la URL va en
+  `models3d/assets.json` con la clave `spr:<tema>`; ese servidor debe mandar CORS, porque la app lee los píxeles). Por file:// el navegador no deja leer los píxeles y la escena muestra la
+  leyenda: para revisar, sirve la carpeta por http.

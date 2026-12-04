@@ -3,6 +3,7 @@
 //      node build.mjs --only sca,scc --out /ruta/prueba.html
 //        → compila solo esos temas (más meta y diagnóstico) para probarlos sin depender del resto.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { sprKey, sprFind, organVisuals, fnv } from './tools/organs3d/sprkey.mjs';
 
 const src = new URL('./src/', import.meta.url);
 const read = (p) => readFileSync(new URL(p, src), 'utf8');
@@ -15,8 +16,8 @@ const keepTopic = (tid) => !ONLY || ['meta', 'diagnostico'].includes(tid) || ONL
 const C = { questions: [], cards: [], cases: [], lessons: {}, compares: {}, anims: {}, paths: {}, algos: {}, ecg: {}, frotis: {}, soplos: {}, guias: {}, chuletas: {}, libro: {}, cond3d: {}, facil: {}, ecgsim: {}, hssim: {}, sliders: {} };
 for (const f of readdirSync(new URL('content/', src)).filter((f) => f.endsWith('.js')).sort()) {
   const part = (await import(new URL('content/' + f, src))).default;
-  // Con --only se cargan solo esos temas, pero los comparadores de todos (una lección puede usar uno ajeno)
-  if (!keepTopic(f.replace(/^\d+-|\.js$/g, ''))) { Object.assign(C.compares, part.compares || {}); continue; }
+  // Con --only se cargan solo esos temas, pero los comparadores y órganos 3D de todos (una lección puede usar uno ajeno)
+  if (!keepTopic(f.replace(/^\d+-|\.js$/g, ''))) { Object.assign(C.compares, part.compares || {}); Object.assign(C.cond3d, part.cond3d || {}); continue; }
   for (const [k, v] of Object.entries(part)) {
     if (k === 'cards') {
       // Tarjetas: [frente, reverso] → objetos con id estable por tema
@@ -31,9 +32,10 @@ for (const f of readdirSync(new URL('content/', src)).filter((f) => f.endsWith('
   }
 }
 
-// Narración grabada: src/voice/<tema>.json → C.voice (mapa hash de frase → [inicio, fin] en audio/<tema>.mp3)
-C.voice = {};
-try { for (const f of readdirSync(new URL('voice/', src)).filter((f) => f.endsWith('.json'))) { const tid = f.replace(/\.json$/, ''); if (C.lessons[tid]) C.voice[tid] = JSON.parse(read('voice/' + f)); } } catch (e) { /* sin grabaciones */ }
+// Narración grabada: src/voice/<tema>.json → C.voice (mapa hash de frase → [inicio, fin] en el mp3 del tema).
+// El mp3 es audio/<tema>.mp3 o, en las grabaciones nuevas, el que diga "_file" (audio/<tema>.<hash8>.mp3) → C.vfile
+C.voice = {}; C.vfile = {};
+try { for (const f of readdirSync(new URL('voice/', src)).filter((f) => f.endsWith('.json'))) { const tid = f.replace(/\.json$/, ''); if (C.lessons[tid]) { const m = JSON.parse(read('voice/' + f)); if (m._file) { C.vfile[tid] = m._file; delete m._file; } C.voice[tid] = m; } } } catch (e) { /* sin grabaciones */ }
 
 // Órganos 3D (OrganUI / BodyParts3D): metadatos de models3d/organs.json y, si ya se subieron como assets, sus URL
 C.organs3d = {}; C.o3urls = {};
@@ -58,7 +60,33 @@ try {
 const errs = [], warns = [];
 // Visuales desde datos (mech, range): src/vis.js valida sus propios datos y da el corte de frases del reproductor
 const visSrc = read('vis.js');
-const VIS = new Function('clamp', read('scenes.js') + '\n' + visSrc + '\nreturn { VIS_ICONS, visCheck, splitSay };')((v, a, b) => Math.max(a, Math.min(b, v)));
+const VIS = new Function('clamp', read('scenes.js') + '\n' + visSrc + '\nreturn { VIS_ICONS, visCheck, splitSay, VIS_DATA };')((v, a, b) => Math.max(a, Math.min(b, v)));
+VIS.VIS_DATA.cond3d = C.cond3d; VIS.VIS_DATA.organs3d = C.organs3d;
+// Órgano 3D en pixel art (visual "organ"): c3 = el tema dueño si no lo dice; sprites de models3d/spr/<tema>.json (tools/organs3d/sprites.mjs)
+const ORGV = organVisuals(C);
+for (const o of ORGV) if (!o.v.c3) o.v.c3 = o.tid;
+{
+  const man = {}, need = {};
+  for (const o of ORGV) { const D = C.cond3d[o.c3]; if (D && D.scales[o.sc] && (!o.stg || (D.stages && D.stages[o.stg]))) (need[o.c3] = need[o.c3] || new Map()).set(o.sc + ':' + o.stg, o); }
+  C.spr = {};
+  for (const [tid, combos] of Object.entries(need)) {
+    try { man[tid] = JSON.parse(readFileSync(new URL(`./models3d/spr/${tid}.json`, import.meta.url), 'utf8')); } catch (e) { man[tid] = null; }
+    const M = man[tid], rows = [], bad = [];
+    for (const o of combos.values()) {
+      const r = M && M.rows.findIndex((x) => x.sc === o.sc && x.stg === o.stg), row = M && r >= 0 ? M.rows[r] : null;
+      if (!row || row.key !== sprKey(C.cond3d[tid], o.sc, o.stg, C.organs3d, M.n, M.s)) { bad.push(`${o.where}: ${row ? 'el sprite' : 'falta el sprite'} de ${tid} escala ${o.sc} etapa ${o.stg}${row ? ' está viejo' : ''}`); continue; }
+      rows.push({ sc: o.sc, stg: o.stg, ids: row.ids, r });
+      const ids = Array.isArray(o.v.ids) ? o.v.ids : Object.keys(sprFind(C.cond3d[tid], o.sc, o.stg)).filter((id) => sprFind(C.cond3d[tid], o.sc, o.stg)[id][0]);
+      for (const id of ids) {
+        const j = row.ids.indexOf(id), px = j >= 0 && row.px ? row.px[j] : null;
+        if (px === 0) warns.push(`${o.where}: ${id} no se ve en ningún cuadro del sprite (queda dentro de otra estructura); solo saldrá en la franja`);
+        else if (px != null && px < 5) warns.push(`${o.where}: ${id} se ve con apenas ${px} píxeles en su mejor cuadro; casi no se distingue (usa otra escala o quítalo de ids)`);
+      }
+    }
+    for (const b of bad) warns.push(`${b}: se verá la leyenda en lugar del órgano. Corre: node tools/organs3d/sprites.mjs --only ${tid}`);
+    if (rows.length) C.spr[tid] = { s: M.s, n: M.n, v: fnv(M.rows.map((x) => x.key).join()), f: M.file || undefined, rows };
+  }
+}
 const topics = new Map(C.topics.map((t) => [t.id, t]));
 const SUBJ_IDS = new Set(C.subjects.map((s) => s.id));
 const seen = new Set();
@@ -215,9 +243,9 @@ for (const [id, a] of Object.entries(C.anims)) {
 }
 
 // Videos: capítulos → escenas con visual (v) y narración (say) escrita para leerse en voz alta
-const VK = { title: ['t'], list: ['t', 'items'], big: ['t'], vs: [], flow: ['t', 'steps'], anim: ['id'], case: ['text'], quiz: ['q', 'opts'], mnemo: ['t', 'd'], tip: ['kind', 't'], mech: ['t', 'nodes', 'beats'], range: ['t', 'bands', 'stops'], predict: ['q', 'opts'] };
+const VK = { title: ['t'], list: ['t', 'items'], big: ['t'], vs: [], flow: ['t', 'steps'], anim: ['id'], case: ['text'], quiz: ['q', 'opts'], mnemo: ['t', 'd'], tip: ['kind', 't'], mech: ['t', 'nodes', 'beats'], range: ['t', 'bands', 'stops'], organ: ['t'], predict: ['q', 'opts'] };
 // Lo que puede mostrarse en pantalla después de responder un predict (then): visuales sin pregunta
-const THEN_K = ['mech', 'range', 'anim', 'big', 'list', 'flow', 'tip', 'mnemo'];
+const THEN_K = ['mech', 'range', 'organ', 'anim', 'big', 'list', 'flow', 'tip', 'mnemo'];
 const visErr = (here, v, txt) => { const r = VIS.visCheck(v, txt == null ? null : VIS.splitSay(txt).length); r.errs.forEach((e) => errs.push(`${here}: ${e}`)); r.warns.forEach((e) => warns.push(`${here}: ${e}`)); };
 const SYM = /[<>≥≤↑↓→←×±=%\/&*#@_~^|]|\[|\]/;
 const vidWords = {};
@@ -238,13 +266,13 @@ for (const [tid, L] of Object.entries(C.lessons)) {
       if (v.k === 'vs') { if (v.cmp ? !C.compares[v.cmp] : !(v.a && v.b && Array.isArray(v.rows) && v.rows.length)) errs.push(`${here}: vs necesita cmp existente o a, b y rows`); }
       if (v.k === 'list' && !(Array.isArray(v.items) && v.items.length >= 1 && v.items.length <= 6)) errs.push(`${here}: list con 1 a 6 items`);
       if (v.k === 'flow' && !(Array.isArray(v.steps) && v.steps.length >= 2 && v.steps.length <= 6)) errs.push(`${here}: flow con 2 a 6 pasos`);
-      if (v.k === 'mech' || v.k === 'range') visErr(here, v, s.say);
+      if (v.k === 'mech' || v.k === 'range' || v.k === 'organ') visErr(here, v, s.say);
       if (v.k === 'predict' && v.then != null) {
         const tv = v.then;
         if (!tv || !THEN_K.includes(tv.k)) errs.push(`${here}: predict.then es un visual ${THEN_K.join(', ')}`);
         else {
           for (const f of VK[tv.k]) if (tv[f] == null || tv[f] === '') errs.push(`${here}: then ${tv.k} sin ${f}`);
-          if (tv.k === 'mech' || tv.k === 'range') visErr(here + ' (then)', tv, s.exp || '');
+          if (tv.k === 'mech' || tv.k === 'range' || tv.k === 'organ') visErr(here + ' (then)', tv, s.exp || '');
           if (tv.k === 'anim') { const a = C.anims[tv.id]; if (!a || !(tv.step >= 0 && tv.step < a.steps.length)) errs.push(`${here}: then anim ${tv.id} paso ${tv.step} no existe`); }
         }
       }

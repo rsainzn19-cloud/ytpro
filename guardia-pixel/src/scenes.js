@@ -19,7 +19,7 @@ function Pix(ctx) {
   const W = ctx.canvas.width, H = ctx.canvas.height;
   const r = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))); };
   const g = {
-    W, H, r,
+    W, H, r, ctx,
     p: (x, y, c) => r(x, y, 1, 1, c),
     clear: (c) => { ctx.fillStyle = c || COL.bg; ctx.fillRect(0, 0, W, H); },
     disk(cx, cy, rad, c) { for (let y = -rad; y <= rad; y++) { const w = Math.round(Math.sqrt(Math.max(0, rad * rad - y * y))); r(cx - w, cy + y, 2 * w + 1, 1, c); } },

@@ -1103,7 +1103,7 @@ const later = (fn, ms) => { const id = setTimeout(() => { VT.delete(id); fn(); }
 const clearLater = () => { VT.forEach(clearTimeout); VT.clear(); };
 function hush() { TTS.tok++; hushRec(); if (TTS.ok) try { speechSynthesis.cancel(); } catch (e) { /* nada */ } }
 
-// ───── Narración grabada: audio/<tema>.mp3 + mapa de tiempos por frase (C.voice[tema][hash] = [inicio, fin])
+// ───── Narración grabada: audio/<tema>.mp3 (o C.vfile[tema]) + mapa de tiempos por frase (C.voice[tema][hash] = [inicio, fin])
 // Suena en cualquier teléfono (también con el modo silencio); si falta, se usa la voz del navegador.
 // Tres timbres sobre la MISMA grabación (un solo archivo por tema): Héroe la toca un poco más rápido y Espartano un
 // poco más lento, sin conservar el tono, así que suenan más agudo y ágil o más grave y pausado.
@@ -1117,7 +1117,7 @@ function recAudio(tid) {
   if (VA && VA.tid === tid) return VA.ok ? VA.el : null;
   hushRec();
   const el = new Audio();
-  el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = `audio/${tid}.mp3`;
+  el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = 'audio/' + ((C.vfile || {})[tid] || tid + '.mp3'); // las grabaciones nuevas llevan el hash en el nombre
   VA = { tid, el, ok: true };
   el.addEventListener('error', () => { if (VA && VA.el === el) VA.ok = false; });
   return el;
@@ -2838,6 +2838,7 @@ function vSlideHTML(x) {
     case 'quiz': case 'predict': return `<div class="vs-quiz${v.k === 'predict' ? ' vs-pred' : ''}"><span class="h">${v.k === 'predict' ? 'Predice · ¿qué crees que pasa?' : 'Pausa · ¿qué harías?'}</span><p class="q">${esc(v.q)}</p><div class="vopts">${(x.ord || v.opts.map((_, k) => k)).map((oi, k) => `<button class="vopt" data-act="vpick" data-k="${oi}">${LET[k]}. ${esc(v.opts[oi])}</button>`).join('')}</div><div class="vcount"><i></i></div></div>`;
     case 'mech': return mechHTML(v);
     case 'range': return rangeHTML(v);
+    case 'organ': return organHTML(v);
     case 'mnemo': return `<div class="vs-box box mnemo gold">${GEMS}<span class="lab">Mnemotecnia</span><span class="big">${esc(v.t)}</span><p>${esc(v.d)}</p></div>`;
     case 'recap': return `<div class="vs-recap${v.fin ? ' fin' : ''}">${GEMS}<span class="h">${v.fin ? '★ ' : '⚡ '}${esc(v.t)}</span><ol>${v.items.map((it) => `<li data-r>${esc(it)}</li>`).join('')}</ol></div>`;
     case 'tip': return `<div class="vs-box box ${v.kind}"><span class="lab">${v.kind === 'pearl' ? 'Perla de examen' : 'Trampa típica'}</span><p>${esc(v.t)}</p></div>`;
@@ -2850,7 +2851,8 @@ function vDraw(t) {
   if (!VS) return;
   const v = vView(), g = VS.g, lt = reduce ? 3 : t - (VS.t0 || 0); // reloj de la escena: segundos desde que empezó
   if (v.k === 'anim') { SCENES[v.id][v.step](g, lt); g.r(0, 120, 160, 40, COL.bg); g.r(0, 120, 160, 1, COL.frame); return; }
-  if (v.k === 'mech') { mechDraw(g, v, VS.sent, lt); return; }
+  if (v.k === 'mech') { mechDraw(g, v, visBeatAt(v, VS.sent), lt); return; }
+  if (v.k === 'organ') { organDraw(g, v, visBeatAt(v, VS.sent), lt); return; }
   g.clear(COL.bg);
   const col = SUBJ[TOP[VS.tid].subj].color;
   for (let i = 0; i < 28; i++) { const x = (rnd(i, 81) * 160 + t * (2 + rnd(i, 82) * 5)) % 160, y = rnd(i, 83) * 160; g.p(x, y, i % 6 ? COL.frame : col); }
@@ -2865,7 +2867,7 @@ const STOPW = new Set('entonces también ejemplo cuando porque después primero 
 function sceneText(v) {
   const c = v.k === 'vs' ? vCmp(v) : null;
   return [v.t, v.h, v.s, v.u, v.q, v.d, v.text, v.unit, ...(v.items || []), ...(v.steps || []), ...(v.opts || []), ...(c ? [c.a, c.b, ...c.rows.flat()] : []),
-    ...(v.nodes || []).map((n) => n.l), ...(v.bands || []).map((b) => b[1]), ...(v.k === 'mech' ? mechBlocks(v).map((b) => b.by) : []), ...(v.then ? [sceneText(v.then)] : [])].filter(Boolean).join(' ');
+    ...(v.nodes || []).map((n) => n.l), ...(v.bands || []).map((b) => b[1]), ...(v.k === 'mech' ? mechBlocks(v).map((b) => b.by) : []), ...(v.k === 'organ' ? organTexts(v) : []), ...(v.then ? [sceneText(v.then)] : [])].filter(Boolean).join(' ');
 }
 function keyTerms(sent, v) {
   const onScreen = new Set(sceneText(v).split(/[\s,;:()/·–-]+/).map(norm).filter((w) => w.length >= 4));
@@ -2915,7 +2917,7 @@ function vStage(x, v) {
   sl.innerHTML = vSlideHTML(v === x.sc.v ? x : { ...x, sc: { ...x.sc, v } });
   $('#vscreen').dataset.k = v.k;
   const st = v.k === 'anim' ? C.anims[v.id].steps[v.step] : null;
-  $('#vlabels').innerHTML = st ? (st.labels || []).map(([lx, ly, txt]) => `<span style="left:${(lx / 160) * 100}%;top:${(ly / 160) * 100}%">${esc(txt)}</span>`).join('') : v.k === 'mech' ? mechLabelsHTML(v) : '';
+  $('#vlabels').innerHTML = st ? (st.labels || []).map(([lx, ly, txt]) => `<span style="left:${(lx / 160) * 100}%;top:${(ly / 160) * 100}%">${esc(txt)}</span>`).join('') : v.k === 'mech' ? mechLabelsHTML(v) : v.k === 'organ' ? organLabelsHTML(v) : '';
 }
 // Predict ya respondido: el escenario pasa al visual "then" mientras se narra la explicación
 function vThen() {
@@ -2924,13 +2926,14 @@ function vThen() {
   VS.thenOn = true; VS.thenAt = 0; VS.t0 = VS.t;
   vStage(x, x.sc.v.then); vSync();
 }
-// Dibujo sincronizado con la narración: el beat es la frase que suena (VS.sent)
+// Dibujo sincronizado con la narración: el beat sale de la frase que suena (VS.sent), con at si el visual lo trae
 function vSync() {
   if (!VS) return;
-  const v = vView();
-  if (v.k === 'mech') mechSync($('#vlabels'), v, VS.sent);
-  else if (v.k === 'range') rangeSync($('#vslide .vs-range'), v, VS.sent);
-  if (v.k === 'mech' || v.k === 'anim') vDraw(VS.t);
+  const v = vView(), beat = visBeatAt(v, VS.sent);
+  if (v.k === 'mech') mechSync($('#vlabels'), v, beat);
+  else if (v.k === 'range') rangeSync($('#vslide .vs-range'), v, beat);
+  else if (v.k === 'organ') organSync($('#vlabels'), v, beat, () => { if (VS && vView() === v) vSync(); }); // al cargar el sprite, se vuelve a sincronizar
+  if (v.k === 'mech' || v.k === 'anim' || v.k === 'organ') vDraw(VS.t);
 }
 function vReveal() {
   if (!VS) return;
@@ -3124,6 +3127,8 @@ function mountVideo(el, tid) {
   <section class="panel tight"><h2>Capítulos</h2><ol class="vchaps" id="vchaps">${chs.map((c, ci) => `<li><button data-act="vch" data-i="${ci}"><span>${ci + 1}. ${esc(c.ch)}</span><span class="small muted">${mmss(chSecs[ci])}</span></button></li>`).join('')}</ol>
   <p class="small muted">${VOICE[tid] ? 'La narración está grabada: sube el volumen. Con “Voz” apagada, el video avanza solo con subtítulos.' : TTS.ok ? 'La voz es la de tu teléfono. ¿No se escucha? Sube el volumen o apaga “Voz” y sigue con subtítulos.' : 'Este navegador no tiene voz: el video avanza con subtítulos.'} ${VQUEUE.length ? `Maratón: quedan ${VQUEUE.length} video(s) después de este.` : ''}</p></section>`;
   VS.g = Pix(el.querySelector('canvas').getContext('2d'));
+  // Sprites de órganos 3D: se precargan al abrir el video, solo los de los temas que usan sus escenas
+  for (const x of flat) for (const w of [x.sc.v, x.sc.v.then]) if (w && w.k === 'organ') organLoad(w.c3);
   recAudio(tid);
   const restart = () => { if (VS.playing) { hush(); clearLater(); if (VS.phase === 'wait') vQuizWait(); else vStep(); } };
   ACT.vplay = () => (VS.playing ? vPause() : vPlay());

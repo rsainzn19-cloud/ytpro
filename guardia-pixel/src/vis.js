@@ -94,7 +94,15 @@ function splitSay(s) {
 const visList = (b) => (Array.isArray(b) ? b : [b]);
 const mechBlocks = (v) => (v.block ? (Array.isArray(v.block) ? v.block : [v.block]) : []);
 // Número de pasos que se pueden mostrar: un beat por grupo de nodos y uno por cada bloqueo
-const visBeats = (v) => (v.k === 'mech' ? v.beats.length + mechBlocks(v).length : v.k === 'range' ? v.stops.length : 1);
+const visBeats = (v) => (v.k === 'mech' ? v.beats.length + mechBlocks(v).length : v.k === 'range' ? v.stops.length : v.k === 'organ' ? organIds(v).length + 1 : 1);
+// Beat que corresponde a la frase n de la narración. Sin at, el beat k empieza en la frase k (como siempre); con
+// at: [i0, i1, …] (uno por beat, at[0] = 0, creciente), el beat k empieza en la frase at[k] y dura hasta la siguiente.
+function visBeatAt(v, n) {
+  if (!v || !Array.isArray(v.at) || !v.at.length) return n;
+  let b = 0;
+  for (let k = 1; k < v.at.length; k++) if (n >= v.at[k]) b = k;
+  return b;
+}
 const MECH_X = { 1: [80], 2: [45, 115], 3: [27, 80, 133] }, MECH_Y = { 1: [64], 2: [40, 94], 3: [24, 65, 106] };
 const MECH_H = 15; // medio lado de la caja de un nodo (30×30 en un lienzo de 160; 26×26 si hay 3 filas)
 const MECH_LAY = new WeakMap();
@@ -329,6 +337,219 @@ function rangeSync(root, v, beat, instant) {
 }
 const rangeNote = (v, beat) => { const i = clamp(beat, 0, v.stops.length - 1), x = v.stops[i]; return `${i + 1} de ${v.stops.length} · ${rangeFmt(v, x)}${v.unit ? ' ' + v.unit : ''}: ${v.bands[rangeBand(v, x)][1]}`; };
 
+// ───── Órgano 3D en pixel art (organ): sprite pre-renderizado por tools/organs3d/sprites.mjs (models3d/spr/<tema>.png),
+// una vuelta completa en N cuadros; la fila "mapa de ids" dice qué estructura pintada hay en cada píxel. Beat 0: el órgano
+// pintado gira; beat i: gira al cuadro donde más se ve ids[i-1], se queda meciéndose y esa estructura se contornea en dorado.
+// Si falta el sprite (o no se puede leer), se muestra la leyenda en su lugar: nunca truena.
+// Datos: en la app, C (cond3d, organs3d, spr, o3urls); en el build, VIS_DATA (lo llena build.mjs para validar).
+const VIS_DATA = { cond3d: null, organs3d: null, spr: null, o3urls: null };
+const visData = () => (typeof C !== 'undefined' && C && C.cond3d ? C : VIS_DATA);
+const ORG_COL = { 2: '#ff9f1c', 1: '#e5484d' };
+// Colores del mapa de ids: los mismos de tools/organs3d/sprites.mjs (IDC), en el mismo orden. Se decodifican al más cercano.
+const ORG_IDC = [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0], [255, 0, 255], [0, 255, 255], [255, 255, 255], [255, 128, 0], [128, 0, 255], [0, 255, 128], [255, 0, 128], [128, 255, 0], [0, 128, 255], [128, 128, 255], [255, 128, 128], [128, 255, 128]];
+const ORG_TURN = 5; // segundos por vuelta en el beat 0
+const ORG_RES = new WeakMap();
+// Escala, etapa, hallazgos (como o3find del visor) e ids que se narran (por omisión: causa y luego afectados, en el orden de find)
+function organRes(v) {
+  if (ORG_RES.has(v)) return ORG_RES.get(v);
+  const X = visData(), D = X.cond3d && X.cond3d[v.c3], si = v.scale || 0, gi = v.stage || 0, sc = D && D.scales && D.scales[si];
+  if (!sc) return null;
+  const st = D.stages && D.stages[gi], find = { ...sc.find, ...((st && st.find && st.find[sc.organ]) || {}) }, M = (X.organs3d || {})[sc.organ] || { st: {} };
+  const keys = Object.keys(find);
+  const ids = Array.isArray(v.ids) ? v.ids : [...keys.filter((id) => find[id][0] === 2), ...keys.filter((id) => find[id][0] === 1)];
+  const r = { D, sc, si, gi, find, ids, M, organ: sc.organ, col: (id) => (find[id] && ORG_COL[find[id][0]]) || (M.st[id] || [])[1] || '#A0A4C0' };
+  ORG_RES.set(v, r);
+  return r;
+}
+const organIds = (v) => { const r = organRes(v); return r ? r.ids : Array.isArray(v.ids) ? v.ids : []; };
+// Lo que se dice de la estructura del beat i (1..n): etiqueta (la propia de ls o la de cond3d), explicación y "causa"/"afectado"
+function organItem(v, i) {
+  const r = organRes(v); if (!r || i < 1 || i > r.ids.length) return null;
+  const id = r.ids[i - 1], f = r.find[id] || [0, id, ''], own = Array.isArray(v.ls) && v.ls[i - 1];
+  return { id, l: own || f[1], x: own ? '' : f[2], tag: own ? '' : f[0] === 2 ? 'causa' : f[0] === 1 ? 'afectado' : '', col: r.col(id) };
+}
+// Sprites por tema: se cargan una sola vez, cuando una escena (o el inicio del video) los pide
+const ORG_SPR = {};
+function organLoad(tid, cb) {
+  const X = visData(), m = X.spr && X.spr[tid];
+  if (!m || typeof Image === 'undefined') return null;
+  let L = ORG_SPR[tid];
+  if (!L) {
+    L = ORG_SPR[tid] = { st: 'loading', cbs: [], rows: {} };
+    const img = new Image(), done = (ok) => { L.st = ok ? 'ok' : 'fail'; if (ok) L.img = img; const cbs = L.cbs; L.cbs = []; cbs.forEach((f) => { try { f(); } catch (e) { /* la escena ya cambió */ } }); };
+    img.onload = () => done(true); img.onerror = () => done(false);
+    const asset = X.o3urls && X.o3urls['spr:' + tid];
+    if (asset) img.crossOrigin = 'anonymous'; // otro origen: sin CORS el lienzo quedaría contaminado (y saldría la leyenda)
+    img.src = asset || (m.f ? `models3d/spr/${m.f}` : `models3d/spr/${tid}.png?v=${encodeURIComponent(m.v || '')}`); // m.f ya lleva el hash del contenido
+  }
+  if (cb && L.st === 'loading') { L.cbs = L.cbs.filter((f) => f.vis !== cb.vis || !cb.vis); L.cbs.push(cb); }
+  return L;
+}
+// Fila del sprite de este visual ya decodificada (colores, mapa de ids, mejor cuadro de cada id); 'loading', o null si no hay
+function organRow(v) {
+  const r = organRes(v), X = visData(), m = r && X.spr && X.spr[v.c3];
+  const mr = m && m.rows.find((x) => x.sc === r.si && x.stg === r.gi);
+  if (!mr) return null;
+  const L = organLoad(v.c3);
+  if (!L || L.st !== 'ok') return L && L.st === 'loading' ? 'loading' : null;
+  if (L.rows[mr.r] !== undefined) return L.rows[mr.r];
+  let R = null;
+  try {
+    const S = m.s, N = m.n, W = S * N, cv = document.createElement('canvas');
+    cv.width = W; cv.height = 2 * S;
+    const cx = cv.getContext('2d', { willReadFrequently: true });
+    cx.drawImage(L.img, 0, mr.r * 2 * S, W, 2 * S, 0, 0, W, 2 * S);
+    const col = cx.getImageData(0, 0, W, S).data, e = cx.getImageData(0, S, W, S).data, nid = mr.ids.length;
+    const idm = new Uint8Array(W * S), cnt = mr.ids.map(() => new Array(N).fill(0));
+    for (let p = 0; p < W * S; p++) {
+      const k = p * 4;
+      if (e[k + 3] < 128) continue;
+      let bj = -1, bd = 3 * 70 * 70;
+      for (let j = 0; j < nid; j++) { const c = ORG_IDC[j], d = (c[0] - e[k]) ** 2 + (c[1] - e[k + 1]) ** 2 + (c[2] - e[k + 2]) ** 2; if (d < bd) { bd = d; bj = j; } }
+      if (bj >= 0) { idm[p] = bj + 1; cnt[bj][Math.floor((p % W) / S)]++; }
+    }
+    // Mejor cuadro: el de más píxeles (a igualdad, el más cercano a la vista inicial)
+    const best = cnt.map((c) => { let b = 0; c.forEach((n, f) => { if (n > c[b] || (n === c[b] && Math.min(f, N - f) < Math.min(b, N - b))) b = f; }); return c[b] ? b : -1; });
+    R = { S, N, W, col, idm, ids: mr.ids, best, fc: new Map(), ol: new Map() };
+  } catch (e) { R = null; } // lienzo contaminado o imagen rota: leyenda
+  L.rows[mr.r] = R;
+  return R;
+}
+const organJ = (R, id) => (R ? R.ids.indexOf(id) : -1);
+// Cuadro f como lienzo; con una estructura elegida, lo demás se oscurece para que ella resalte
+function organFrame(R, f, j) {
+  const k = f + ':' + j;
+  if (R.fc.has(k)) return R.fc.get(k);
+  const cv = document.createElement('canvas'); cv.width = cv.height = R.S;
+  const cx = cv.getContext('2d'), im = cx.createImageData(R.S, R.S), d = im.data;
+  for (let y = 0; y < R.S; y++) for (let x = 0; x < R.S; x++) {
+    const p = y * R.W + f * R.S + x, q = (y * R.S + x) * 4;
+    if (R.col[p * 4 + 3] < 128) continue;
+    const dim = j >= 0 && R.idm[p] !== j + 1;
+    d[q] = dim ? R.col[p * 4] * 0.42 + 6 : R.col[p * 4]; d[q + 1] = dim ? R.col[p * 4 + 1] * 0.42 + 8 : R.col[p * 4 + 1]; d[q + 2] = dim ? R.col[p * 4 + 2] * 0.42 + 25 : R.col[p * 4 + 2]; d[q + 3] = 255;
+  }
+  cx.putImageData(im, 0, 0);
+  if (R.fc.size > 48) R.fc.delete(R.fc.keys().next().value);
+  R.fc.set(k, cv);
+  return cv;
+}
+// Contorno de la estructura j en el cuadro f: anillo 1 (oscuro, la separa) y anillo 2 (dorado), siempre por fuera
+function organRing(R, f, j) {
+  const k = f + ':' + j;
+  if (R.ol.has(k)) return R.ol.get(k);
+  const S = R.S, at = (x, y) => (x >= 0 && y >= 0 && x < S && y < S ? R.idm[y * R.W + f * S + x] === j + 1 : false);
+  // Cada anillo queda en su propio lienzo (se dibuja con un solo drawImage por cuadro, no píxel por píxel)
+  const mk = () => { const cv = document.createElement('canvas'); cv.width = cv.height = S; const cx = cv.getContext('2d'); return { cv, cx, im: cx.createImageData(S, S) }; };
+  const A = mk(), Bq = mk(), put = (o, x, y, c) => { const q = (y * S + x) * 4; o.im.data[q] = c[0]; o.im.data[q + 1] = c[1]; o.im.data[q + 2] = c[2]; o.im.data[q + 3] = 255; };
+  const r1 = new Uint8Array(S * S);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (!at(x, y) && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1) || at(x - 1, y - 1) || at(x + 1, y + 1) || at(x - 1, y + 1) || at(x + 1, y - 1))) { r1[y * S + x] = 1; put(A, x, y, [5, 6, 26]); }
+  const in1 = (x, y) => x >= 0 && y >= 0 && x < S && y < S && r1[y * S + x];
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (!r1[y * S + x] && !at(x, y) && (in1(x - 1, y) || in1(x + 1, y) || in1(x, y - 1) || in1(x, y + 1))) put(Bq, x, y, [242, 193, 78]);
+  A.cx.putImageData(A.im, 0, 0); Bq.cx.putImageData(Bq.im, 0, 0);
+  const o = { a: A.cv, b: Bq.cv };
+  if (R.ol.size > 24) R.ol.delete(R.ol.keys().next().value);
+  R.ol.set(k, o);
+  return o;
+}
+// Dónde se dibuja el sprite: centrado en los 131 px de arriba, 1:1 (o reducido si mide más de 128)
+const organBox = (S) => { const k = Math.min(1, 128 / S), w = S * k; return { k, x: Math.round((160 - w) / 2), y: Math.max(0, Math.round((131 - w) / 2)) }; };
+const ORG_T = new WeakMap();
+// Cuadro que se muestra: gira en el beat 0; en el beat i va (con suavidad, por el camino corto) al mejor cuadro y se mece
+function organPos(v, R, beat, t) {
+  const still = typeof reduce !== 'undefined' && reduce, it = organItem(v, beat), j = it ? organJ(R, it.id) : -1, best = j >= 0 ? R.best[j] : -1;
+  if (still) return beat > 0 && best >= 0 ? best : 0;
+  let st = ORG_T.get(v);
+  if (!st || st.b !== beat || t < st.tb) { const p0 = st && t >= st.tb ? st.pos : 0; st = { b: beat, tb: t, p0, pos: p0 }; ORG_T.set(v, st); }
+  const N = R.N, dt = t - st.tb;
+  let p;
+  if (best < 0) p = st.p0 + (beat === 0 ? (dt * N) / ORG_TURN : 0);
+  else {
+    const from = ((st.p0 % N) + N) % N, d = ((((best - from) % N) + N + N / 2) % N) - N / 2, u = clamp(dt / 0.9, 0, 1);
+    p = u < 1 ? st.p0 + d * u * u * (3 - 2 * u) : best + Math.round(Math.sin(((dt - 0.9) * Math.PI * 2) / 3.2) * 0.8);
+  }
+  st.pos = p;
+  return ((Math.round(p) % N) + N) % N;
+}
+function organDraw(g, v, beat, t) {
+  try {
+    beat = Math.min(beat, organIds(v).length); // más frases que beats: se queda en el último
+    g.clear(COL.bg);
+    for (let y = 4; y < 131; y += 8) for (let x = 4; x < 160; x += 8) g.p(x, y, '#161C4A');
+    const R = organRow(v);
+    if (!R || R === 'loading' || !g.ctx) return;
+    const f = organPos(v, R, beat, t), it = organItem(v, beat), j0 = it ? organJ(R, it.id) : -1, B = organBox(R.S), cx = g.ctx;
+    const j = j0 >= 0 && R.best[j0] >= 0 ? j0 : -1; // una estructura que no se ve en ningún cuadro no oscurece lo demás
+    cx.imageSmoothingEnabled = false;
+    cx.drawImage(organFrame(R, f, j), B.x, B.y, R.S * B.k, R.S * B.k);
+    if (j < 0) return;
+    const o = organRing(R, f, j), still = typeof reduce !== 'undefined' && reduce, on = still || Math.floor(t * 2.5) % 3 !== 2;
+    cx.drawImage(o.a, B.x, B.y, R.S * B.k, R.S * B.k);
+    if (on) cx.drawImage(o.b, B.x, B.y, R.S * B.k, R.S * B.k);
+  } catch (e) { /* nunca truena: queda la leyenda */ }
+}
+// Etiqueta (DOM) y leyenda de respaldo, en la capa de etiquetas
+function organLabelsHTML(v) {
+  const r = organRes(v);
+  const leg = r ? r.ids.map((id, k) => { const it = organItem(v, k + 1); return `<span class="oli" data-k="${k + 1}"><i style="background:${esc(it.col)}"></i>${esc(it.l)}</span>`; }).join('') : '';
+  return `<span class="ol" hidden></span><div class="olg" hidden>${leg}</div>`;
+}
+const organHTML = (v) => `<div class="vs-mech vs-org"><span class="mt">${esc(v.t)}</span><span class="osub" hidden></span></div>`;
+// Pone la etiqueta cerca de la estructura sin taparla ni salirse del escenario: prueba lugares alrededor y gana el que no la tapa
+function organPlace(layer, el, v, R, beat) {
+  const it = organItem(v, beat), j = it ? organJ(R, it.id) : -1, best = j >= 0 ? R.best[j] : -1;
+  if (best < 0) { el.hidden = true; return; }
+  const B = organBox(R.S), W = layer.clientWidth || 0;
+  if (!W) return;
+  const u = 160 / W, lw = el.offsetWidth * u, lh = el.offsetHeight * u, pts = [];
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const f of [best - 1, best, best + 1].map((f) => (f + R.N) % R.N)) for (let y = 0; y < R.S; y++) for (let x = 0; x < R.S; x++) if (R.idm[y * R.W + f * R.S + x] === j + 1) {
+    const X = B.x + x * B.k, Y = B.y + y * B.k; pts.push(X, Y);
+    x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y);
+  }
+  const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2, gap = 4, c = [];
+  for (const [ax, ay] of [[cxm - lw / 2, y0 - gap - lh], [cxm - lw / 2, y1 + gap], [x1 + gap, cym - lh / 2], [x0 - gap - lw, cym - lh / 2], [x1 + gap, y0 - gap - lh], [x0 - gap - lw, y0 - gap - lh], [x1 + gap, y1 + gap], [x0 - gap - lw, y1 + gap]]) {
+    const x = clamp(ax, 1, 159 - lw), y = clamp(ay, 1, 130 - lh);
+    let hit = 0;
+    for (let q = 0; q < pts.length; q += 2) if (pts[q] >= x - 2 && pts[q] <= x + lw + 2 && pts[q + 1] >= y - 2 && pts[q + 1] <= y + lh + 2) hit++;
+    c.push([hit * 100 + Math.hypot(x + lw / 2 - cxm, y + lh / 2 - cym), x, y]);
+  }
+  c.sort((a, b) => a[0] - b[0]);
+  el.style.left = (c[0][1] / 160) * 100 + '%'; el.style.top = (c[0][2] / 160) * 100 + '%';
+  el.dataset.hit = Math.floor(c[0][0] / 100);
+}
+// Etiqueta, franja del título y leyenda de un beat. ready: se llama cuando el sprite termina de cargar (o falla)
+function organSync(layer, v, beat, ready) {
+  try {
+    if (!layer) return;
+    beat = Math.min(beat, organIds(v).length);
+    const r = organRes(v), it = organItem(v, beat);
+    if (ready) ready.vis = v;
+    organLoad(v.c3, ready);
+    const R = organRow(v), ok = !!R && R !== 'loading', el = layer.querySelector('.ol'), leg = layer.querySelector('.olg');
+    const band = layer.parentNode && layer.parentNode.querySelector('.vs-org');
+    if (band) {
+      const sub = band.querySelector('.osub');
+      sub.hidden = !it;
+      if (it) sub.innerHTML = `<i style="background:${esc(it.col)}"></i><b>${esc(it.l)}</b>${it.tag ? ` <em class="tg${it.tag === 'causa' ? 2 : 1}">${it.tag}</em>` : ''}`;
+    }
+    if (leg) {
+      leg.hidden = ok || !r || !r.ids.length;
+      leg.querySelectorAll('.oli').forEach((s) => s.classList.toggle('cur', +s.dataset.k === beat));
+    }
+    if (el) {
+      el.hidden = !ok || !it;
+      if (ok && it) { el.innerHTML = `<i style="background:${esc(it.col)}"></i>${esc(it.l)}`; organPlace(layer, el, v, R, beat); }
+    }
+  } catch (e) { /* bastan la leyenda y el título */ }
+}
+// Texto de "Desde cero" (sin voz): k de n · etiqueta: explicación de cond3d
+function organNote(v, beat) {
+  const n = visBeats(v), it = organItem(v, beat);
+  return `${Math.min(beat, n - 1) + 1} de ${n} · ` + (it ? `${it.l}${it.x ? ': ' + it.x : ''}` : v.t);
+}
+// Textos en pantalla (para los conceptos de la franja)
+const organTexts = (v) => organIds(v).map((_, k) => (organItem(v, k + 1) || {}).l);
+
 // ───── Validación (la usa build.mjs). nSent = frases de la narración (null fuera del video). Devuelve { errs, warns }.
 function visCheck(v, nSent) {
   const errs = [], warns = [], E = (s) => errs.push(s);
@@ -393,11 +614,42 @@ function visCheck(v, nSent) {
     const stops = Array.isArray(v.stops) ? v.stops : [];
     if (!stops.length || stops.length > 8) E('range: de 1 a 8 stops');
     stops.forEach((x, i) => { if (!(typeof x === 'number' && x >= v.min && x <= v.max)) E(`range stop ${i + 1}: número entre min y max`); });
-  } else E(`visual ${v.k}: solo mech o range`);
-  if (nSent != null && !errs.length) {
+  } else if (v.k === 'organ') {
+    // c3 lo pone el build (el tema dueño) si el visual no lo dice; aquí ya viene
+    const X = visData(), D = X.cond3d && X.cond3d[v.c3];
+    if (!v.c3 || typeof v.c3 !== 'string') E('organ: falta c3 (tema con cond3d)');
+    else if (!D) E(`organ: el tema ${v.c3} no tiene cond3d (órgano 3D)`);
+    if (v.scale != null && !(Number.isInteger(v.scale) && v.scale >= 0)) E('organ: scale es un entero desde 0');
+    if (v.stage != null && !(Number.isInteger(v.stage) && v.stage >= 0)) E('organ: stage es un entero desde 0');
+    if (D && !errs.length) {
+      if (!D.scales[v.scale || 0]) E(`organ: ${v.c3} tiene ${D.scales.length} escala(s); scale va de 0 a ${D.scales.length - 1}`);
+      const ns = D.stages ? D.stages.length : 0;
+      if ((v.stage || 0) > 0 && (v.stage || 0) >= ns) E(`organ: ${v.c3} tiene ${ns} etapa(s); stage va de 0 a ${Math.max(0, ns - 1)}`);
+    }
+    if (v.ids != null && !(Array.isArray(v.ids) && v.ids.length >= 1 && v.ids.length <= 8)) E('organ: ids es una lista de 1 a 8 estructuras');
+    if (!errs.length) {
+      const r = organRes(v);
+      if (r) {
+        if (Array.isArray(v.ids)) v.ids.forEach((id, i) => { if (!r.find[id]) E(`organ ids[${i}]: ${id} no está pintada en ${v.c3} escala ${r.si} etapa ${r.gi} (pintadas: ${Object.keys(r.find).join(', ')})`); });
+        else if (!r.ids.length) E(`organ: ${v.c3} escala ${r.si} etapa ${r.gi} no tiene causa ni afectados; escribe ids`);
+      }
+    }
+    if (v.ls != null) {
+      if (!Array.isArray(v.ls) || v.ls.length !== organIds(v).length) E('organ: ls lleva una etiqueta (o null) por cada id');
+      else v.ls.forEach((l, i) => { if (l != null && (typeof l !== 'string' || !l || l.length > 32)) E(`organ ls[${i}]: texto de 1 a 32 caracteres o null`); });
+    }
+  } else E(`visual ${v.k}: solo mech, range u organ`);
+  if (v.at != null && !errs.length) {
+    const need = visBeats(v), at = v.at;
+    if (!Array.isArray(at) || at.length !== need) E(`${v.k} "${v.t}": at lleva un número por beat (${need})`);
+    else if (at[0] !== 0) E(`${v.k} "${v.t}": at[0] es 0`);
+    else if (at.some((x, i) => !Number.isInteger(x) || (i && x <= at[i - 1]))) E(`${v.k} "${v.t}": at son enteros que siempre crecen`);
+    else if (nSent != null && at[at.length - 1] >= nSent) E(`${v.k} "${v.t}": at[${at.length - 1}] = ${at[at.length - 1]}, pero la narración tiene ${nSent} frases (de 0 a ${nSent - 1})`);
+    if (nSent == null && !errs.length) warns.push(`${v.k} "${v.t}": at no se usa en Desde cero (no hay narración)`);
+  } else if (nSent != null && !errs.length) {
     const need = visBeats(v);
-    if (need > nSent) errs.push(`${v.k} "${v.t}": ${need} beats y solo ${nSent} frases en la narración (una frase por beat${v.k === 'mech' && mechBlocks(v).length ? ', más una por bloqueo' : ''})`);
-    else if (need < nSent - 1) warns.push(`${v.k} "${v.t}": ${nSent} frases y ${need} beats; las últimas frases muestran el dibujo completo`);
+    if (need > nSent) errs.push(`${v.k} "${v.t}": ${need} beats y solo ${nSent} frases en la narración (una frase por beat${v.k === 'mech' && mechBlocks(v).length ? ', más una por bloqueo' : ''}); usa menos beats`);
+    else if (need < nSent - 1) warns.push(`${v.k} "${v.t}": ${nSent} frases y ${need} beats; las últimas frases muestran el dibujo completo (con at puedes repartir los beats)`);
   }
   return { errs, warns };
 }
@@ -407,16 +659,18 @@ function visStep(box, v) {
   if (!box) return;
   const n = visBeats(v);
   let beat = 0, timer = null;
-  box.innerHTML = `<div class="fvis">${v.k === 'mech'
-    ? `<div class="fvstage"><canvas width="160" height="160" aria-hidden="true"></canvas><div class="vlabels">${mechLabelsHTML(v)}</div><div class="vslide">${mechHTML(v)}</div></div>`
+  const org = v.k === 'organ';
+  box.innerHTML = `<div class="fvis">${v.k === 'mech' || org
+    ? `<div class="fvstage${org ? ' fvo' : ''}"><canvas width="160" height="160" aria-hidden="true"></canvas><div class="vlabels">${org ? organLabelsHTML(v) : mechLabelsHTML(v)}</div><div class="vslide">${org ? organHTML(v) : mechHTML(v)}</div></div>`
     : `<div class="fvstage fvr"><div class="vslide">${rangeHTML(v)}</div></div>`}
     <p class="fvcap" aria-live="polite"></p>
     <div class="row fvctl"><button class="btn small gold-btn" data-act="fvplay">▶ Ver</button><button class="btn small" data-act="fvstep">Paso ›</button><button class="btn small ghost" data-act="fvreset" aria-label="Desde el principio">↺</button></div></div>`;
   const cv = box.querySelector('canvas'), g = cv ? Pix(cv.getContext('2d')) : null, t0 = performance.now();
-  const draw = (ts) => { if (g) mechDraw(g, v, beat, ((ts == null ? performance.now() : ts) - t0) / 1000); };
+  const draw = (ts) => { if (g) (org ? organDraw : mechDraw)(g, v, beat, ((ts == null ? performance.now() : ts) - t0) / 1000); };
+  const ready = () => { if (box.isConnected) sync(); };
   const sync = () => {
-    if (v.k === 'mech') mechSync(box.querySelector('.vlabels'), v, beat); else rangeSync(box.querySelector('.vs-range'), v, beat);
-    box.querySelector('.fvcap').textContent = v.k === 'mech' ? mechNote(v, beat) : rangeNote(v, beat);
+    if (v.k === 'mech') mechSync(box.querySelector('.vlabels'), v, beat); else if (org) organSync(box.querySelector('.vlabels'), v, beat, ready); else rangeSync(box.querySelector('.vs-range'), v, beat);
+    box.querySelector('.fvcap').textContent = v.k === 'mech' ? mechNote(v, beat) : org ? organNote(v, beat) : rangeNote(v, beat);
     const st = box.querySelector('[data-act=fvstep]'); if (st) st.disabled = beat >= n - 1;
     draw();
   };
