@@ -56,6 +56,9 @@ try {
 
 // ───── Validación
 const errs = [], warns = [];
+// Visuales desde datos (mech, range): src/vis.js valida sus propios datos y da el corte de frases del reproductor
+const visSrc = read('vis.js');
+const VIS = new Function('clamp', read('scenes.js') + '\n' + visSrc + '\nreturn { VIS_ICONS, visCheck, splitSay };')((v, a, b) => Math.max(a, Math.min(b, v)));
 const topics = new Map(C.topics.map((t) => [t.id, t]));
 const SUBJ_IDS = new Set(C.subjects.map((s) => s.id));
 const seen = new Set();
@@ -123,7 +126,8 @@ for (const [tid, D] of Object.entries(C.facil)) {
   if (!topics.has(tid)) errs.push(`desde cero: tema ${tid} no existe`);
   (D.steps || []).forEach((st, i) => {
     if (!st.h || !st.html) errs.push(`desde cero ${tid} paso ${i + 1}: falta título o texto`);
-    if (st.vis && !FVIS.includes(st.vis)) errs.push(`desde cero ${tid} paso ${i + 1}: visual ${st.vis} no existe`);
+    if (st.vis && typeof st.vis === 'object') { const r = VIS.visCheck(st.vis, null); r.errs.forEach((e) => errs.push(`desde cero ${tid} paso ${i + 1}: ${e}`)); r.warns.forEach((e) => warns.push(`desde cero ${tid} paso ${i + 1}: ${e}`)); }
+    else if (st.vis && !FVIS.includes(st.vis)) errs.push(`desde cero ${tid} paso ${i + 1}: visual ${st.vis} no existe`);
     if (st.check && !(st.check.a >= 0 && st.check.a < st.check.opts.length && st.check.why)) errs.push(`desde cero ${tid} paso ${i + 1}: pregunta mal definida`);
   });
 }
@@ -211,7 +215,10 @@ for (const [id, a] of Object.entries(C.anims)) {
 }
 
 // Videos: capítulos → escenas con visual (v) y narración (say) escrita para leerse en voz alta
-const VK = { title: ['t'], list: ['t', 'items'], big: ['t'], vs: [], flow: ['t', 'steps'], anim: ['id'], case: ['text'], quiz: ['q', 'opts'], mnemo: ['t', 'd'], tip: ['kind', 't'] };
+const VK = { title: ['t'], list: ['t', 'items'], big: ['t'], vs: [], flow: ['t', 'steps'], anim: ['id'], case: ['text'], quiz: ['q', 'opts'], mnemo: ['t', 'd'], tip: ['kind', 't'], mech: ['t', 'nodes', 'beats'], range: ['t', 'bands', 'stops'], predict: ['q', 'opts'] };
+// Lo que puede mostrarse en pantalla después de responder un predict (then): visuales sin pregunta
+const THEN_K = ['mech', 'range', 'anim', 'big', 'list', 'flow', 'tip', 'mnemo'];
+const visErr = (here, v, txt) => { const r = VIS.visCheck(v, txt == null ? null : VIS.splitSay(txt).length); r.errs.forEach((e) => errs.push(`${here}: ${e}`)); r.warns.forEach((e) => warns.push(`${here}: ${e}`)); };
 const SYM = /[<>≥≤↑↓→←×±=%\/&*#@_~^|]|\[|\]/;
 const vidWords = {};
 for (const [tid, L] of Object.entries(C.lessons)) {
@@ -231,7 +238,17 @@ for (const [tid, L] of Object.entries(C.lessons)) {
       if (v.k === 'vs') { if (v.cmp ? !C.compares[v.cmp] : !(v.a && v.b && Array.isArray(v.rows) && v.rows.length)) errs.push(`${here}: vs necesita cmp existente o a, b y rows`); }
       if (v.k === 'list' && !(Array.isArray(v.items) && v.items.length >= 1 && v.items.length <= 6)) errs.push(`${here}: list con 1 a 6 items`);
       if (v.k === 'flow' && !(Array.isArray(v.steps) && v.steps.length >= 2 && v.steps.length <= 6)) errs.push(`${here}: flow con 2 a 6 pasos`);
-      if (v.k === 'quiz') { if (!(Array.isArray(v.opts) && v.opts.length >= 2 && v.opts.length <= 4 && v.a >= 0 && v.a < v.opts.length)) errs.push(`${here}: quiz con 2–4 opciones y a válido`); if (!s.exp) errs.push(`${here}: quiz sin exp`); else if (SYM.test(s.exp)) errs.push(`${here}: exp con símbolos`); else w += s.exp.split(/\s+/).length; }
+      if (v.k === 'mech' || v.k === 'range') visErr(here, v, s.say);
+      if (v.k === 'predict' && v.then != null) {
+        const tv = v.then;
+        if (!tv || !THEN_K.includes(tv.k)) errs.push(`${here}: predict.then es un visual ${THEN_K.join(', ')}`);
+        else {
+          for (const f of VK[tv.k]) if (tv[f] == null || tv[f] === '') errs.push(`${here}: then ${tv.k} sin ${f}`);
+          if (tv.k === 'mech' || tv.k === 'range') visErr(here + ' (then)', tv, s.exp || '');
+          if (tv.k === 'anim') { const a = C.anims[tv.id]; if (!a || !(tv.step >= 0 && tv.step < a.steps.length)) errs.push(`${here}: then anim ${tv.id} paso ${tv.step} no existe`); }
+        }
+      }
+      if (v.k === 'quiz' || v.k === 'predict') { if (!(Array.isArray(v.opts) && v.opts.length >= 2 && v.opts.length <= 4 && v.a >= 0 && v.a < v.opts.length)) errs.push(`${here}: ${v.k} con 2–4 opciones y a válido`); if (!s.exp) errs.push(`${here}: ${v.k} sin exp`); else if (SYM.test(s.exp)) errs.push(`${here}: exp con símbolos`); else w += s.exp.split(/\s+/).length; }
       if (v.k === 'tip' && !['pearl', 'trap'].includes(v.kind)) errs.push(`${here}: tip.kind es pearl o trap`);
     });
   });
@@ -258,7 +275,7 @@ const json = JSON.stringify(C).replace(/</g, '\\u003c');
 const html = read('shell.html')
   .replace('/*CSS*/', () => read('style.css'))
   .replace('/*JSON*/', () => json)
-  .replace('/*APP*/', () => "(() => {\n'use strict';\n" + scenesSrc + '\n' + read('app.js') + '\n' + read('tutor.js') + '\n})();'); // tutor.js: Tutor IA, después de app.js
+  .replace('/*APP*/', () => "(() => {\n'use strict';\n" + scenesSrc + '\n' + visSrc + '\n' + read('app.js') + '\n' + read('tutor.js') + '\n})();'); // tutor.js: Tutor IA, después de app.js
 const out = OUT ? new URL('file://' + (OUT.startsWith('/') ? OUT : process.cwd() + '/' + OUT)) : new URL('./index.html', import.meta.url);
 writeFileSync(out, html);
 const vids = Object.values(vidWords), vmin = vids.reduce((a, w) => a + w / 150, 0);

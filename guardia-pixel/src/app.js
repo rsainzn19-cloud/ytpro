@@ -2338,6 +2338,7 @@ function facilRender(el, tid) {
     ${st.check ? `<div class="fccheck">${fcCheckHTML(st, a, ords[g.i])}</div>` : ''}
     <div class="row fcnav"><button class="btn small" data-act="fcgo" data-d="-1"${g.i ? '' : ' disabled'}>◀ Anterior</button><span class="small muted grow" style="text-align:center">${g.i + 1} de ${D.steps.length}</span>${last ? '<button class="btn small gold-btn" data-act="fcdone">Terminar ✓</button>' : '<button class="btn small gold-btn" data-act="fcgo" data-d="1">Siguiente ▶</button>'}</div></section>`;
   if (st.vis && FACIL_VIS[st.vis]) FACIL_VIS[st.vis](el.querySelector('.fvbox'));
+  else if (st.vis && typeof st.vis === 'object') visStep(el.querySelector('.fvbox'), st.vis); // mech o range escritos con datos (src/vis.js)
 }
 
 // ── Pestaña Taller del tema y vista con todo (Más → Taller)
@@ -2565,16 +2566,16 @@ function o3mount(host, tid) {
 function o3render(tid) {
   const g = O3G[tid], D = g.D, sc = D.scales[g.sc], M = O3[sc.organ];
   if (!g.open) {
-    g.host.innerHTML = `<section class="panel tight o3"><div class="row"><h2 class="grow">🫀 Míralo en 3D</h2><span class="small muted">${D.scales.map((x) => esc(O3[x.organ].name)).join(' · ')}</span></div>
+    g.host.innerHTML = `<section class="panel tight o3"><div class="row"><h2 class="grow">🫀 Míralo en 3D</h2><span class="small muted">${D.scales.map((x) => esc(x.name || O3[x.organ].name)).join(' · ')}</span></div>
       <p class="small muted"><b>${esc(D.title)}.</b> ${esc(D.sum)}</p>
       <button class="btn gold-btn" data-act="o3go">▶ Abrir el modelo 3D</button>
       <p class="small muted">Gíralo con el dedo y toca lo rojo. Descarga ~${Math.max(1, Math.round(D.scales.reduce((a, x) => a + (O3[x.organ].kb || 0), 0) / 1024)) || 2} MB la primera vez.</p></section>`;
     return;
   }
   g.host.innerHTML = `<section class="panel tight o3"><div class="row"><h2 class="grow">🫀 ${esc(D.title)}</h2></div>
-    ${D.scales.length > 1 ? `<div class="seg2" role="group" aria-label="Órgano">${D.scales.map((x, i) => `<button class="btn small${i === g.sc ? ' gold-btn' : ''}" data-act="o3sc" data-i="${i}">${esc(O3[x.organ].name)}</button>`).join('')}</div>` : ''}
+    ${D.scales.length > 1 ? `<div class="seg2" role="group" aria-label="Órgano">${D.scales.map((x, i) => `<button class="btn small${i === g.sc ? ' gold-btn' : ''}" data-act="o3sc" data-i="${i}">${esc(x.name || O3[x.organ].name)}</button>`).join('')}</div>` : ''}
     <div class="o3stgs"></div>
-    <div class="o3cv" role="img" aria-label="Modelo 3D: ${esc(M.name)}"><div class="o3msg">Cargando el modelo…</div></div>
+    <div class="o3cv" role="img" aria-label="Modelo 3D: ${esc(sc.name || M.name)}"><div class="o3msg">Cargando el modelo…</div></div>
     <div class="o3views"></div>
     <div class="o3card" aria-live="polite"></div>
     <div class="row"><button class="btn small gold-btn o3tourb" data-act="o3tour">▶ Recorrido narrado</button></div>
@@ -2761,34 +2762,57 @@ function vKeys(scs) {
   for (const { v } of scs) {
     let t = '';
     if (v.k === 'big') t = `${v.h ? v.h + ': ' : ''}${v.t}${v.u ? ' ' + v.u : ''}`;
-    else if (v.k === 'list' || v.k === 'flow' || v.k === 'mnemo') t = v.t;
+    else if (v.k === 'list' || v.k === 'flow' || v.k === 'mnemo' || v.k === 'mech' || v.k === 'range') t = v.t;
     else if (v.k === 'vs') { const c = vCmp(v); t = `${c.a} × ${c.b}`; }
     t = t.replace(/\s*[·:]\s*$/, '').trim();
     if (t && t.length <= 72 && !out.includes(t)) out.push(t);
   }
   return out.slice(0, 4);
 }
-const sayList = (items) => items.map((x) => speakable(x.replace(/ × /g, ' contra ')).replace(/[.\s]+$/, '')).join('. ') + '.';
+// Narración de un repaso: por cada idea en pantalla, la frase de la propia narración que mejor la dice (nunca el título
+// leído en voz alta). Un tema con voz grabada sigue sonando grabado: esas frases ya están en su audio.
+const sayItem = (x) => speakable(x.replace(/ × /g, ' contra ')).replace(/[.\s]+$/, '') + '.';
+function recapSay(tid, scs, items, lead) {
+  const pool = scs.filter((x) => !isAsk(x.v) && x.v.k !== 'case' && x.v.k !== 'title').flatMap((x) => sentences(x.say))
+    .filter((t) => { const n = t.split(/\s+/).length; return n >= 6 && n <= 26 && /[.!]$/.test(t) && !/^(Eso|Esto|Esta|Este|Ese|Esa|Así|Pero|Y|Pausa)\b/.test(t); });
+  const used = new Set(), out = [lead];
+  for (const it of items) {
+    const ws = new Set(it.split(/[\s,;:()/·×–-]+/).map(norm).filter((w) => w.length >= 4));
+    let best = null, bs = 0;
+    for (const t of pool) {
+      if (used.has(t)) continue;
+      const n = new Set(t.split(/[\s,;:.¿?¡!()]+/).map(norm).filter((w) => ws.has(w))).size;
+      if (n > bs || (n === bs && n && t.length < best.length)) { best = t; bs = n; }
+    }
+    if (best) { used.add(best); out.push(best); } else out.push(sayItem(it)); // ninguna frase la dice: se lee la idea, para que el repaso dure lo que tarda en leerse
+  }
+  const say = out.join(' '), old = lead + ' ' + items.map(sayItem).join(' ');
+  // Con voz grabada: si alguna frase de este repaso no está en la grabación, se narra como se grabó (las ideas leídas)
+  return VOICE[tid] && !sentences(say).every((t) => recSeg(tid, t)) && sentences(old).every((t) => recSeg(tid, t)) ? old : say;
+}
 const vFlat = (tid) => {
   const out = [], chs = C.lessons[tid].video;
   chs.forEach((ch, ci) => {
     ch.sc.forEach((sc, si) => out.push({ ci, si, sc, ch: ch.ch }));
     const it = vKeys(ch.sc);
-    if (ci < chs.length - 1 && it.length >= 2) out.push({ ci, si: ch.sc.length, ch: ch.ch, auto: 1, sc: { v: { k: 'recap', t: 'Repaso relámpago', items: it }, say: 'Repaso relámpago. ' + sayList(it) } });
+    if (ci < chs.length - 1 && it.length >= 2) out.push({ ci, si: ch.sc.length, ch: ch.ch, auto: 1, sc: { v: { k: 'recap', t: 'Repaso relámpago', items: it }, say: recapSay(tid, ch.sc, it, 'Repaso relámpago.') } });
   });
   const all = chs.flatMap((c) => c.sc), pearl = all.filter((x) => x.v.k === 'tip' && x.v.kind === 'pearl').pop(), mn = all.find((x) => x.v.k === 'mnemo');
   const f3 = [pearl && pearl.v.t.length <= 150 ? pearl.v.t : '', mn ? mn.v.t : '', ...vKeys(all.filter((x) => x.v.k === 'big'))].filter(Boolean);
   for (const x of vKeys(all)) if (f3.length < 3 && !f3.includes(x)) f3.push(x);
-  if (f3.length >= 2) out.push({ ci: chs.length - 1, si: 999, ch: 'Para recordar', auto: 1, sc: { v: { k: 'recap', t: '3 cosas para recordar', items: f3.slice(0, 3), fin: 1 }, say: 'Antes de irte, tres cosas para recordar. ' + sayList(f3.slice(0, 3)) } });
+  if (f3.length >= 2) out.push({ ci: chs.length - 1, si: 999, ch: 'Para recordar', auto: 1, sc: { v: { k: 'recap', t: '3 cosas para recordar', items: f3.slice(0, 3), fin: 1 }, say: recapSay(tid, all, f3.slice(0, 3), 'Antes de irte, tres cosas para recordar.') } });
   return out;
 };
-const sceneSecs = (sc) => estSecs(sc.say) + 0.7 + (sc.v.k === 'quiz' ? 6 + estSecs(sc.exp || '') : 0);
+// Escenas con pausa para responder (quiz) o para predecir antes de la explicación (predict)
+const isAsk = (v) => v.k === 'quiz' || v.k === 'predict';
+const askSecs = (v) => (v.k === 'predict' ? 8 : 6);
+const sceneSecs = (sc) => estSecs(sc.say) + 0.7 + (isAsk(sc.v) ? askSecs(sc.v) + estSecs(sc.exp || '') : 0);
 // Con grabación, la duración real de la escena; si falta alguna frase, la estimación por palabras
 function recSceneSecs(tid, sc) {
   if (!VOICE[tid]) return 0;
   let t = 0;
   for (const x of [...sentences(sc.say), ...(sc.exp ? sentences(sc.exp) : [])]) { const g = recSeg(tid, x); if (!g) return 0; t += g[1] - g[0]; }
-  return t + 0.7 + (sc.v.k === 'quiz' ? 6 : 0);
+  return t + 0.7 + (isAsk(sc.v) ? askSecs(sc.v) : 0);
 }
 const videoSecs = (tid) => (hasVideo(tid) ? vFlat(tid).reduce((a, x) => a + (recSceneSecs(tid, x.sc) || sceneSecs(x.sc)), 0) : 0);
 const vMin = (tid) => Math.max(1, Math.round(videoSecs(tid) / 60));
@@ -2811,17 +2835,22 @@ function vSlideHTML(x) {
     case 'flow': return `<div class="vs-flow"><span class="h">${esc(v.t)}</span><ol>${v.steps.map((s) => `<li data-r>${esc(s)}</li>`).join('')}</ol></div>`;
     case 'anim': { const s = C.anims[v.id].steps[v.step], m = /<b>(.*?)<\/b>/.exec(s.cap); return `<div class="vs-anim">${esc(v.cap || (m ? m[1].replace(/\.$/, '') : C.anims[v.id].title))}</div>`; }
     case 'case': { const p = v.p || { name: 'Paciente', age: '', sex: 'H', skin: '#D9A07A', hair: '#2A1A12', gown: '#7FC8A9' }; return `<div class="vs-case"><div class="pt">${patientSpr(p, 5)}<span>${esc(p.name)}${p.age ? `, ${p.age} años` : ''}</span></div><div class="tx"><span class="h">${esc(v.t || 'Caso clínico')}</span><p>${esc(v.text)}</p>${v.vit ? `<div class="vit">${Object.entries(v.vit).map(([k, val]) => `<span><b>${esc(k)}</b> ${esc(val)}</span>`).join('')}</div>` : ''}</div></div>`; }
-    case 'quiz': return `<div class="vs-quiz"><span class="h">Pausa · ¿qué harías?</span><p class="q">${esc(v.q)}</p><div class="vopts">${(x.ord || v.opts.map((_, k) => k)).map((oi, k) => `<button class="vopt" data-act="vpick" data-k="${oi}">${LET[k]}. ${esc(v.opts[oi])}</button>`).join('')}</div><div class="vcount"><i></i></div></div>`;
+    case 'quiz': case 'predict': return `<div class="vs-quiz${v.k === 'predict' ? ' vs-pred' : ''}"><span class="h">${v.k === 'predict' ? 'Predice · ¿qué crees que pasa?' : 'Pausa · ¿qué harías?'}</span><p class="q">${esc(v.q)}</p><div class="vopts">${(x.ord || v.opts.map((_, k) => k)).map((oi, k) => `<button class="vopt" data-act="vpick" data-k="${oi}">${LET[k]}. ${esc(v.opts[oi])}</button>`).join('')}</div><div class="vcount"><i></i></div></div>`;
+    case 'mech': return mechHTML(v);
+    case 'range': return rangeHTML(v);
     case 'mnemo': return `<div class="vs-box box mnemo gold">${GEMS}<span class="lab">Mnemotecnia</span><span class="big">${esc(v.t)}</span><p>${esc(v.d)}</p></div>`;
     case 'recap': return `<div class="vs-recap${v.fin ? ' fin' : ''}">${GEMS}<span class="h">${v.fin ? '★ ' : '⚡ '}${esc(v.t)}</span><ol>${v.items.map((it) => `<li data-r>${esc(it)}</li>`).join('')}</ol></div>`;
     case 'tip': return `<div class="vs-box box ${v.kind}"><span class="lab">${v.kind === 'pearl' ? 'Perla de examen' : 'Trampa típica'}</span><p>${esc(v.t)}</p></div>`;
     default: return '';
   }
 }
+// Lo que muestra el escenario: la escena, o el visual "then" de un predict ya respondido
+function vView() { const v = VS.flat[VS.i].sc.v; return v.k === 'predict' && v.then && VS.thenOn ? v.then : v; }
 function vDraw(t) {
   if (!VS) return;
-  const v = VS.flat[VS.i].sc.v, g = VS.g;
-  if (v.k === 'anim') { SCENES[v.id][v.step](g, t); g.r(0, 120, 160, 40, COL.bg); g.r(0, 120, 160, 1, COL.frame); return; }
+  const v = vView(), g = VS.g, lt = reduce ? 3 : t - (VS.t0 || 0); // reloj de la escena: segundos desde que empezó
+  if (v.k === 'anim') { SCENES[v.id][v.step](g, lt); g.r(0, 120, 160, 40, COL.bg); g.r(0, 120, 160, 1, COL.frame); return; }
+  if (v.k === 'mech') { mechDraw(g, v, VS.sent, lt); return; }
   g.clear(COL.bg);
   const col = SUBJ[TOP[VS.tid].subj].color;
   for (let i = 0; i < 28; i++) { const x = (rnd(i, 81) * 160 + t * (2 + rnd(i, 82) * 5)) % 160, y = rnd(i, 83) * 160; g.p(x, y, i % 6 ? COL.frame : col); }
@@ -2835,7 +2864,8 @@ const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 const STOPW = new Set('entonces también ejemplo cuando porque después primero segundo tercero mientras pregunta recuerda importante diferencia significa necesitas puedes tienes debes cualquier solamente todavía bienvenido video capítulo examen parcial siguiente anterior aunque siempre nunca alguien ningún ninguna demasiado mucho muchos muchas pocos través dentro afuera además ahora antes luego hacia desde hasta sobre entre contra según durante quieres quiere sirve sirven hacer hace hacen tener tiene tienen estar están puede pueden debe deben cuál cuáles cómo dónde donde mismo misma mismos mismas otra otras otros mejor peor menor mayor nuestro nuestra vamos veamos pausa respuesta correcta incorrecta opción opciones número números paciente pacientes repaso relámpago cosas recordar confirma confirmas descarta descartas clasifica sigue mira dice haces toma tomas tolera según casa cada solo sola activa elevada elevado pistas pista medir bien bloqueas esperes mediciones ambos ambas sentado espalda normal hora horas días meses semanas años dieta tratar causas causa sugiere responde compensan enfermedad veinticuatro cuarenta ochenta noventa cien piensa piensas pide pides busca buscas clave regla truco forma manera parte grupo tipo tipos caso casos fuera estilo todos menos contacto pones indicas necesita evita joven cifra apoyada motivo planea ajusta continua vigila esperado controlada'.split(' ').map(norm));
 function sceneText(v) {
   const c = v.k === 'vs' ? vCmp(v) : null;
-  return [v.t, v.h, v.s, v.u, v.q, v.d, v.text, ...(v.items || []), ...(v.steps || []), ...(v.opts || []), ...(c ? [c.a, c.b, ...c.rows.flat()] : [])].filter(Boolean).join(' ');
+  return [v.t, v.h, v.s, v.u, v.q, v.d, v.text, v.unit, ...(v.items || []), ...(v.steps || []), ...(v.opts || []), ...(c ? [c.a, c.b, ...c.rows.flat()] : []),
+    ...(v.nodes || []).map((n) => n.l), ...(v.bands || []).map((b) => b[1]), ...(v.k === 'mech' ? mechBlocks(v).map((b) => b.by) : []), ...(v.then ? [sceneText(v.then)] : [])].filter(Boolean).join(' ');
 }
 function keyTerms(sent, v) {
   const onScreen = new Set(sceneText(v).split(/[\s,;:()/·–-]+/).map(norm).filter((w) => w.length >= 4));
@@ -2878,7 +2908,34 @@ function vSub(s) {
   if (!el) return;
   el.innerHTML = VS && VS.cc && s ? `<div class="kmsg">${esc(s)}</div>` : '';
 }
+// Pone en el escenario un visual: diapositiva, tipo (para el CSS) y etiquetas sobre el lienzo
+function vStage(x, v) {
+  const sl = $('#vslide');
+  sl.classList.remove('enter'); void sl.offsetWidth; sl.classList.add('enter');
+  sl.innerHTML = vSlideHTML(v === x.sc.v ? x : { ...x, sc: { ...x.sc, v } });
+  $('#vscreen').dataset.k = v.k;
+  const st = v.k === 'anim' ? C.anims[v.id].steps[v.step] : null;
+  $('#vlabels').innerHTML = st ? (st.labels || []).map(([lx, ly, txt]) => `<span style="left:${(lx / 160) * 100}%;top:${(ly / 160) * 100}%">${esc(txt)}</span>`).join('') : v.k === 'mech' ? mechLabelsHTML(v) : '';
+}
+// Predict ya respondido: el escenario pasa al visual "then" mientras se narra la explicación
+function vThen() {
+  if (!VS || VS.thenOn || VS.phase !== 'exp') return;
+  const x = VS.flat[VS.i]; if (x.sc.v.k !== 'predict' || !x.sc.v.then) return;
+  VS.thenOn = true; VS.thenAt = 0; VS.t0 = VS.t;
+  vStage(x, x.sc.v.then); vSync();
+}
+// Dibujo sincronizado con la narración: el beat es la frase que suena (VS.sent)
+function vSync() {
+  if (!VS) return;
+  const v = vView();
+  if (v.k === 'mech') mechSync($('#vlabels'), v, VS.sent);
+  else if (v.k === 'range') rangeSync($('#vslide .vs-range'), v, VS.sent);
+  if (v.k === 'mech' || v.k === 'anim') vDraw(VS.t);
+}
 function vReveal() {
+  if (!VS) return;
+  if (VS.phase === 'exp' && !VS.thenOn && Date.now() >= (VS.thenAt || 0)) vThen();
+  vSync();
   const items = [...document.querySelectorAll('#vslide [data-r]')];
   if (!items.length) return;
   const n = items.length, ns = Math.max(1, VS.sents.length);
@@ -2897,19 +2954,14 @@ function vProgress() {
 }
 function vShow(i) {
   const same = VS.i === clamp(i, 0, VS.flat.length - 1) && VS.phase !== 'exp';
-  VS.i = clamp(i, 0, VS.flat.length - 1); VS.sent = 0; VS.phase = 'say'; VS.picked = null;
+  VS.i = clamp(i, 0, VS.flat.length - 1); VS.sent = 0; VS.phase = 'say'; VS.picked = null; VS.t0 = VS.t; VS.thenOn = false; VS.thenAt = 0;
   const x = VS.flat[VS.i], v = x.sc.v;
   // Pausa con pregunta: las opciones se barajan cada vez que se presenta (como QS.ord en las preguntas), para que la
   // correcta no tenga lugar fijo. x.ord[posición en pantalla] = índice en v.opts; data-k lleva ese índice y las letras
   // van en orden visual. Si la misma pausa sigue en pantalla sin responder (se reinicia la escena), conserva el orden.
-  if (v.k === 'quiz' && !(same && x.ord)) x.ord = shuffle(v.opts.map((_, k) => k));
+  if (isAsk(v) && !(same && x.ord)) x.ord = shuffle(v.opts.map((_, k) => k));
   VS.sents = sentences(x.sc.say);
-  const sl = $('#vslide');
-  sl.classList.remove('enter'); void sl.offsetWidth; sl.classList.add('enter');
-  sl.innerHTML = vSlideHTML(x);
-  $('#vscreen').dataset.k = v.k;
-  const st = v.k === 'anim' ? C.anims[v.id].steps[v.step] : null;
-  $('#vlabels').innerHTML = st ? (st.labels || []).map(([lx, ly, txt]) => `<span style="left:${(lx / 160) * 100}%;top:${(ly / 160) * 100}%">${esc(txt)}</span>`).join('') : '';
+  vStage(x, v);
   $('#vchip').textContent = x.ch; VS.shown = 0;
   const card = $('#vccard');
   if (x.si === 0 && card) { card.innerHTML = `<span>Capítulo ${x.ci + 1}</span><b>${esc(x.ch)}</b>`; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on'); }
@@ -2937,6 +2989,7 @@ function vPlay() {
   if (first && VS.flat[VS.i].si === 0) { vfx('chapter'); const card = $('#vccard'); if (card) { const x = VS.flat[VS.i]; card.innerHTML = `<span>Capítulo ${x.ci + 1}</span><b>${esc(x.ch)}</b>`; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on'); } }
   if (VS.voice) pickVoice();
   musicStart();
+  if (VS.thenAt) VS.thenAt = 0; // se pausó justo antes de mostrar el visual de un predict: se muestra al seguir
   if (VS.phase === 'wait') vQuizWait(); else vStep();
 }
 function vPause() { if (!VS) return; VS.playing = false; hush(); clearLater(); musicStop(); vBtn(); }
@@ -2944,19 +2997,34 @@ function vStep() {
   if (!VS || !VS.playing) return;
   const x = VS.flat[VS.i];
   if (VS.sent >= VS.sents.length) {
-    if (VS.phase === 'say' && x.sc.v.k === 'quiz') { VS.phase = 'wait'; vQuizWait(); return; }
+    if (VS.phase === 'say' && isAsk(x.sc.v)) { VS.phase = 'wait'; vQuizWait(); return; }
     later(() => vGo(VS.i + 1), musicSnap(650 / VS.speed)); return;
   }
   const s = VS.sents[VS.sent], rv = musicSnap(0);
   if (rv > 40) later(vReveal, rv); else vReveal();
   vProgress();
   const next = () => { if (!VS || !VS.playing) return; VS.sent++; vStep(); };
-  let dur = VS.voice ? playRec(VS.tid, s, VS.speed, next) : false;
+  let dur = VS.voice ? playRec(VS.tid, s, VS.speed, next) : false, voiced = dur !== false;
   if (dur === false) {
     dur = estSecs(s) / VS.speed;
-    if (VS.voice && TTS.ok && !TTS.broken) speak(s, VS.speed, next); else later(next, dur * 1000);
+    if (VS.voice && TTS.ok && !TTS.broken) { speak(s, VS.speed, next); voiced = true; } else later(next, dur * 1000);
   }
-  vCaption(s, dur);
+  // Con voz: conceptos clave en la franja ("Aa"). Sin voz: subtítulos reales, la frase completa en trozos legibles
+  if (voiced) vCaption(s, dur); else vSubs(s, dur);
+}
+// Subtítulos: la frase que se está "narrando" en trozos de hasta ~90 caracteres, repartidos en su duración
+function vSubs(s, secs) {
+  const el = $('#vsub'); if (!el || !VS) return;
+  const parts = [], words = s.split(/\s+/);
+  let cur = '';
+  for (const w of words) {
+    if (cur && (cur.length + w.length > 88 || (cur.length > 45 && /[,;:]$/.test(cur)))) { parts.push(cur); cur = ''; }
+    cur = cur ? cur + ' ' + w : w;
+  }
+  if (cur) parts.push(cur);
+  const tot = parts.reduce((a, p) => a + p.length, 0);
+  let at = 0;
+  parts.forEach((p) => { const show = () => { if (VS && $('#vsub') === el) el.innerHTML = `<div class="ksub">${esc(p)}</div>`; }; if (at < 30) show(); else later(show, at); at += (p.length / tot) * secs * 1000; });
 }
 function vGo(i) {
   if (!VS) return;
@@ -2967,20 +3035,26 @@ function vGo(i) {
 }
 function vQuizWait() {
   const box = document.querySelector('#vslide .vcount');
-  if (box) { box.style.setProperty('--d', 6 / VS.speed + 's'); box.classList.remove('run'); void box.offsetWidth; box.classList.add('run'); }
-  vSub('Elige una opción…');
+  const pred = VS.flat[VS.i].sc.v.k === 'predict', secs = askSecs(VS.flat[VS.i].sc.v);
+  if (box) { box.style.setProperty('--d', secs / VS.speed + 's'); box.classList.remove('run'); void box.offsetWidth; box.classList.add('run'); }
+  vSub(pred ? 'Antes de la explicación: ¿qué crees? Equivocarte aquí no cuenta.' : 'Elige una opción…');
   const step = 1000 / VS.speed;
-  for (let k = 1; k <= 5; k++) later(() => vfx(k >= 3 ? 'tock' : 'tick'), k * step);
-  later(() => vQuizReveal(null), 6000 / VS.speed);
+  for (let k = 1; k <= 5; k++) later(() => vfx(k >= 3 ? 'tock' : 'tick'), (k + secs - 6) * step);
+  later(() => vQuizReveal(null), (secs * 1000) / VS.speed);
 }
 function vQuizReveal(k) {
   if (!VS || VS.phase === 'exp') return;
   hush(); clearLater();
   const x = VS.flat[VS.i], v = x.sc.v;
   VS.phase = 'exp'; VS.picked = k;
-  document.querySelectorAll('#vslide .vopt').forEach((b) => { const j = +b.dataset.k; b.disabled = true; if (j === v.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); });
+  document.querySelectorAll('#vslide .vopt').forEach((b) => { const j = +b.dataset.k; b.disabled = true; if (j === v.a) b.classList.add('ok'); else if (j === k) b.classList.add(v.k === 'predict' ? 'miss' : 'bad'); });
   const box = document.querySelector('#vslide .vcount'); if (box) box.classList.remove('run');
-  if (k === v.a) {
+  if (v.k === 'predict') {
+    // Predecir no cuesta nada: sin XP, sin romper la racha; si acierta, solo se celebra. Luego, el visual "then".
+    const c = $('#vcombo');
+    if (k === v.a) { vfx('ok'); if (c) { c.textContent = '¡Bien predicho!'; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); } }
+    if (v.then) { VS.thenAt = Date.now() + 1400 / VS.speed; later(vThen, 1400 / VS.speed); }
+  } else if (k === v.a) {
     VS.combo = (VS.combo || 0) + 1; vfx('ok'); if (VS.combo >= 2) later(() => vfx('combo', VS.combo), 450);
     gain(5); const c = $('#vcombo'); if (c) { c.textContent = VS.combo >= 2 ? `Racha ×${VS.combo} 🔥` : '¡Correcto! +5 XP'; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
   } else { VS.combo = 0; vfx('bad'); }
@@ -2990,7 +3064,7 @@ function vQuizReveal(k) {
 function vEnd() {
   const tid = VS.tid, prev = S.vid[tid] || {}, first = !prev.done;
   VS.playing = false; hush(); clearLater(); musicStop(); vBtn();
-  S.vid[tid] = { done: prev.done || today(), pos: 0, n: (prev.n || 0) + 1 };
+  S.vid[tid] = { ...prev, done: prev.done || today(), pos: 0, n: (prev.n || 0) + 1 }; // conserva lo demás (p. ej. clip visto)
   if (first) gain(40, 'Video completo'); else save();
   vfx('end');
   const f = $('#vfill'); if (f) f.style.setProperty('--p', 1);
@@ -3007,7 +3081,11 @@ function vEnd() {
   }
 }
 // Gancho para la herramienta de vista previa (tools/preview.cjs): solo existe con #preview en la URL
-if (location.hash === '#preview') window.__gp = { show: (i) => { VS.started = true; vBtn(); vShow(i); document.querySelectorAll('#vslide [data-r]').forEach((r) => r.classList.add('on')); const x = VS.flat[VS.i]; vSub(''); sentences(x.sc.say).forEach((t) => keyTerms(t, x.sc.v).forEach(vConcept)); if (x.sc.v.k === 'quiz') document.querySelectorAll('#vslide .vopt').forEach((b) => +b.dataset.k === x.sc.v.a && b.classList.add('ok')); return VS.flat.length; },
+if (location.hash === '#preview') window.__gp = { show: (i) => { VS.started = true; vBtn(); vShow(i); document.querySelectorAll('#vslide [data-r]').forEach((r) => r.classList.add('on')); const x = VS.flat[VS.i]; vSub(''); sentences(x.sc.say).forEach((t) => keyTerms(t, x.sc.v).forEach(vConcept)); if (isAsk(x.sc.v)) document.querySelectorAll('#vslide .vopt').forEach((b) => +b.dataset.k === x.sc.v.a && b.classList.add('ok')); return VS.flat.length; },
+  // Pone la escena actual en la frase n (beat n); con 'exp', un predict muestra su visual "then" en la frase n de exp
+  says: (tid) => vFlat(tid).map((x) => [x.sc.v.k, x.sc.say]),
+  icons: (s) => VIS_ICON_IDS.map((id) => [id, visIconURL(id, s || 6)]),
+  beat: (n, ph) => { if (ph === 'exp') { VS.phase = 'exp'; VS.sents = sentences(VS.flat[VS.i].sc.exp || ''); vThen(); } VS.sent = n; vSync(); return VS.sents.length; },
   // Frases que se graban por tema (tools/narrate): video, explicaciones de quiz, repasos y pasos de la animación
   smear: (id) => { const cv = document.createElement('canvas'); smearDraw(cv, id, 42, true); return cv.toDataURL(); },
   facts: (id) => ecgFacts(id), hsraw: (id, man, at) => Array.from(hsSynth(id, man, at), (v) => Math.round(v * 32767)), hs: (id, man, at) => { const d = hsSynth(id, man, at); let mx = 0, e = 0; for (const v of d) { mx = Math.max(mx, Math.abs(v)); e += v * v; } return [mx, Math.sqrt(e / d.length)]; },
@@ -3033,7 +3111,7 @@ function mountVideo(el, tid) {
   el.innerHTML = `<div class="vp" id="vp" style="--sc:${SUBJ[t.subj].color}">
     <div class="vscreen" id="vscreen"><div class="vsq" id="vsq"><canvas width="160" height="160" aria-hidden="true"></canvas><div class="vlabels" id="vlabels"></div><div class="vslide" id="vslide"></div><span class="vchip" id="vchip"></span><div class="vccard" id="vccard" aria-hidden="true"></div><div class="vcombo" id="vcombo" aria-live="polite"></div></div>
       <div class="vcap" id="vsub" aria-live="polite"></div>
-      <button class="vbig" data-act="vplay" id="vbig"><span class="pl">▶</span>${startI ? 'Continuar el video' : 'Ver el video'}<small>${mmss(total)} · ${chs.length} capítulos · con voz y música</small></button></div>
+      <button class="vbig" data-act="vplay" id="vbig"><span class="pl">▶</span>${startI ? 'Continuar el video' : 'Ver el video'}<small>${mmss(total)} · ${chs.length} capítulo${chs.length === 1 ? '' : 's'} · con voz y música</small></button></div>
     <div class="vbar" id="vbar" data-act="vseek" role="progressbar" aria-label="Avance del video">${ticks}<i id="vfill"></i></div>
     <div class="vctrl">
       <button class="vb" data-act="vprev" aria-label="Capítulo anterior">⏮</button><button class="vb vmain" data-act="vplay" id="vplaybtn" aria-label="Reproducir">▶</button><button class="vb" data-act="vnext" aria-label="Siguiente capítulo">⏭</button>

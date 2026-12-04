@@ -398,8 +398,8 @@ export default {
         { tag: 'Llegada', ecg: 'normal',
           text: 'Primera MTF derecha roja, caliente y muy dolorosa. Afebril. TFG 38.',
           q: '¿Qué haces primero?',
-          A: { t: 'Iniciar alopurinol 300 mg hoy y mandarlo a casa', ok: false, res: 'El dolor sigue igual: el alopurinol no trata el ataque.' },
-          B: { t: 'Confirmar con artrocentesis (cristales, Gram y cultivo) y tratar el ataque', ok: true, res: 'Cristales en aguja con birrefringencia negativa; Gram negativo.' },
+          A: { t: 'Medir ácido úrico e iniciar alopurinol 300 mg hoy para cortar el ataque', ok: false, res: 'El dolor sigue igual: el alopurinol no trata el ataque.' },
+          B: { t: 'Artrocentesis para cristales, Gram y cultivo, y tratar el ataque', ok: true, res: 'Cristales en aguja con birrefringencia negativa; Gram negativo.' },
           why: 'El diagnóstico definitivo es con cristales, y siempre se descarta infección. El alopurinol no trata el ataque.' },
         { tag: 'Tratamiento del ataque', ecg: 'normal',
           text: 'TFG 38 y una úlcera duodenal hace 4 meses.',
@@ -410,8 +410,8 @@ export default {
         { tag: '6 meses después', ecg: 'normal', vit: { X: 9.1 },
           text: 'Tercer ataque este año y un tofo en el pabellón auricular. Urato 9.1 mg/dL.',
           q: '¿Qué indicas a largo plazo?',
-          A: { t: 'Alopurinol 50–100 mg/día con aumento progresivo hasta urato <6, profilaxis con colchicina a dosis ajustada y cambiar la hidroclorotiazida por losartán', ok: true, res: 'A los 4 meses: urato 5.4 mg/dL, sin ataques.', vit: { X: 5.4 } },
-          B: { t: 'Seguir tratando solo cada ataque', ok: false, res: 'Al año tiene más tofos y erosiones en la Rx.', vit: { X: 9.8 } },
+          A: { t: 'Alopurinol 50 mg/día titulado a urato <6, colchicina profiláctica y losartán en lugar de HCTZ', ok: true, res: 'A los 4 meses: urato 5.4 mg/dL, sin ataques.', vit: { X: 5.4 } },
+          B: { t: 'Alopurinol 300 mg/día fijo, sin profilaxis, y continuar la hidroclorotiazida', ok: false, res: 'Con 300 mg de entrada y TFG 38 sube el riesgo de hipersensibilidad, sin profilaxis tiene ataques y la tiazida sigue elevando el urato.', vit: { X: 9.8 } },
           why: 'Tofo y ≥2 ataques al año = indicación fuerte de alopurinol con meta <6. Profilaxis al iniciar y retirar la tiazida.' }
       ] }
   ]

@@ -402,14 +402,14 @@ export default {
         { tag: 'Llegada', ecg: 'tachy',
           text: 'Lipasa 9 veces el límite superior. ALT 260 U/L. Sin datos de colangitis.',
           q: '¿Qué estudios pides ahora?',
-          A: { t: 'TC con contraste urgente para confirmar', ok: false, res: 'La TC temprana no cambió nada y retrasó el manejo.' },
-          B: { t: 'Diagnóstico ya establecido; USG abdominal para buscar litos, BH, química, calcio y TG', ok: true, res: 'USG: vesícula con litos múltiples; colédoco de 5 mm.' },
+          A: { t: 'TC de abdomen con contraste hoy para confirmar y graduar la pancreatitis', ok: false, res: 'La TC temprana no cambió nada y retrasó el manejo.' },
+          B: { t: 'USG de hígado y vías biliares, BH, química, calcio y triglicéridos', ok: true, res: 'USG: vesícula con litos múltiples; colédoco de 5 mm.' },
           why: 'Dolor típico + lipasa ≥3× = diagnóstico. USG para causa biliar; TC solo si hay duda o no mejora.' },
         { tag: 'Hora 1', ecg: 'tachy',
           text: 'Taquicárdica, mucosas secas, hematocrito 46%.',
           q: '¿Cómo repones líquidos?',
-          A: { t: 'Ringer lactato: bolo de 10 mL/kg y luego ~1.5 mL/kg/h, reevaluando FC, PA, uresis y BUN', ok: true, res: 'A las 6 h: FC 92, uresis adecuada, BUN estable.', ecg: 'normal', vit: { FC: 92, PAS: 118, PAD: 72, X: 24 } },
-          B: { t: 'Solución salina a 20 mL/kg/h sin metas', ok: false, res: 'A las 24 h tiene edema pulmonar y requiere oxígeno.', vit: { SpO2: 88, FR: 30 } },
+          A: { t: 'Ringer lactato: bolo de 10 mL/kg y luego 1.5 mL/kg/h, según FC, uresis y BUN', ok: true, res: 'A las 6 h: FC 92, uresis adecuada, BUN estable.', ecg: 'normal', vit: { FC: 92, PAS: 118, PAD: 72, X: 24 } },
+          B: { t: 'Ringer lactato: bolo de 20 mL/kg y luego 3 mL/kg/h fijos por 48 h', ok: false, res: 'A las 24 h tiene edema pulmonar y requiere oxígeno.', vit: { SpO2: 88, FR: 30 } },
           why: 'Reanimación moderada y dirigida con Ringer lactato (WATERFALL). La agresiva causa sobrecarga.' },
         { tag: 'Día 2', ecg: 'normal', vit: { FC: 86, PAS: 120, PAD: 74, SpO2: 97, FR: 18, X: 20 },
           text: 'Sin náusea, dolor leve; pide de comer. Lipasa aún 5×.',
@@ -421,7 +421,7 @@ export default {
           text: 'Pancreatitis biliar leve, sin complicaciones.',
           q: '¿Cuándo la operas de la vesícula?',
           A: { t: 'Colecistectomía laparoscópica en esta misma hospitalización', ok: true, res: 'Se opera al día 4 y se va a casa al día 5.' },
-          B: { t: 'En 3 meses, cuando “se enfríe”', ok: false, res: 'A las 5 semanas regresa con una segunda pancreatitis.' },
+          B: { t: 'Colecistectomía laparoscópica electiva a las 6–8 semanas del alta', ok: false, res: 'A las 5 semanas regresa con una segunda pancreatitis.' },
           why: 'En pancreatitis biliar leve, la colecistectomía en la misma hospitalización previene recurrencias (PONCHO).' }
       ] }
   ]

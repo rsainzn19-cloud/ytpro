@@ -7,18 +7,18 @@ export default {
       steps: [
         { h: '1. Una fortaleza en la compuerta', html: `
 <p>Piensa en las <b>válvulas</b> del corazón como <b>compuertas</b> que se abren y se cierran con cada latido. La sangre pasa por ahí muy rápido.</p>
-<p>Si una compuerta tiene una <b>raspadura</b> (válvula dañada o prótesis), ahí se pega un poco de <b>plaquetas y fibrina</b>. Cuando entran bacterias a la sangre (por una extracción dental, una aguja, un catéter), se agarran de ese pegote y construyen una <b>fortaleza</b>: la <b>vegetación</b>.</p>
+<p>Si una compuerta tiene una <b>raspadura</b> (válvula dañada o prótesis), ahí se pega un poco de <b>plaquetas y fibrina</b>. Cuando entran bacterias a la sangre (por una extracción dental, una aguja, un catéter), se agarran de ese pegote y construyen una <b>fortaleza</b>: la <b>vegetación</b>. Una bacteria muy agresiva, <i>S. aureus</i>, puede construirla incluso sobre una compuerta <b>sana</b>.</p>
 <p>Todo lo demás sale de esa fortaleza:</p>
 <ul><li>Suelta <b>bacterias a la sangre todo el tiempo</b> → fiebre y hemocultivos positivos.</li>
 <li><b>Rompe la compuerta</b> → soplo nuevo e insuficiencia cardiaca.</li>
 <li>Se le <b>desprenden pedazos</b> (émbolos) → infartos en otros órganos.</li>
 <li>Sus muros de fibrina <b>esconden a las bacterias</b> de los leucocitos y del antibiótico → el tratamiento es largo.</li></ul>`,
-          check: { q: 'Un paciente tiene una vegetación en la válvula mitral. ¿Por qué sus hemocultivos salen positivos una y otra vez?', opts: ['Porque las muestras se contaminaron', 'Porque la fiebre hace crecer bacterias', 'Porque la vegetación suelta bacterias sin parar'], a: 2, why: 'La fortaleza está dentro de la corriente de sangre y suelta bacterias de forma continua: por eso la bacteriemia es persistente. Una contaminación da un cultivo positivo aislado, no varios con el mismo germen.' } },
+          check: { q: 'Un paciente tiene una vegetación en la válvula mitral. ¿Por qué sus hemocultivos salen positivos una y otra vez?', opts: ['Las muestras se contaminaron al tomarlas', 'La fiebre hace que las bacterias crezcan', 'La vegetación suelta bacterias sin parar'], a: 2, why: 'La fortaleza está dentro de la corriente de sangre y suelta bacterias de forma continua: por eso la bacteriemia es persistente. Una contaminación da un cultivo positivo aislado, no varios con el mismo germen.' } },
         { h: '2. Quién construye y dónde', html: `
 <p>Para construir hace falta un <b>terreno</b> y un <b>albañil</b> (la bacteria).</p>
-<p><b>Terreno</b>: <b>válvula protésica</b> (el mayor riesgo), endocarditis previa, válvula enferma, cardiopatía congénita, catéteres, hemodiálisis y <b>drogas IV</b>.</p>
+<p><b>Terreno</b>: <b>válvula protésica</b> (el mayor riesgo), endocarditis previa, válvula enferma, cardiopatía congénita, catéteres, hemodiálisis y <b>drogas IV</b> (inyectadas en la vena).</p>
 <p><b>Albañiles</b>:</p>
-<ul><li><b><i>S. aureus</i></b>: la causa <b>#1</b>. Construye rápido y destruye: cuadro <b>agudo</b>, de días.</li>
+<ul><li><b><i>S. aureus</i></b>: la causa <b>#1</b>. Construye rápido, aun en válvula sana, y destruye: cuadro <b>agudo</b>, de días.</li>
 <li><b>Estreptococos viridans</b>: viven en la boca. Tras un procedimiento dental se pegan a una válvula ya dañada y construyen lento: cuadro <b>subagudo</b>, de semanas.</li>
 <li><b>Enterococo</b>: ancianos, procedimientos urinarios.</li>
 <li><b><i>S. gallolyticus</i></b> (antes <i>S. bovis</i>): viene del colon y se asocia a <b>cáncer de colon</b>.</li></ul>
@@ -28,16 +28,16 @@ export default {
 <p>Cada signo sale de algo que hace la fortaleza:</p>
 <ul><li><b>Suelta bacterias</b> → <b>fiebre</b> (90%), cansancio, pérdida de peso, anemia, bazo grande.</li>
 <li><b>Rompe la compuerta</b> → <b>soplo nuevo</b> o que cambia; si la fuga es grande, <b>insuficiencia cardiaca</b>.</li>
-<li><b>Se desprenden pedazos</b> → desde las válvulas izquierdas viajan al cuerpo: <b>EVC</b>, infarto de riñón o bazo, hemorragias en astilla y <b>lesiones de Janeway</b> (manchas <b>indoloras</b> en palmas y plantas). Desde la tricúspide (lado derecho) van al <b>pulmón</b>: nódulos que se cavitan.</li>
+<li><b>Se desprenden pedazos</b> → desde las válvulas izquierdas viajan al cuerpo: <b>EVC</b> (infarto cerebral), infarto de riñón o bazo, <b>hemorragias en astilla</b> (rayitas rojas bajo las uñas) y <b>lesiones de Janeway</b> (manchas <b>indoloras</b> en palmas y plantas). Desde la tricúspide (lado derecho) van al <b>pulmón</b>: nódulos que se cavitan.</li>
 <li><b>El sistema inmune reacciona</b> y forma complejos de anticuerpos que se depositan → <b>nódulos de Osler</b> (<b>dolorosos</b>, en los pulpejos), <b>manchas de Roth</b> (en la retina) y glomerulonefritis (inflamación del riñón).</li></ul>
 <p class="small muted">Truco: Janeway = émbolo = <b>no duele</b> · Osler = inmune = <b>duele</b>.</p>`,
           check: { q: 'Usuario de drogas IV con fiebre y soplo en foco tricuspídeo. ¿Dónde esperas los émbolos?', opts: ['En el cerebro', 'En los pulmones', 'En los riñones'], a: 1, why: 'La tricúspide está en el lado derecho: lo que se desprende sale por la arteria pulmonar y se atora en el pulmón. Al cerebro y al riñón llegan los pedazos de las válvulas izquierdas (mitral y aórtica).' } },
         { h: '4. Cómo se demuestra', html: `
 <p>Necesitas ver las <b>bacterias en la sangre</b> y ver la <b>fortaleza</b>.</p>
-<ul><li><b>Hemocultivos</b>: <b>3 sets</b> de sitios distintos, <b>antes del antibiótico</b>. Como la fortaleza suelta bacterias todo el tiempo, varios salen positivos con el mismo germen. Si das antibiótico antes, pueden salir negativos y pierdes al culpable.</li>
+<ul><li><b>Hemocultivos</b>: <b>3 sets</b> (juegos de frascos) de sitios distintos, <b>antes del antibiótico</b>. Como la fortaleza suelta bacterias todo el tiempo, varios salen positivos con el mismo germen. Si das antibiótico antes, pueden salir negativos y pierdes al culpable.</li>
 <li><b>Ecocardiograma</b>: primero <b>transtorácico</b> (por fuera del pecho). Si sale normal pero la sospecha es alta, o hay prótesis, <i>S. aureus</i> o sospecha de absceso, pides <b>transesofágico</b>: la sonda queda justo detrás del corazón y ve vegetaciones pequeñas.</li></ul>
 <p>Los <b>criterios de Duke</b> juntan todo. <b>Mayores</b>: hemocultivos típicos y una imagen con vegetación o absceso. <b>Menores</b>: terreno de riesgo, fiebre ≥38 °C, signos de émbolos y signos inmunes. Es definitiva con <b>2 mayores</b>, <b>1 mayor + 3 menores</b> o <b>5 menores</b>.</p>`,
-          check: { q: 'Fiebre, soplo nuevo y hemocultivos con S. aureus; el eco transtorácico es normal. ¿Qué sigue?', opts: ['Descartar la endocarditis', 'Repetir el eco transtorácico', 'Pedir eco transesofágico'], a: 2, why: 'El transtorácico ve mal las vegetaciones pequeñas, así que un resultado normal no descarta nada si la sospecha es alta. El transesofágico mira desde justo detrás del corazón y está indicado siempre con S. aureus.' } },
+          check: { q: 'Fiebre, soplo nuevo y hemocultivos con S. aureus; el eco transtorácico es normal. ¿Qué sigue?', opts: ['Descartar la endocarditis', 'Repetir el eco transtorácico', 'Pedir eco transesofágico'], a: 2, why: 'El transtorácico ve mal las vegetaciones pequeñas, así que un resultado normal no descarta nada si la sospecha es alta. El transesofágico mira desde justo detrás del corazón; con S. aureus y soplo nuevo la sospecha es muy alta.' } },
         { h: '5. El tratamiento: un asedio largo', html: `
 <p>Las bacterias viven dentro de muros de fibrina, donde casi no entran leucocitos. Por eso:</p>
 <ul><li>Se usan antibióticos <b>bactericidas</b> (que matan, no solo frenan), <b>IV</b> y por <b>4 a 6 semanas</b> (6 en prótesis).</li>
@@ -64,7 +64,7 @@ export default {
 <p>Tu sistema inmune es un <b>ejército</b>. Contra un enemigo nuevo tarda días en organizarse; contra uno que ya conoce responde rápido, porque guarda <b>memoria</b>.</p>
 <p>Una <b>vacuna</b> es un <b>entrenamiento</b>: le enseña al ejército al enemigo sin que haya guerra de verdad. Hay dos tipos:</p>
 <ul><li><b>Viva atenuada</b>: un <b>rival real pero debilitado</b>. Se multiplica un poco y entrena muy bien… pero sigue vivo.</li>
-<li><b>Inactivada</b> (microbio muerto, toxina desactivada, una proteína del microbio o ARNm, que son instrucciones para fabricar esa proteína): un <b>muñeco de práctica</b>. No se multiplica y no puede enfermar a nadie, pero la memoria se va borrando y necesita <b>refuerzos</b>.</li></ul>
+<li><b>Inactivada</b> (microbio muerto, toxina desactivada, una proteína del microbio o ARNm, que son instrucciones para fabricar esa proteína): un <b>muñeco de práctica</b>. No se multiplica y no puede enfermar a nadie, pero entrena menos: suele necesitar <b>varias dosis</b> y, en algunas, <b>refuerzos</b> (como el tétanos).</li></ul>
 <p>Casi todo el tema sale de 3 preguntas: <b>¿es viva o muñeco?</b>, <b>¿quién no aguanta a un rival real?</b> y <b>¿qué entrenamiento le toca a cada adulto?</b></p>`,
           check: { q: 'Un paciente pregunta por qué la vacuna del tétanos necesita refuerzo cada 10 años. ¿Qué le explicas?', opts: ['Es viva y el microbio se elimina con los años', 'Es inactivada y la memoria se va perdiendo', 'La bacteria cambia cada año, como la influenza'], a: 1, why: 'La vacuna del tétanos es una toxina desactivada, un muñeco de práctica: no se multiplica, así que el entrenamiento se olvida poco a poco y hay que repetirlo. La que cambia de disfraz cada año es la influenza, no el tétanos.' } },
         { h: '2. Primera pregunta: ¿viva o muñeco?', html: `
@@ -74,13 +74,13 @@ export default {
 <li><b>Fiebre amarilla</b>.</li>
 <li><b>BCG</b> (tuberculosis).</li>
 <li>Menos frecuentes: <b>influenza intranasal</b>, polio oral, tifoidea oral, rotavirus y dengue.</li></ul>
-<p>Son <b>muñecos</b> (inactivadas): influenza inyectada, Td/Tdap, hepatitis A y B, neumococo, meningococo, VPH, VSR, COVID y la de <b>zóster recombinante</b>.</p>
+<p>Son <b>muñecos</b> (inactivadas): influenza inyectada, <b>Td</b> (tétanos y difteria) y <b>Tdap</b> (además tos ferina), hepatitis A y B, neumococo, meningococo, VPH, VSR (virus sincitial respiratorio), COVID y la de <b>zóster recombinante</b>.</p>
 <p class="small muted">Ojo con el zóster: la vacuna viva vieja ya no se usa. La actual es <b>recombinante</b> (solo una proteína del virus), por eso se puede poner incluso a inmunosuprimidos.</p>
 <p>Si hay que poner dos vivas inyectadas, van <b>el mismo día</b> o separadas <b>≥4 semanas</b>: si no, la primera puede estorbar al entrenamiento de la segunda.</p>`,
           check: { q: 'Un paciente con trasplante renal necesita protección contra el herpes zóster. ¿Qué haces?', opts: ['Nada: está contraindicado vacunarlo', 'Vacuna viva de zóster, dosis única', 'Vacuna recombinante, porque no es viva'], a: 2, why: 'La recombinante solo lleva una proteína del virus, así que no puede causar infección aunque el ejército esté débil. Por eso se aplica desde los 19 años en inmunosuprimidos.' } },
         { h: '3. Segunda pregunta: ¿quién no aguanta a un rival real?', html: `
 <p>Una vacuna viva se multiplica un poco. En alguien sano el ejército la controla, pero hay dos casos en que ese rival debilitado puede ganar:</p>
-<ul><li><b>Embarazo</b>: el virus vivo podría llegar al <b>feto</b>, que no tiene ejército propio. Tras SRP o varicela se evita embarazarse <b>4 semanas</b>.</li>
+<ul><li><b>Embarazo</b>: el virus vivo podría llegar al <b>feto</b>, cuyo ejército todavía no está formado. Tras SRP o varicela se evita embarazarse <b>4 semanas</b>.</li>
 <li><b>Inmunosupresión grave</b>: VIH con <b>CD4 menor de 200</b>, quimioterapia, prednisona <b>≥20 mg/día por ≥14 días</b>, biológicos, trasplante. Con CD4 ≥200 sí pueden recibir SRP y varicela.</li></ul>
 <p>Los muñecos son seguros en los dos casos; en el embarazo varios están recomendados.</p>
 <p>Lo que <b>no</b> contraindica: la <b>alergia al huevo</b> (la influenza se pone igual) y una enfermedad leve, como un resfriado. La contraindicación de cualquier vacuna es la <b>anafilaxia</b> a una dosis previa o a uno de sus componentes.</p>`,
@@ -89,7 +89,7 @@ export default {
 <p>Piensa en un calendario de entrenamientos:</p>
 <ul><li><b>Todos</b>: <b>influenza cada año</b> (el virus cambia de disfraz) y <b>Td cada 10 años</b> (el muñeco se olvida); una Tdap al menos una vez.</li>
 <li><b>Desde los 50 años</b>: <b>zóster recombinante</b>, 2 dosis, <b>aunque ya haya tenido zóster</b>: con la edad el ejército se debilita y el virus de la varicela, dormido en los nervios, despierta. Y <b>neumococo conjugada</b> (<b>PCV20 o PCV21</b>); antes de los 50 si tiene diabetes, EPOC, ERC, tabaquismo o no tiene bazo.</li>
-<li><b>Desde los 75</b>: VSR (desde los 50 si tiene enfermedades de riesgo).</li>
+<li><b>Desde los 75</b>: <b>VSR</b>; desde los 50 si tiene enfermedades de riesgo.</li>
 <li><b>Embarazo</b>: <b>Tdap a las 27–36 semanas, en cada embarazo</b>: los anticuerpos pasan al bebé y lo protegen de la tos ferina. También influenza, COVID y VSR.</li>
 <li>Hepatitis B a todos de 19 a 59 años; VPH hasta los 26.</li></ul>`,
           check: { q: 'Mujer de 28 años con 30 semanas de embarazo; recibió Tdap en su embarazo anterior, hace 2 años. ¿Qué haces?', opts: ['Tdap ahora: se repite en cada embarazo', 'Nada: su Tdap todavía está vigente', 'Triple viral para proteger al bebé'], a: 0, why: 'La Tdap del embarazo es para pasarle anticuerpos al bebé contra la tos ferina, y esos anticuerpos duran poco en la madre. Por eso se repite en cada embarazo; la triple viral es viva y está prohibida.' } },
@@ -108,7 +108,7 @@ export default {
 <li>Esplenectomía programada → neumococo, meningococo y <i>Haemophilus</i> (Hib) <b>2 semanas antes</b>.</li>
 <li>Herida sucia con último refuerzo hace más de 5 años → <b>Td</b>.</li></ul>
 <p><b>Trampa</b>: la <b>alergia al huevo ya no contraindica</b> la vacuna de influenza; solo la anafilaxia a una dosis previa. Y la vacuna de zóster actual <b>no es viva</b>.</p>`,
-          check: { q: 'Mujer de 35 años con alergia al huevo (le da urticaria) pide la vacuna de influenza. ¿Qué haces?', opts: ['No la aplicas por el huevo', 'La aplicas como a cualquier adulto', 'Le das la versión intranasal'], a: 1, why: 'La vacuna lleva una cantidad mínima de proteína de huevo que no causa reacciones graves, así que hoy no se pide ninguna precaución extra. Lo único que la contraindica es una anafilaxia a una dosis previa de la vacuna.' } }
+          check: { q: 'Mujer de 35 años con alergia al huevo (le da urticaria) pide la vacuna de influenza. ¿Qué haces?', opts: ['No la aplicas por el huevo', 'La aplicas como a cualquier adulto', 'Le das la versión intranasal'], a: 1, why: 'La vacuna lleva una cantidad mínima de proteína de huevo que no causa reacciones graves, así que hoy no se pide ninguna precaución extra. Lo que la contraindica es una anafilaxia a una dosis previa o a un componente de la vacuna.' } }
       ] },
 
     covid: { title: 'COVID-19 desde cero', intro: 'Piensa en el COVID como un incendio en el pulmón que a veces termina en inundación por culpa de los bomberos. Al terminar vas a saber qué tratamiento le toca a cada paciente según sus días de síntomas y si necesita oxígeno.',
@@ -133,14 +133,14 @@ export default {
 <li><b>Serología</b> (anticuerpos): dice que ya hubo infección o vacuna; <b>no sirve</b> para diagnosticar una infección de hoy.</li></ul>
 <p>Para ver la inundación:</p>
 <ul><li><b>Tomografía de tórax</b>: <b>vidrio despulido bilateral, periférico y en las bases</b>, como agua que empaña los alvéolos.</li>
-<li>Laboratorio de mal pronóstico: señales de bomberos desatados (<b>PCR, ferritina, IL-6 y LDH</b> altas), <b>dímero D alto</b> (la inflamación forma coágulos) y <b>linfopenia</b>.</li></ul>`,
+<li>Laboratorio de mal pronóstico: señales de bomberos desatados (<b>proteína C reactiva, ferritina, IL-6 y LDH</b> altas), <b>dímero D alto</b> (la inflamación forma coágulos) y <b>linfopenia</b>.</li></ul>`,
           check: { q: 'Paciente con fiebre y tos desde ayer; su prueba de antígeno sale negativa. ¿Qué haces?', opts: ['Descartas COVID con ese resultado', 'Repites la prueba o pides RT-PCR', 'Pides anticuerpos contra el virus'], a: 1, why: 'El antígeno es rápido pero poco sensible, sobre todo al inicio: un negativo con síntomas no descarta. Los anticuerpos tardan días en aparecer y no sirven para una infección actual.' } },
         { h: '4. Apagar el fuego: antiviral temprano', html: `
 <p>Si el paciente <b>no necesita oxígeno</b>, el problema todavía es el fuego:</p>
 <ul><li><b>Sin factores de riesgo</b>: solo tratar síntomas (paracetamol) y aislamiento. Su casa casi nunca se inunda.</li>
 <li><b>Con riesgo de agravarse</b> (edad avanzada, diabetes, obesidad, inmunosupresión): <b>nirmatrelvir/ritonavir</b> (Paxlovid) por <b>5 días</b>, iniciado en los <b>primeros 5 días</b> de síntomas; después el fuego ya avanzó y el extintor sirve poco. Alternativa: <b>remdesivir</b> IV por 3 días (en los primeros 7 días).</li></ul>
 <p>El nirmatrelvir frena al virus. El <b>ritonavir</b> está ahí para frenar la enzima del hígado que lo destruye (<b>CYP3A4</b>), así el nirmatrelvir dura más. El problema: esa enzima también elimina otros fármacos, que se acumulan: <b>estatinas, amiodarona, tacrolimus, anticoagulantes</b>. Revisa siempre qué más toma.</p>`,
-          check: { q: 'Mujer de 68 años con diabetes, 2 días de síntomas y saturación de 96%; toma atorvastatina. ¿Qué haces?', opts: ['Dexametasona 6 mg por 10 días', 'Solo paracetamol y aislamiento', 'Paxlovid y suspender la estatina'], a: 2, why: 'Tiene riesgo y está en los primeros días: le toca el antiviral. Como el ritonavir frena la enzima que elimina la atorvastatina, la estatina se suspende esos días; no hay dexametasona porque no necesita oxígeno.' } },
+          check: { q: 'Mujer de 68 años con diabetes, 2 días de síntomas y saturación de 96%; toma atorvastatina. ¿Qué haces?', opts: ['Dexametasona 6 mg por 10 días', 'Solo paracetamol y aislamiento', 'Paxlovid y suspender la estatina'], a: 2, why: 'Tiene riesgo y está en los primeros días: le toca el antiviral. Como el ritonavir frena la enzima que elimina la atorvastatina, la estatina se suspende mientras dura el antiviral; no hay dexametasona porque no necesita oxígeno.' } },
         { h: '5. Frenar la inundación: esteroide solo con oxígeno', html: `
 <p>Cuando la saturación baja de <b>94%</b> y el paciente necesita <b>oxígeno</b>, la casa ya se está inundando:</p>
 <ul><li><b>Dexametasona 6 mg al día por 10 días</b>: les cierra la llave a los bomberos y <b>baja la mortalidad</b>. Se suma <b>remdesivir</b> porque todavía puede quedar fuego.</li>
@@ -155,7 +155,7 @@ export default {
 <li>Hospitalizado con saturación menor de 94% que necesita oxígeno → <b>dexametasona 6 mg × 10 días</b> (+ remdesivir).</li>
 <li>Alto flujo o ventilación → + <b>tocilizumab o baricitinib</b>.</li>
 <li>Todo hospitalizado con COVID → <b>profilaxis de trombosis</b> con heparina.</li>
-<li>Diagnóstico: <b>RT-PCR</b>; la tomografía muestra <b>vidrio despulido</b> bilateral y periférico.</li></ul>
+<li>Diagnóstico: <b>RT-PCR</b>; antígeno negativo con síntomas no descarta (se repite). La tomografía muestra <b>vidrio despulido</b> bilateral y periférico.</li></ul>
 <p><b>Trampa</b>: antes de recetar Paxlovid revisa los otros fármacos. El <b>ritonavir</b> sube los niveles de estatinas, anticoagulantes, antiarrítmicos e inmunosupresores.</p>`,
           check: { q: 'Hombre de 30 años, sano, con 3 días de COVID y saturación de 98%. ¿Qué le indicas?', opts: ['Nirmatrelvir/ritonavir 5 días', 'Paracetamol y aislamiento', 'Dexametasona 6 mg 10 días'], a: 1, why: 'Sin factores de riesgo su casa casi nunca se inunda, así que el antiviral aporta poco; y sin hipoxemia el esteroide puede hacer daño. Basta tratar los síntomas.' } }
       ] }
