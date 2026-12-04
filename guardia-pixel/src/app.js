@@ -1105,21 +1105,21 @@ function hush() { TTS.tok++; hushRec(); if (TTS.ok) try { speechSynthesis.cancel
 
 // ───── Narración grabada: audio/<tema>.mp3 + mapa de tiempos por frase (C.voice[tema][hash] = [inicio, fin])
 // Suena en cualquier teléfono (también con el modo silencio); si falta, se usa la voz del navegador.
-// Tres timbres con los mismos tiempos (tools/voces.sh): audio/, audio/heroe/, audio/espartano/
+// Tres timbres sobre la MISMA grabación (un solo archivo por tema): Héroe la toca un poco más rápido y Espartano un
+// poco más lento, sin conservar el tono, así que suenan más agudo y ágil o más grave y pausado.
+// Cada timbre: [nombre, factor de velocidad y tono de la grabación, tono de la voz del navegador]
 const VOICE = C.voice || {};
-const TIMBRES = { normal: ['Normal', ''], heroe: ['Héroe', 'heroe/'], espartano: ['Espartano', 'espartano/'] }, TB_BAD = new Set();
-const timbre = () => (TIMBRES[S.settings.vtimbre] && !TB_BAD.has(S.settings.vtimbre) ? S.settings.vtimbre : 'normal');
+const TIMBRES = { normal: ['Normal', 1, 1], heroe: ['Héroe', 1.14, 1.35], espartano: ['Espartano', 0.86, 0.7] };
+const timbre = () => (TIMBRES[S.settings.vtimbre] ? S.settings.vtimbre : 'normal');
 let VA = null;
 function recAudio(tid) {
   if (!VOICE[tid]) return null;
-  const tb = timbre();
-  if (VA && VA.tid === tid && VA.tb === tb) return VA.ok ? VA.el : null;
+  if (VA && VA.tid === tid) return VA.ok ? VA.el : null;
   hushRec();
   const el = new Audio();
-  el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = `audio/${TIMBRES[tb][1]}${tid}.mp3`;
-  VA = { tid, tb, el, ok: true };
-  // Si falta el archivo de un timbre, se queda con la voz normal
-  el.addEventListener('error', () => { if (!VA || VA.el !== el) return; if (tb !== 'normal') { TB_BAD.add(tb); VA = null; } else VA.ok = false; });
+  el.preload = 'auto'; el.setAttribute('playsinline', ''); el.src = `audio/${tid}.mp3`;
+  VA = { tid, el, ok: true };
+  el.addEventListener('error', () => { if (VA && VA.el === el) VA.ok = false; });
   return el;
 }
 function hushRec() { if (VA) try { VA.el.pause(); } catch (e) { /* nada */ } }
@@ -1128,12 +1128,12 @@ const recSeg = (tid, text) => (VOICE[tid] ? VOICE[tid][hashStr(speakable(text))]
 function playRec(tid, text, rate, done) {
   const seg = recSeg(tid, text), el = seg ? recAudio(tid) : null;
   if (!el) return false;
-  const tok = ++TTS.tok, dur = (seg[1] - seg[0]) / rate;
+  const f = TIMBRES[timbre()][1], eff = rate * f, tok = ++TTS.tok, dur = (seg[1] - seg[0]) / eff;
   let started = false;
   const begin = () => { if (started || tok !== TTS.tok) return; started = true; later(() => { if (tok !== TTS.tok) return; hushRec(); done(); }, dur * 1000 + 60); };
   const seek = () => { try { el.currentTime = seg[0]; } catch (e) { /* aún sin datos */ } };
   try {
-    el.playbackRate = rate;
+    el.preservesPitch = el.webkitPreservesPitch = el.mozPreservesPitch = f === 1; el.playbackRate = eff;
     if (el.readyState >= 1) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
     el.addEventListener('playing', begin, { once: true });
     const p = el.play();
@@ -1162,7 +1162,7 @@ function speak(text, rate, done) {
     const u = new SpeechSynthesisUtterance(speakable(text));
     u.lang = (TTS.voice && TTS.voice.lang) || 'es-MX';
     if (TTS.voice) u.voice = TTS.voice;
-    u.rate = rate; u.onend = () => fin('end'); u.onerror = () => fin('err');
+    u.rate = rate; u.pitch = TIMBRES[timbre()][2]; u.onend = () => fin('end'); u.onerror = () => fin('err');
     speechSynthesis.speak(u);
   } catch (e) { fin('err'); }
 }
@@ -3139,7 +3139,7 @@ function mountVideo(el, tid) {
   };
   ACT.vspeed = (b) => { VS.speed = SPEEDS[(SPEEDS.indexOf(VS.speed) + 1) % SPEEDS.length]; S.settings.vspeed = VS.speed; save(); b.textContent = VS.speed + '×'; restart(); };
   ACT.vvoice = (b) => { VS.voice = !VS.voice; S.settings.vvoice = VS.voice; save(); b.setAttribute('aria-pressed', VS.voice); if (VS.voice) TTS.broken = false; restart(); };
-  ACT.vtimbre = (b) => { const ks = Object.keys(TIMBRES), k = ks[(ks.indexOf(timbre()) + 1) % ks.length]; S.settings.vtimbre = k; TB_BAD.delete(k); save(); b.textContent = TIMBRES[k][0]; recAudio(tid); restart(); };
+  ACT.vtimbre = (b) => { const ks = Object.keys(TIMBRES), k = ks[(ks.indexOf(timbre()) + 1) % ks.length]; S.settings.vtimbre = k; save(); b.textContent = TIMBRES[k][0]; recAudio(tid); restart(); };
   ACT.vcc = (b) => { VS.cc = !VS.cc; S.settings.vcc = VS.cc; save(); b.setAttribute('aria-pressed', VS.cc); vSub(''); };
   ACT.vsfx = (b) => { VS.sfx = !VS.sfx; S.settings.vsfx = VS.sfx; save(); b.setAttribute('aria-pressed', VS.sfx); if (VS.sfx) vfx('pop', 3); };
   ACT.vmusic = (b) => { VS.music = !VS.music; S.settings.vmusic = VS.music; save(); b.setAttribute('aria-pressed', VS.music); if (VS.music && VS.playing) musicStart(); else musicStop(); };
