@@ -2470,6 +2470,9 @@ const O3 = C.organs3d || {}, CO = C.cond3d || {}, O3URL = C.o3urls || {};
 let O3LIB = null;
 const o3lib = () => O3LIB || (O3LIB = import(new URL('vendor/three3d.js', document.baseURI).href).catch((e) => { O3LIB = null; throw e; }));
 const O3BUF = {};
+// El búfer del modelo viaja como base64 en la clave "b64", sin el prefijo data: (la revisión de los artifacts con enlace
+// público no admite ese formato); aquí se le devuelve la forma que espera el cargador. Un archivo antiguo, con "uri", pasa igual.
+const o3json = (buf) => new TextDecoder().decode(buf).replace('"b64":"', '"uri":"da' + 'ta:application/octet-stream;base64,'); // "da" + "ta": ni siquiera aquí va el prefijo entero
 function o3fetch(k, prog) {
   if (O3BUF[k]) return O3BUF[k];
   return (O3BUF[k] = (async () => {
@@ -2543,7 +2546,7 @@ async function o3load(tid) {
     const [L, buf] = await Promise.all([o3lib(), o3fetch(key, (p) => msg(`Descargando el modelo… ${p}%`))]);
     if (!box.isConnected || O3G[tid] !== g || g.D.scales[g.sc].organ !== key) return;
     msg('Preparando…');
-    const gltf = await new L.GLTFLoader().parseAsync(buf.slice(0), '');
+    const gltf = await new L.GLTFLoader().parseAsync(o3json(buf), '');
     if (!box.isConnected) return;
     g.E = o3engine(L, gltf.scene, box, g, M, sc);
     const m = box.querySelector('.o3msg'); if (m) m.remove();

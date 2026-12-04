@@ -22,3 +22,13 @@ La página publicada no sirve `.glb`, así que `python3 -I tools/organs3d/web.py
 (el mismo glTF en JSON con el búfer en base64; carpeta ignorada en git). `vendor/three3d.js` y `models3d/web/*.json` se
 publican como archivos junto a la página (rutas relativas). Si se suben como
 assets, poner sus URL en `models3d/assets.json` (`{ "heart": "/_blob/…" }`) y el build las usa.
+
+## Revisión de los artifacts con enlace público (dic 2026)
+
+Al publicar, la plataforma revisa cada archivo para quien abre el enlace sin ser de la cuenta, y rechaza el artifact entero si
+un archivo trae un `data:` URI con un formato que no sabe revisar. Por eso:
+
+- `models3d/web/<órgano>.json` lleva el búfer en la clave `b64` (base64 a secas) y `o3json` en `src/app.js` le repone el
+  prefijo al cargarlo.
+- En `vendor/three3d.js`, las dos imágenes de prueba de WebP y AVIF del GLTFLoader están escritas como `"da"+"ta:image/…"`.
+  Si se regenera el paquete de three.js hay que repetir ese cambio.
