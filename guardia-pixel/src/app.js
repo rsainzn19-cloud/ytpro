@@ -940,9 +940,9 @@ TOPIC_TABS.leccion = (el, t, L) => {
   const read = S.tp[t.id] && S.tp[t.id].read, B = C.libro && C.libro[t.id], cap = B && S.settings.lec !== 'repaso';
   // Dos formas de leer: el capítulo completo (estilo libro, con índice) o el repaso para el examen
   const body = cap ? `<nav class="toc" aria-label="Índice del capítulo"><b>Índice</b><ol>${B.secs.map((s, i) => `<li><button class="lnk" data-act="toc" data-i="${i}">${esc(s.h)}</button></li>`).join('')}</ol></nav>
-  ${B.secs.map((s, i) => `<section class="lsec cap" id="cap-${i}"><h3>${esc(s.h)}</h3>${s.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}</section>`).join('')}
+  ${B.secs.map((s, i) => `<section class="lsec cap" id="cap-${i}"><h3>${esc(s.h)}</h3>${s.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}${tutorStepBtn(t.id, 'cap', i)}</section>`).join('')}
   <p class="small muted">¿Lo quieres en corto? Cambia a <b>Repaso</b> arriba: lo esencial para el examen, con mnemotecnia, perla y trampa.</p>`
-    : `${L.sections.map((s) => `<section class="lsec"><h3>${esc(s.h)}</h3>${s.html}</section>`).join('')}`;
+    : `${L.sections.map((s, i) => `<section class="lsec"><h3>${esc(s.h)}</h3>${s.html}${tutorStepBtn(t.id, 'sec', i)}</section>`).join('')}`;
   el.innerHTML = `${L.video ? `<button class="btn gold-btn big vcta" data-act="vgo">▶ Ver el video del tema · ${vMin(t.id)} min${S.vid[t.id] && S.vid[t.id].done ? ' · visto ✓' : ''}</button>` : ''}<p class="hook">${esc(L.hook)}</p>
   ${abOf(t.id).map((a) => `<button class="abcta" data-go="abordajes" data-a="${a.id}"><span class="h">🧭 Abordaje del temario${abDone(a.id) ? ' ✓' : ''}</span><span class="s">${esc(a.tema)}</span></button>`).join('')}
   ${C.facil && C.facil[t.id] ? '<div class="fchost"></div>' : ''}
@@ -2275,7 +2275,7 @@ function facilRender(el, tid) {
   g.shown = g.i;
   el.innerHTML = `<section class="panel facil"><div class="row"><h2 class="grow">🧩 ${esc(D.title)}</h2><button class="btn small ghost" data-act="fcclose" aria-label="Cerrar">✕</button></div>
     <div class="fcdots" role="group" aria-label="Pasos">${D.steps.map((_, i) => `<button class="${i === g.i ? 'on' : g.ans[i] != null ? 'seen' : ''}" data-act="fcdot" data-i="${i}" aria-label="Paso ${i + 1}"></button>`).join('')}</div>
-    <h3>${esc(st.h)}</h3><div class="lsec cap">${st.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}</div>
+    <h3>${esc(st.h)}</h3><div class="lsec cap">${st.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}</div>${tutorStepBtn(tid, 'facil', g.i)}
     ${st.vis ? '<div class="fvbox"></div>' : ''}
     ${st.check ? `<div class="fccheck">${fcCheckHTML(st, a, ords[g.i])}</div>` : ''}
     <div class="row fcnav"><button class="btn small" data-act="fcgo" data-d="-1"${g.i ? '' : ' disabled'}>◀ Anterior</button><span class="small muted grow" style="text-align:center">${g.i + 1} de ${D.steps.length}</span>${last ? '<button class="btn small gold-btn" data-act="fcdone">Terminar ✓</button>' : '<button class="btn small gold-btn" data-act="fcgo" data-d="1">Siguiente ▶</button>'}</div></section>`;

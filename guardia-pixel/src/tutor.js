@@ -20,11 +20,12 @@ var TU = {
   threads: new Map(), // «Explícame»: pregunta contestada → su conversación
   sess: new Map(),    // tutor de un tema (o 'mix'): { dudas, oral, caso }
   back: null,         // a dónde regresa «←» desde el tutor de un tema
+  ret: null,          // «No entendí este paso»: [vista, tema, pestaña, tipo, i] para regresar directo a la lección
   org: 'mas',         // desde dónde se abrió el tutor global
   kbT: 0
 };
 // Modelo por tarea: [modelTier, effort]. «quick» contesta casi al instante; «default» piensa antes de escribir.
-const TU_MODEL = { explica: ['quick'], sigue: ['default', 'low'], duda: ['default', 'low'], oral: ['default', 'medium'], nota: ['default', 'low'], caso: ['default', 'medium'] };
+const TU_MODEL = { explica: ['quick'], chip: ['quick'], paso: ['default', 'low'], sigue: ['default', 'low'], duda: ['default', 'low'], oral: ['default', 'medium'], nota: ['default', 'low'], caso: ['default', 'medium'] };
 const TU_GONE = new Set(['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed']);
 const TU_CAP = 8000;   // tope (aprox.) de caracteres del contenido del tema que viaja en cada llamada
 const TU_HIST = 8;     // turnos de conversación que se reenvían
@@ -57,10 +58,16 @@ function tutorTopHead(tid, back) {
 // Botón «Explícame» bajo la retroalimentación de una pregunta del banco; si ya se pidió, vuelve a pintar su conversación
 function tutorExplainBtn(q, pick, ord) {
   if (!tutorOn() || !q) return '';
-  if (pick === undefined && route.v === 'quiz' && QS && QS.finished) { const i = QS.qids.indexOf(q.id); if (i >= 0 && QS.res[i]) pick = QS.res[i].pick; }
+  if (pick === undefined && route.v === 'quiz' && QS && QS.finished) { const i = QS.qids.indexOf(q.id); if (i >= 0 && QS.res[i]) { pick = QS.res[i].pick; ord = ord || (QS.ord && QS.ord[i]); } }
   const th = TU.threads.get(tuThreadKey(q, pick, ord));
   if (th) return `<div class="tu-x">${tuConvHTML(th)}</div>`;
   return `<div class="tu-x"><button class="btn tu-cta" data-act="tuExplain" data-q="${esc(q.id)}" data-p="${pick == null ? '' : pick}" data-o="${ord ? ord.join(',') : ''}">${tuBot(2)}<span>Explícame</span></button></div>`;
+}
+
+// Botón «No entendí este paso» (Desde cero) o «No entendí esta parte» (lección): kind = facil | sec | cap, i = índice
+function tutorStepBtn(tid, kind, i) {
+  if (!tutorOn()) return '';
+  return `<button class="btn small tu-cta tu-step tu-entry" data-act="tuStep" data-t="${esc(tid)}" data-k="${kind}" data-i="${i}">${tuBot(1)}<span>${kind === 'facil' ? 'No entendí este paso' : 'No entendí esta parte'}</span></button>`;
 }
 
 // ───── Arranque: la capacidad llega después (hasta 10 s); la app se pinta sin ella y el tutor se enciende al llegar
@@ -70,6 +77,7 @@ function tutorLight() {
   if (v === 'tutor' || (tutorOn() && (v === 'home' || v === 'mas'))) { render(); return; }
   if (!tutorOn()) return;
   // En un tema o a media pregunta no se vuelve a pintar todo (cortaría el video o la animación): solo se agrega el botón
+  if (v === 'topic' && (route.b || 'leccion') === 'leccion') { const y = window.scrollY; render(); window.scrollTo(0, y); return; }
   if (v === 'topic') { const b = $('#main > button[data-go="temario"]'); if (b) b.outerHTML = tutorTopHead(route.a, b.outerHTML); }
   if (v === 'quiz' && QS && !QS.finished) {
     const fb = $('#fb'), q = QMAP[QS.qids[QS.i]], r = QS.res[QS.i];
@@ -256,6 +264,18 @@ REGLAS (valen para toda la conversación):
 8. Es material de estudio: no des indicaciones para pacientes reales. Si pregunta algo ajeno a la medicina o a su examen, regrésala con amabilidad al tema.`;
 const TU_DUDAS = 'MODO: dudas. La alumna te va a preguntar sobre este tema. Contesta directo, en máximo 150 palabras (más solo si te pide detalle). Cuando ayude, cierra con una línea que empiece con «Para el examen:» con lo que más se pregunta de eso. Si la pregunta es ambigua, contesta la interpretación más probable y dilo.';
 const TU_CASO_DUDAS = 'MODO: dudas sobre este caso, que TÚ generaste. La alumna ya lo contestó y ya vio la explicación. Resuelve sus dudas en máximo 130 palabras. Si señala un error del caso y tiene razón según el contenido del tema, reconócelo sin rodeos y corrige.';
+const TU_ORAL_DUDAS = 'MODO: dudas sobre una pregunta del examen oral que TÚ ya calificaste. Ella ya contestó y ya vio su calificación y la respuesta modelo: ahora sí puedes explicar la respuesta completa. Resuelve sus dudas en máximo 130 palabras.';
+// «Explícamelo más fácil»: respuestas rápidas bajo cada explicación del tutor (siguen la misma conversación)
+const TU_CHIPS = [
+  { k: 'facil', l: 'Más fácil', u: 'Explícamelo más fácil', p: (x) => `Explícamelo más fácil. Toma lo último que me explicaste${x} y dímelo con palabras sencillas, como a alguien que apenas empieza, con UNA sola analogía de la vida diaria (no de medicina) que encaje con el mecanismo. Si usas un término técnico, explícalo entre paréntesis. Máximo 90 palabras. Termina con una sola línea que empiece con «Pregunta rápida:» con una pregunta corta para comprobar que entendí, sin darme la respuesta.` },
+  { k: 'ejemplo', l: 'Un ejemplo', u: 'Dame un ejemplo', p: (x) => `Dame un ejemplo clínico chiquito de lo último que me explicaste${x}: un paciente en 3 o 4 líneas (quién es, el dato clave y qué encuentras o qué haces), distinto del caso de la pregunta si hubo una. Cierra con una línea que empiece con «Por eso:» que lo conecte con la idea. Máximo 80 palabras.` },
+  { k: 'preguntan', l: 'Lo que preguntan', u: '¿Qué preguntan de esto en el examen?', p: (x) => `¿Qué suelen preguntar en el examen sobre lo último que me explicaste${x}? Dame exactamente 3 viñetas cortas que empiecen con «- », cada una con lo que preguntan y la respuesta que esperan (por ejemplo: «- Estudio de elección: …»). Sin introducción y máximo 70 palabras. Sin cifras que no vengan en el contenido del tema.` }
+];
+// «No entendí este paso»: re-explicar un paso de «Desde cero» (o una sección de la lección) con OTRA analogía
+function tuStepPrompt(kind, h, text) {
+  const what = kind === 'facil' ? 'este paso de «Desde cero» (la explicación para principiantes del tema)' : 'esta parte de la lección del tema';
+  return `No entendí ${what}. Este es el texto tal cual lo leí:\n<<<\n${h}\n${text}\n>>>\nExplícamelo más fácil, en máximo 110 palabras:\n- Primero, la idea central en una sola frase sencilla.\n- Después, UNA analogía de la vida diaria DISTINTA de la que usa el texto (si el texto ya trae una analogía o comparación, no la repitas ni la adaptes: busca otra de otro ámbito).\n- Luego, en una o dos frases, cómo se conecta la analogía con lo médico.\nTermina con una sola línea que empiece con «Pregunta rápida:» con una pregunta corta para comprobar que entendí, sin la respuesta.`;
+}
 function tuQBlock(q, pick, ord, ia) {
   const o = ord && ord.length === q.opts.length ? ord : null;
   const name = (oi) => (o ? LET[o.indexOf(oi)] + ') ' : '') + q.opts[oi];
@@ -264,6 +284,10 @@ function tuQBlock(q, pick, ord, ia) {
       : pick === -1 ? 'La alumna la dejó sin contestar (se le acabó el tiempo del simulacro).' : 'La alumna la falló (no se guardó cuál opción eligió).';
   const why = q.opts.map((_, oi) => oi).filter((oi) => oi !== q.ans && q.why && q.why[oi]).map((oi) => `- ${name(oi)}: ${q.why[oi]}`).join('\n');
   return `${ia ? 'CASO GENERADO POR IA que acaba de contestar' : 'PREGUNTA DEL BANCO que acaba de contestar'}:\n${q.stem}\n${o ? 'Opciones (con la letra que ella vio)' : 'Opciones'}:\n${(o || q.opts.map((_, i) => i)).map((oi) => (o ? '' : '- ') + name(oi)).join('\n')}\nRespuesta correcta: ${name(q.ans)}\n${hers}\nExplicación ${ia ? 'que se le mostró' : 'oficial de la app'}: ${q.exp}${why ? `\nPor qué no las otras:\n${why}` : ''}${q.ref ? `\nFuente: ${q.ref}` : ''}`;
+}
+function tuOralBlock(c) {
+  const q = c.oq, r = c.res;
+  return `PREGUNTA DEL EXAMEN ORAL (ya calificada, ${tuTipo(q.tipo).l.toLowerCase()}):\n${q.q}\nPuntos clave esperados:\n${q.pts.map((p) => '- ' + p).join('\n')}\n${r.skip ? 'La alumna no la contestó (dijo que no la sabía).' : `Respuesta de la alumna: «${tuClip(r.ans, 900)}»\nCalificación: ${r.score}/10`}${r.falto.length ? `\nLo que le faltó: ${r.falto.join('; ')}` : ''}${r.modelo ? `\nRespuesta modelo que se le mostró: ${r.modelo}` : ''}`;
 }
 function tuExplainTask(c) {
   const hit = c.pick === c.q.ans, two = hit ? 'En una línea, qué distingue a la correcta del distractor más tentador (ella acertó: confírmale su razonamiento).'
@@ -370,7 +394,7 @@ function tuValidCaso(d) {
 // ───── Texto del modelo → HTML seguro: se escapa todo y solo se agregan párrafos, guiones y negritas propias
 function tuFmt(text) {
   let html = '', list = false, para = [];
-  const flush = () => { if (para.length) { const cls = /^(Regla|Para el examen)\s*:/i.test(para[0]) ? ' class="rule"' : /^Fuera de tu lecci[oó]n\s*:/i.test(para[0]) ? ' class="out"' : ''; html += `<p${cls}>${para.join('<br>')}</p>`; para = []; } };
+  const flush = () => { if (para.length) { const cls = /^(Regla|Para el examen|Pregunta rápida|Por eso)\s*:/i.test(para[0]) ? ' class="rule"' : /^Fuera de tu lecci[oó]n\s*:/i.test(para[0]) ? ' class="out"' : ''; html += `<p${cls}>${para.join('<br>')}</p>`; para = []; } };
   const close = () => { if (list) { html += '</ul>'; list = false; } };
   for (let ln of String(text || '').replace(/\r/g, '').split('\n')) {
     ln = ln.trim().replace(/^#{1,6}\s+/, '');
@@ -393,12 +417,17 @@ function tuMsgsHTML(c) {
     out.push(`<div class="tu-msg bot">${who}<div class="tu-txt"><p>Pregúntame lo que no te haya quedado claro de este tema. Me baso en tu lección y te aviso si me salgo de ella.</p></div></div>
     <div class="tu-sugs">${['¿Qué es lo que más preguntan de este tema?', 'Explícame la trampa típica con un ejemplo', 'Resúmeme el tema en 5 puntos'].map((x) => `<button class="tu-sug" data-act="tuSug" data-n="${c.n}">${x}</button>`).join('')}</div>`);
   }
+  const lastM = c.msgs[c.msgs.length - 1];
+  if (c.live === null && !c.err && (lastM ? lastM.r === 'a' && !lastM.part : c.kind === 'c' || c.kind === 'o')) out.push(tuChipsHTML(c));
   if (c.live !== null) out.push(`<div class="tu-msg bot live">${who}<div class="tu-txt" id="tu-l-${c.n}">${c.live ? tuFmt(c.live) : `<p class="muted">${TU_THINK} Pensando…</p>`}</div></div>`);
   if (c.err) out.push(`<div class="tu-err" role="alert"><span>${esc(c.err.msg)}</span><button class="btn small" data-act="tuRetry" data-n="${c.n}">${c.err.code === 'cancelled' ? 'Pedirla otra vez' : 'Reintentar'}</button></div>`);
   return out.join('');
 }
+function tuChipsHTML(c) {
+  return `<div class="tu-chips" role="group" aria-label="Respuestas rápidas">${TU_CHIPS.map((x) => `<button class="tu-chip" data-act="tuChip" data-n="${c.n}" data-k="${x.k}">${x.l}</button>`).join('')}</div>`;
+}
 function tuConvHTML(c) {
-  const busy = c.live !== null, ph = c.kind === 'x' ? 'Otra duda de esta pregunta' : c.kind === 'c' ? '¿Dudas de este caso?' : 'Escribe tu duda';
+  const busy = c.live !== null, ph = c.kind === 'x' || c.kind === 'o' ? 'Otra duda de esta pregunta' : c.kind === 'c' ? '¿Dudas de este caso?' : 'Escribe tu duda';
   const at = `id="tu-i-${c.n}" class="tu-in" placeholder="${ph}" aria-label="${ph}" data-inp="tuDraft" data-n="${c.n}" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"`;
   return `<div class="tu-conv" id="tu-c-${c.n}"><div class="tu-msgs" id="tu-m-${c.n}" aria-live="polite">${tuMsgsHTML(c)}</div>
   <div class="tu-comp"><div class="tu-row">${c.kind === 'd' ? `<textarea ${at} rows="2" maxlength="600">${esc(c.draft)}</textarea>` : `<input type="text" ${at} maxlength="400" value="${esc(c.draft)}">`}
@@ -419,29 +448,33 @@ function tuFollow(c, force) {
   const root = document.getElementById('tu-c-' + c.n);
   if (!root) return;
   const comp = root.querySelector('.tu-comp'), last = root.querySelector('.tu-msg.live') || root.querySelector('.tu-msgs > :last-child') || comp;
-  const over = comp.getBoundingClientRect().bottom - (window.innerHeight - 76), top = last.getBoundingClientRect().top - 72;
+  const vv = window.visualViewport, vb = vv ? vv.offsetTop + vv.height : window.innerHeight, kb = document.body.classList.contains('tu-kb');
+  const over = comp.getBoundingClientRect().bottom - (vb - (kb ? 12 : 76)), top = last.getBoundingClientRect().top - 72;
   if (over > 0 && top > 0 && (force || over < 280)) window.scrollBy(0, Math.min(over, top));
 }
 function tuConvInput(c) {
   const us = c.msgs.filter((m) => m.r === 'u').slice(-2).map((m) => m.t).join(' ');
   const q = c.q, first = c.kind === 'x' ? [TU_RULES, tuContext(c.tid, 5000, q.stem + ' ' + q.opts.join(' ') + ' ' + us), tuQBlock(q, c.pick, c.ord), tuExplainTask(c)]
-    : c.kind === 'c' ? [TU_RULES, tuContext(c.tid, 5000, q.stem + ' ' + q.opts.join(' ') + ' ' + us), tuQBlock(q, c.pick, c.ord, true), TU_CASO_DUDAS] : [TU_RULES, tuContext(c.tid, TU_CAP, us), TU_DUDAS];
+    : c.kind === 'c' ? [TU_RULES, tuContext(c.tid, 5000, q.stem + ' ' + q.opts.join(' ') + ' ' + us), tuQBlock(q, c.pick, c.ord, true), TU_CASO_DUDAS]
+      : c.kind === 'o' ? [TU_RULES, tuContext(c.tid, 5000, c.oq.q + ' ' + c.oq.pts.join(' ') + ' ' + us), tuOralBlock(c), TU_ORAL_DUDAS] : [TU_RULES, tuContext(c.tid, TU_CAP, us), TU_DUDAS];
   const turns = [{ role: 'user', content: first.join('\n\n') }];
-  for (const m of c.msgs.slice(-TU_HIST)) if (m.t.trim()) turns.push(m.r === 'u' ? { role: 'user', content: tuClip(m.t, 700) } : { role: 'assistant', content: tuClip(m.t, 1800) });
+  for (const m of c.msgs.slice(-TU_HIST)) if (m.t.trim()) turns.push(m.r === 'u' ? { role: 'user', content: m.p ? tuClip(m.p, 3200) : tuClip(m.t, 700), p: !!m.p } : { role: 'assistant', content: tuClip(m.t, 1800) });
   while (turns.length > 1 && turns[turns.length - 1].role === 'assistant') turns.pop();   // la lista siempre termina en un turno de ella
   const end = turns[turns.length - 1];
-  if (turns.length > 1) end.content = (c.kind === 'x' ? `Otra duda de la alumna sobre esta misma pregunta: «${end.content}»` : c.kind === 'c' ? `Duda de la alumna sobre este caso: «${end.content}»` : end.content) + '\n\n(Recuerda: máximo 150 palabras, texto plano, y avisa si te sales de su lección.)';
-  return turns;
+  if (turns.length > 1 && end.p) end.content += '\n\n(Recuerda: texto plano, sin Markdown, y avisa si te sales de su lección.)';
+  else if (turns.length > 1) end.content = (c.kind === 'x' || c.kind === 'o' ? `Otra duda de la alumna sobre esta misma pregunta: «${end.content}»` : c.kind === 'c' ? `Duda de la alumna sobre este caso: «${end.content}»` : end.content) + '\n\n(Recuerda: máximo 150 palabras, texto plano, y avisa si te sales de su lección.)';
+  return turns.map((t) => ({ role: t.role, content: t.content }));
 }
-// text = lo que escribió; null = contestar lo que ya está (la primera explicación o un reintento)
-async function tuSend(c, text) {
+// text = lo que escribió (o la etiqueta que se ve); null = contestar lo que ya está (la primera explicación o un reintento)
+// prompt = lo que de verdad se le manda a Claude en lugar de `text` (respuestas rápidas y «No entendí este paso»); tk = modelo
+async function tuSend(c, text, prompt, tk) {
   if (!tutorOn() || tuBlocked()) return;
   while (c.msgs.length && c.msgs[c.msgs.length - 1].part) c.msgs.pop();   // un reintento descarta la respuesta que se cortó
   const init = c.kind === 'x' && !c.msgs.length && text == null;
-  if (text != null) c.msgs.push({ r: 'u', t: text });
+  if (text != null) c.msgs.push(prompt ? { r: 'u', t: text, p: prompt, tk } : { r: 'u', t: text });
   c.err = null; c.live = '';
   tuConvSync(c); tuFollow(c, true);
-  const [tier, effort] = TU_MODEL[init ? 'explica' : c.kind === 'd' ? 'duda' : 'sigue'];
+  const lastU = [...c.msgs].reverse().find((m) => m.r === 'u'), [tier, effort] = TU_MODEL[init ? 'explica' : lastU && lastU.tk ? lastU.tk : c.kind === 'd' ? 'duda' : 'sigue'];
   const r = await tuAsk({ input: tuConvInput(c), tier, effort, cache: init ? undefined : false, anchor: '#tu-c-' + c.n, onText: (t) => { c.live = t; const el = document.getElementById('tu-l-' + c.n); if (el) { el.innerHTML = tuFmt(t); tuFollow(c); } } });
   const part = r.text || c.live || '';
   c.live = null;
@@ -463,7 +496,8 @@ function tuSess(tid) {
   }
   return s;
 }
-function tuDraw() { if (route.v === 'tutor') render(); }
+// Solo se repinta si ella sigue en la vista que pidió la respuesta (si ya se fue a otra, no se le borra lo que escribe)
+function tuDraw(tid, mode) { if (route.v === 'tutor' && route.a === tid && route.b === mode) render(); }
 // Entrar a un modo: el examen oral y el caso nuevo arrancan de una vez (el toque es el permiso para llamar a Claude)
 function tuEnter(tid, mode) {
   const s = tuSess(tid);
@@ -500,7 +534,7 @@ VIEWS.tutor = (m) => {
   }
   const tid = route.a === 'mix' ? 'mix' : TOP[route.a] && hasContent(route.a) ? route.a : null;
   const mode = tid && ['dudas', 'oral', 'caso'].includes(route.b) && !(tid === 'mix' && route.b === 'dudas') ? route.b : null;
-  TAB_OF.tutor = Array.isArray(TU.back) && TU.back[1] === tid ? 'temario' : TU.org === 'home' ? 'home' : 'mas';
+  TAB_OF.tutor = (Array.isArray(TU.back) && TU.back[1] === tid) || (Array.isArray(TU.ret) && TU.ret[1] === tid) ? 'temario' : TU.org === 'home' ? 'home' : 'mas';
   if (!tid || (tid === 'mix' && !mode)) tuPickerView(m);
   else if (!mode) tuHubView(m, tid);
   else if (mode === 'dudas') tuDudasView(m, tid);
@@ -531,7 +565,7 @@ function tuHubView(m, tid) {
 }
 function tuDudasView(m, tid) {
   const s = tuSess(tid), t = TOP[tid], c = s.dudas || (s.dudas = tuConvNew({ kind: 'd', tid }));
-  m.innerHTML = `<div class="tu-view" id="tu-v" data-v="dudas|${tid}">${tuHead('Tutor del tema')}<div class="thead"><h1>Dudas</h1><p class="muted small">Tema ${t.n} · ${esc(t.title)}</p></div>${tuConvHTML(c)}</div>`;
+  m.innerHTML = `<div class="tu-view" id="tu-v" data-v="dudas|${tid}">${tuHead(Array.isArray(TU.ret) && TU.ret[1] === tid ? 'Volver a la lección' : 'Tutor del tema')}<div class="thead"><h1>Dudas</h1><p class="muted small">Tema ${t.n} · ${esc(t.title)}</p></div>${tuConvHTML(c)}</div>`;
 }
 
 // ───── Examen oral: 4 preguntas abiertas en una sola llamada (con su clave) y una llamada por respuesta para calificar
@@ -542,13 +576,14 @@ async function tuOralStart(tid) {
   const o = tuSess(tid).oral;
   if (!tutorOn() || tuBlocked()) return;
   const tids = tid === 'mix' ? tuWeakPick(4) : [tid];
+  o.res.forEach((x) => x && x.conv && TU.convs.delete(x.conv.n));
   Object.assign(o, { st: 'load', err: '', qs: [], res: [], i: 0, draft: '' });
-  tuDraw();
+  tuDraw(tid, 'oral');
   const r = await tuJSON({ input: tuOralPrompt(tids, o.hist.slice(-8)), valid: tuValidOral, model: 'oral', anchor: tuAnchor('oral', tid), expect: 1300 });
   if (TU.off) return;
   if (r.ok) { o.qs = r.data.map((q, i) => ({ ...q, tid: tids[i % tids.length] })); o.st = 'q'; o.hist.push(...o.qs.map((q) => q.q)); o.hist.splice(0, Math.max(0, o.hist.length - 16)); }
   else { o.st = 'idle'; o.err = r.code === 'cancelled' ? '' : tuErrMsg(r.code); }
-  tuDraw();
+  tuDraw(tid, 'oral');
 }
 async function tuOralGrade(tid) {
   const o = tuSess(tid).oral, q = o.qs[o.i], ans = o.draft.trim();
@@ -556,12 +591,12 @@ async function tuOralGrade(tid) {
   if (ans.length < 3) { toast('Escribe tu respuesta primero'); return; }
   if (tuBlocked()) return;
   o.st = 'grade'; o.err = '';
-  tuDraw();
+  tuDraw(tid, 'oral');
   const r = await tuJSON({ input: tuGradePrompt(q, tuClip(ans, 1500)), valid: tuValidGrade, model: 'nota', anchor: tuAnchor('oral', tid), expect: 600 });
   if (TU.off) return;
-  if (r.ok) { const xp = 2 + Math.round(r.data.score / 2); o.res[o.i] = { ans, ...r.data, xp }; o.draft = ''; o.st = 'graded'; gain(xp); beep(r.data.score >= 5 ? 'ok' : 'bad'); }
+  if (r.ok) { const xp = 2 + Math.round(r.data.score / 2); o.res[o.i] = { ans, ...r.data, xp }; o.res[o.i].conv = tuConvNew({ kind: 'o', oq: q, res: o.res[o.i], tid: q.tid }); o.draft = ''; o.st = 'graded'; gain(xp); beep(r.data.score >= 5 ? 'ok' : 'bad'); }
   else { o.st = 'q'; o.err = r.code === 'cancelled' ? '' : tuErrMsg(r.code); }
-  tuDraw();
+  tuDraw(tid, 'oral');
   const v = document.getElementById('tu-verdict');
   if (r.ok && v && route.v === 'tutor') v.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
 }
@@ -574,7 +609,7 @@ function tuOralNext(tid) {
     const st = tuStat(); st.oral++; st.best = Math.max(st.best, o.avg);
     gain(10, 'Examen oral terminado');
   }
-  tuDraw(); window.scrollTo(0, 0);
+  tuDraw(tid, 'oral'); window.scrollTo(0, 0);
 }
 function tuOralView(m, tid) {
   const o = tuSess(tid).oral, mix = tid === 'mix', n = o.qs.length || 4;
@@ -599,7 +634,7 @@ function tuOralView(m, tid) {
       rest = `${r.skip ? '' : `<p class="tu-ans"><span class="lab">Tu respuesta</span>${esc(r.ans).replace(/\n/g, '<br>')}</p>`}
       <div class="fb"><div class="verdict tu-v-${tuScoreCls(r.score)}" id="tu-verdict"><span class="tu-score">${r.score}/10</span><span>${r.skip ? 'Sin contestar' : tuScoreWord(r.score)}</span>${r.xp ? `<span class="xpgain">+${r.xp} XP</span>` : ''}</div>
       ${r.bien.length ? `<p class="tu-lab ok">Lo que dijiste bien</p><ul class="tu-list ok">${tuLi(r.bien)}</ul>` : ''}${r.falto.length ? `<p class="tu-lab no">${r.skip ? 'Lo que había que decir' : 'Te faltó'}</p><ul class="tu-list no">${tuLi(r.falto)}</ul>` : ''}
-      ${r.modelo ? `<div class="box pearl"><span class="lab">Respuesta modelo</span><p>${esc(r.modelo).replace(/\n/g, '<br>')}</p></div>` : ''}</div>`;
+      ${r.modelo ? `<div class="box pearl"><span class="lab">Respuesta modelo</span><p>${esc(r.modelo).replace(/\n/g, '<br>')}</p></div>` : ''}${r.conv ? tuConvHTML(r.conv) : ''}</div>`;
     } else if (o.st === 'grade') {
       rest = `<p class="tu-ans"><span class="lab">Tu respuesta</span>${esc(o.draft).replace(/\n/g, '<br>')}</p><div class="seg cy" id="tu-prog" style="--p:0"><i></i></div><p class="small muted" id="tu-progl" aria-live="polite">${TU_THINK} Calificando tu respuesta…</p><button class="btn small" data-act="tuStop" style="align-self:flex-start">Cancelar</button>`;
     } else {
@@ -628,7 +663,7 @@ async function tuCasoNew(tid) {
   if (!tutorOn() || tuBlocked()) return;
   const topic = tid === 'mix' ? tuWeakPick(1, k.last.slice(-3))[0] : tid, kind = k.n % 2 ? 'directa' : 'caso';
   Object.assign(k, { st: 'load', err: '' });
-  tuDraw(); window.scrollTo(0, 0);
+  tuDraw(tid, 'caso'); window.scrollTo(0, 0);
   const r = await tuJSON({ input: tuCasoPrompt(topic, kind, tuCasoSec(topic, k.used), k.hist.slice(-6)), valid: tuValidCaso, model: 'caso', anchor: tuAnchor('caso', tid), expect: 1700 });
   if (TU.off) return;
   if (r.ok) {
@@ -636,7 +671,7 @@ async function tuCasoNew(tid) {
     Object.assign(k, { st: 'q', n: k.n + 1, item: { id: 'ia-' + (++TU.seq), topic, subj: TOP[topic].subj, kind, ref: '', ...r.data }, ord: shuffle([0, 1, 2, 3]), pick: null, conv: null });
     k.hist.push(tuClip(r.data.stem, 150)); k.hist.splice(0, Math.max(0, k.hist.length - 12)); k.last.push(topic); k.last.splice(0, Math.max(0, k.last.length - 6));
   } else { k.st = 'idle'; k.item = null; k.err = r.code === 'cancelled' ? '' : tuErrMsg(r.code); }
-  tuDraw();
+  tuDraw(tid, 'caso');
 }
 function tuCasoPick(tid, oi) {
   const k = tuSess(tid).caso, q = k.item;
@@ -645,7 +680,7 @@ function tuCasoPick(tid, oi) {
   Object.assign(k, { pick: oi, xp: ok ? 5 : 1, st: 'done', conv: tuConvNew({ kind: 'c', q, pick: oi, ord: k.ord, tid: q.topic }) });
   st.casos++; if (ok) st.ok++;
   gain(k.xp); beep(ok ? 'ok' : 'bad');
-  tuDraw();
+  tuDraw(tid, 'caso');
   const f = document.getElementById('tu-fb');
   if (f) f.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
 }
@@ -670,18 +705,19 @@ function tuCasoView(m, tid) {
 
 // ───── Toques y teclado
 const TU_ACT = {
-  tuTopic: (b) => { beep('click'); TU.back = ['topic', b.dataset.t, route.v === 'topic' ? route.b : undefined]; go('tutor', { a: b.dataset.t }); },
-  tuPick: (b) => { beep('click'); TU.back = null; go('tutor', { a: b.dataset.t }); },
+  tuTopic: (b) => { beep('click'); TU.ret = null; TU.back = ['topic', b.dataset.t, route.v === 'topic' ? route.b : undefined]; go('tutor', { a: b.dataset.t }); },
+  tuPick: (b) => { beep('click'); TU.back = null; TU.ret = null; go('tutor', { a: b.dataset.t }); },
   tuBack: () => {
     beep('click');
-    const tid = route.a;
+    const tid = route.a, R = TU.ret;
+    if (route.v === 'tutor' && route.b === 'dudas' && Array.isArray(R) && R[1] === tid) { TU.ret = null; tuReturn(R); return; }
     if (route.v !== 'tutor' || !tid || (tid === 'mix' && !route.b)) go(TU.org === 'home' ? 'home' : 'mas');
     else if (tid === 'mix') go('tutor');
     else if (route.b) go('tutor', { a: tid });
     else if (Array.isArray(TU.back) && TU.back[1] === tid) goBack(TU.back);
     else go('tutor');
   },
-  tuMix: (b) => tuEnter('mix', b.dataset.m),
+  tuMix: (b) => { TU.ret = null; tuEnter('mix', b.dataset.m); },
   tuMode: (b) => tuEnter(route.a, b.dataset.m),
   tuExplain: (b) => {
     const q = QMAP[b.dataset.q], box = b.closest('.tu-x');
@@ -704,13 +740,41 @@ const TU_ACT = {
   tuClear: (b) => { const c = TU.convs.get(+b.dataset.n); if (!c || c.live !== null) return; c.msgs = []; c.err = null; tuConvSync(c); window.scrollTo(0, 0); },
   tuOralNew: () => { const tid = route.a; if (route.b !== 'oral') go('tutor', { a: tid, b: 'oral' }); tuOralStart(tid); },
   tuOralGrade: () => tuOralGrade(route.a),
-  tuOralSkip: () => { const o = tuSess(route.a).oral, q = o.qs[o.i]; if (o.st !== 'q' || !q) return; o.res[o.i] = { ans: '', score: 0, bien: [], falto: q.pts.slice(), modelo: '', skip: true, xp: 0 }; o.st = 'graded'; tuDraw(); },
+  tuOralSkip: () => { const o = tuSess(route.a).oral, q = o.qs[o.i]; if (o.st !== 'q' || !q) return; o.res[o.i] = { ans: '', score: 0, bien: [], falto: q.pts.slice(), modelo: '', skip: true, xp: 0 }; o.res[o.i].conv = tuConvNew({ kind: 'o', oq: q, res: o.res[o.i], tid: q.tid }); o.st = 'graded'; tuDraw(route.a, 'oral'); },
   tuOralNext: () => tuOralNext(route.a),
   // Del punto más débil al chat de ese tema, con la pregunta ya escrita para que solo la envíe
   tuAskAbout: (b) => { const o = tuSess(route.a).oral, q = o.qs[+b.dataset.i]; if (!q) return; const s = tuSess(q.tid), c = s.dudas || (s.dudas = tuConvNew({ kind: 'd', tid: q.tid })); c.draft = tuClip('Explícame esto, que me fue mal en el examen oral: ' + q.q, 600); TU.back = null; go('tutor', { a: q.tid, b: 'dudas' }); },
   tuCasoNew: () => tuCasoNew(route.a),
+  // Respuesta rápida bajo una explicación: «Más fácil», «Un ejemplo», «Lo que preguntan»
+  tuChip: (b) => {
+    const c = TU.convs.get(+b.dataset.n), x = TU_CHIPS.find((y) => y.k === b.dataset.k);
+    if (!c || !x || c.live !== null) return;
+    const ctx = c.msgs.some((m) => m.r === 'a') ? '' : c.kind === 'o' ? ' (la respuesta modelo de esta pregunta del examen oral)' : ' (la explicación de la pregunta de arriba)';
+    tuSend(c, x.u, x.p(ctx), 'chip');
+  },
+  // «No entendí este paso»: abre las dudas del tema y pide de una vez la explicación más fácil, con otra analogía
+  tuStep: (b) => {
+    const tid = b.dataset.t, kind = b.dataset.k, i = +b.dataset.i;
+    const src = kind === 'facil' ? C.facil && C.facil[tid] && C.facil[tid].steps : kind === 'cap' ? C.libro && C.libro[tid] && C.libro[tid].secs : C.lessons[tid] && C.lessons[tid].sections;
+    const st = src && src[i];
+    if (!st || !tutorOn() || !hasContent(tid)) return;
+    if (TU.call) TU.call.ctl.abort();   // lo que estuviera en camino era de otra pantalla
+    if (tuBlocked()) return;
+    beep('click');
+    const h = String(st.h || '').trim(), text = tuCut(tuPlain(st.html), 2400), s = tuSess(tid), c = s.dudas || (s.dudas = tuConvNew({ kind: 'd', tid }));
+    if (c.live !== null) return;
+    TU.back = null; TU.ret = ['topic', tid, route.v === 'topic' ? route.b : undefined, kind, i];
+    go('tutor', { a: tid, b: 'dudas' });
+    tuSend(c, `${kind === 'facil' ? 'No entendí este paso' : 'No entendí esta parte'}: «${tuClip(h, 90)}»`, tuStepPrompt(kind, h, text), 'paso');
+  },
   tuCasoPick: (b) => tuCasoPick(route.a, +b.dataset.o)
 };
+// De regreso a la lección, justo en el paso o la sección de donde salió
+function tuReturn(R) {
+  goBack(R.slice(0, 3));
+  const b = document.querySelector(`[data-act="tuStep"][data-k="${R[3]}"][data-i="${R[4]}"]`), h = R[3] === 'facil' ? document.querySelector('.fchost') : b;
+  if (h) h.scrollIntoView({ block: R[3] === 'facil' ? 'start' : 'center' });
+}
 function tuGrow(el) { if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = Math.min(220, el.scrollHeight + 6) + 'px'; } }
 const TU_CHG = {
   tuDraft: (el) => { const c = TU.convs.get(+el.dataset.n); if (!c) return; c.draft = el.value; tuGrow(el); const b = el.closest('.tu-comp').querySelector('.tu-send'); if (b) b.disabled = c.live !== null || !el.value.trim(); },

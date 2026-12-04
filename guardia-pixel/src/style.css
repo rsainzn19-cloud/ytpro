@@ -844,3 +844,8 @@ textarea.tu-oral{min-height:136px}
 .verdict.tu-v-ok{color:var(--ok)}.verdict.tu-v-mid{color:var(--warn)}.verdict.tu-v-no{color:var(--bad)}
 .tu-load .seg{height:14px}
 body.tu-kb .tabs{display:none}
+.tu-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tu-chip{min-height:44px;padding:8px 14px;background:var(--void);border:2px solid var(--cyan);color:var(--cyan);font:17px/1.2 var(--f-ui);letter-spacing:.04em;box-shadow:0 3px 0 var(--shade)}
+.tu-chip:active{transform:translateY(2px);box-shadow:none}
+.btn.tu-step{align-self:flex-start;margin-top:10px;min-height:44px;gap:8px}
+.btn.small.tu-cta,.tu-view .btn.small{min-height:44px}
