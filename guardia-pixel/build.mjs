@@ -258,7 +258,7 @@ const json = JSON.stringify(C).replace(/</g, '\\u003c');
 const html = read('shell.html')
   .replace('/*CSS*/', () => read('style.css'))
   .replace('/*JSON*/', () => json)
-  .replace('/*APP*/', () => "(() => {\n'use strict';\n" + scenesSrc + '\n' + read('app.js') + '\n})();');
+  .replace('/*APP*/', () => "(() => {\n'use strict';\n" + scenesSrc + '\n' + read('app.js') + '\n' + read('tutor.js') + '\n})();'); // tutor.js: Tutor IA, después de app.js
 const out = OUT ? new URL('file://' + (OUT.startsWith('/') ? OUT : process.cwd() + '/' + OUT)) : new URL('./index.html', import.meta.url);
 writeFileSync(out, html);
 const vids = Object.values(vidWords), vmin = vids.reduce((a, w) => a + w / 150, 0);

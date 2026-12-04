@@ -791,3 +791,56 @@ body.cine-on #hud,body.cine-on #tabs{display:none}
 .xsplay{width:100%}
 .xsctl .sl{grid-template-columns:minmax(0,1fr)}
 .xsctl .sl b{text-align:left}
+
+/* ───── Tutor IA (src/tutor.js): entradas, conversación, examen oral y caso nuevo */
+.tu-view{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tu-toprow{justify-content:space-between;flex-wrap:nowrap}
+.tu-tag{display:inline-flex;align-items:center;gap:6px;font:15px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.tu-h{display:flex;align-items:center;gap:10px}
+.btn.tu-cta{background:var(--void);border-color:var(--cyan);color:var(--cyan)}
+.tu-x{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tu-x>.tu-cta{align-self:flex-start}
+.tu-conv{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tu-msgs{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tu-msgs:empty{display:none}
+.tu-msg{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:3px solid var(--line-2);background:var(--panel-2);box-shadow:0 3px 0 var(--shade);font-size:16px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.tu-msg.bot{border-color:var(--cyan);background:#0C2233}
+.tu-msg.me{align-self:flex-end;max-width:90%;border-color:var(--gold);background:var(--wine)}
+.tu-who{display:flex;align-items:center;gap:6px;font:15px/1.2 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.tu-txt{display:flex;flex-direction:column;gap:8px}
+.tu-txt ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.tu-txt .rule,.tu-rule{border-left:4px solid var(--gold);padding-left:10px;color:var(--gold-3)}
+.tu-txt .out{color:var(--ink-2);font-style:italic}
+.tu-note{font-size:13px;color:var(--ink-3)}
+.tu-think{display:inline-flex;gap:4px;align-items:center;vertical-align:middle;margin-right:4px}
+.tu-think i{width:8px;height:8px;background:var(--cyan);animation:tublink 1s steps(2) infinite}
+.tu-think i:nth-child(2){animation-delay:.2s}
+.tu-think i:nth-child(3){animation-delay:.4s}
+@keyframes tublink{50%{opacity:.2}}
+@media (prefers-reduced-motion:reduce){.tu-think i{animation:none}}
+.tu-sugs{display:flex;flex-direction:column;gap:6px}
+.tu-sug{min-height:44px;padding:8px 10px;text-align:left;background:var(--panel);border:2px solid var(--line-2);color:var(--cyan);font:15px/1.3 var(--f-body)}
+.tu-sug:active{transform:translateY(2px)}
+.tu-err{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px 12px;border:3px solid var(--warn);background:var(--warn-bg);font-size:15px}
+.tu-comp{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.tu-in,textarea.tu-in{font:16px/1.4 var(--f-body)}
+textarea.tu-in{min-height:72px;resize:none}
+textarea.tu-oral{min-height:136px}
+.tu-in::placeholder{color:var(--ink-3)}
+.tu-picks{display:flex;flex-direction:column;gap:6px}
+.tu-pick{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:8px 10px;text-align:left;background:var(--panel-2);border:3px solid var(--line);color:var(--ink);box-shadow:0 3px 0 var(--shade)}
+.tu-pick:active{transform:translateY(2px)}
+.tu-pick .num{font:10px/1 var(--f-px);color:var(--ink-3)}
+.tu-pick .tt{font:19px/1.2 var(--f-ui)}
+.tu-pick .pc{font:17px/1 var(--f-mono);color:var(--ink-2)}
+.tu-pick .pc.lo{color:var(--bad)}.tu-pick .pc.mid{color:var(--warn)}.tu-pick .pc.hi{color:var(--ok)}
+.tu-ans{border-left:4px solid var(--gold);padding-left:12px;font-size:15px;color:var(--ink-2);overflow-wrap:anywhere}
+.tu-ans .lab,.tu-lab{display:block;font:15px/1.4 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.tu-lab.ok{color:var(--ok)}.tu-lab.no{color:var(--warn)}
+.tu-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.tu-list.ok li::marker{color:var(--ok)}.tu-list.no li::marker{color:var(--warn)}
+.tu-score{font:20px/1 var(--f-px)}
+.verdict.tu-v-ok{color:var(--ok)}.verdict.tu-v-mid{color:var(--warn)}.verdict.tu-v-no{color:var(--bad)}
+.tu-load .seg{height:14px}
+body.tu-kb .tabs{display:none}

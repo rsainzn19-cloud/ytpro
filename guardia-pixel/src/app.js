@@ -40,9 +40,9 @@ const fresh = () => ({
   settings: { sound: false, timer: 10, budget: { wk: 90, tue: 150, we: 240 }, vspeed: 1, vvoice: true, vcc: true },
   act: {}, diag: { done: false, ans: {} }, qs: {}, tp: {}, cards: {}, newCards: { date: '', n: 0 },
   err: {}, errFixed: 0, cases: {}, plan: null, checks: {}, ach: {}, spins: 0, sims: [], cardRev: 0,
-  daily: {}, cartas: 0, paid: {}, vid: {}
+  daily: {}, cartas: 0, paid: {}, vid: {}, tutor: { oral: 0, casos: 0, ok: 0, dudas: 0, expl: 0, best: 0 }
 });
-const normalize = (o) => { const f = fresh(); return { ...f, ...o, settings: { ...f.settings, ...o.settings, budget: { ...f.settings.budget, ...(o.settings && o.settings.budget) } }, diag: { ...f.diag, ...o.diag } }; };
+const normalize = (o) => { const f = fresh(); return { ...f, ...o, settings: { ...f.settings, ...o.settings, budget: { ...f.settings.budget, ...(o.settings && o.settings.budget) } }, diag: { ...f.diag, ...o.diag }, tutor: { ...f.tutor, ...(o.tutor && typeof o.tutor === 'object' ? o.tutor : null) } }; };
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -96,7 +96,7 @@ function syncTake(snap, first) {
   if (syncBusy()) { SY.pending = o; return; }
   syncAdopt(o, first ? 'Recuperé tu progreso de tu cuenta' : 'Tu progreso se actualizó desde otro dispositivo');
 }
-const syncBusy = () => (QS && !QS.finished) || (FS && route.v === 'tarjetas') || (VS && VS.playing) || route.v === 'caso';
+const syncBusy = () => (QS && !QS.finished) || (FS && route.v === 'tarjetas') || (VS && VS.playing) || route.v === 'caso' || tutorBusy();
 function syncAdopt(o, msg) {
   const plan = S.plan;
   S = normalize(o); S.plan = plan; SIG = sig(S);
@@ -720,7 +720,7 @@ VIEWS.home = (m) => {
   </section>
   ${S.diag.done ? '' : `<section class="panel cta-diag"><p class="eyebrow">Empieza aquí</p><h2>${diagN ? 'Termina tu diagnóstico' : 'Diagnóstico inicial'}</h2><p class="muted">30 preguntas, 5 por materia, con explicación al momento. Al final ves tus temas débiles en un mapa de calor y el plan se reacomoda día por día hasta el ${fmtLong(addDays(C.exam.date, -1))}.</p>${diagN ? `<div class="seg cy" style="--p:${diagN / 30}"><i></i></div><p class="small muted">${diagN} de 30 respondidas · tu avance se guarda</p>` : ''}<button class="btn gold-btn big" data-act="startDiag">${diagN ? 'Continuar' : 'Empezar'} · unos 25 min</button></section>`}
   <section class="panel"><div class="row"><h2 class="grow">Hoy · ${fmtDay(td)}</h2><span class="dtype">${TYPE_LABEL[dayType(td)]}</span></div>${todayBlocks()}<button class="btn small ghost" data-go="plan" style="align-self:flex-start">Ver el plan completo</button></section>
-  ${mixPanel()}
+  ${mixPanel()}${tutorHomePanel()}
   <div class="duo">
     <button class="tile" data-go="repaso"><span class="eyebrow">Repaso de hoy</span><span class="n">${cq.due.length + cq.fresh.length}</span><span class="t">tarjetas</span><span class="d">${ed} en el cuaderno de errores</span></button>
     <button class="tile" data-go="ruleta"><span class="eyebrow">Ruleta</span><span class="row" style="gap:4px">${C.subjects.map((s) => subjIcon(s.id, 2)).join('')}</span><span class="t">¿Cuál será tu enfermedad?</span><span class="d">Un caso al azar</span></button>
@@ -799,7 +799,7 @@ VIEWS.diagres = (m) => {
   ACT.redoDiag = () => confirmBox('¿Repetir el diagnóstico?', 'Se borran tus respuestas del diagnóstico. Tu XP y tu práctica se quedan.', 'Repetir', () => { S.diag = { done: false, ans: {} }; save(); startDiag(); });
 };
 function missedItem(q) {
-  return `<li><details><summary>${subjChip(q.subj)} ${esc(q.stem.length > 110 ? q.stem.slice(0, 110) + '…' : q.stem)}</summary><div class="stack" style="margin-top:10px"><p><b>Correcta:</b> ${esc(q.opts[q.ans])}</p><p>${esc(q.exp)}</p><p class="ref">${esc(q.ref)}</p></div></details></li>`;
+  return `<li><details><summary>${subjChip(q.subj)} ${esc(q.stem.length > 110 ? q.stem.slice(0, 110) + '…' : q.stem)}</summary><div class="stack" style="margin-top:10px"><p><b>Correcta:</b> ${esc(q.opts[q.ans])}</p><p>${esc(q.exp)}</p><p class="ref">${esc(q.ref)}</p>${tutorExplainBtn(q)}</div></details></li>`;
 }
 
 // ═══════════ Plan
@@ -908,7 +908,7 @@ VIEWS.topic = (m) => {
   const t = TOP[route.a];
   if (!t) { VIEWS.temario(m); return; }
   const s = SUBJ[t.subj], L = C.lessons[t.id], tab = route.b || 'leccion', mm = mastery(t.id), kn = known(t.id);
-  const head = `<button class="btn small ghost" data-go="temario" style="align-self:flex-start">← Temario</button>
+  const head = `${tutorTopHead(t.id, '<button class="btn small ghost" data-go="temario" style="align-self:flex-start">← Temario</button>')}
   <div class="thead"><div class="row">${subjChip(t.subj)}<span class="pri ${t.pri}">Prioridad ${t.pri}</span><span class="small muted">Tema ${t.n} · semana ${t.weeks.join('–')}</span></div><h1>${esc(t.title)}</h1><p class="muted small">${esc(t.sub)}</p>
   <div class="meter" style="grid-template-columns:72px 1fr auto"><span>Dominio</span><div class="seg ${kn ? (mm < 0.45 ? 'bad' : mm < 0.7 ? '' : 'ok') : ''}" style="--p:${kn ? mm : 0}"><i></i></div><span>${kn ? pct(mm) + '%' : '—'}</span></div></div>`;
   if (!L) {
@@ -2244,7 +2244,7 @@ function facilMount(el, tid) {
   ACT.fcans = (b) => {
     const st = D.steps[g.i]; if (g.ans[g.i] != null) return;
     g.ans[g.i] = +b.dataset.i; wsfx(+b.dataset.i === st.check.a ? 'ok' : 'bad');
-    const box = el.querySelector('.fccheck'); if (box) box.innerHTML = fcCheckHTML(st, g.ans[g.i]);
+    const box = el.querySelector('.fccheck'); if (box) box.innerHTML = fcCheckHTML(st, g.ans[g.i], g.ord && g.ord[g.i]);
     const dot = el.querySelectorAll('.fcdots button')[g.i]; if (dot) dot.classList.add('seen');
   };
   ACT.fcdone = () => {
@@ -2254,23 +2254,30 @@ function facilMount(el, tid) {
   };
   facilRender(el, tid);
 }
-function fcCheckHTML(st, a) {
-  return `<p class="aq">✋ Compruébalo: ${esc(st.check.q)}</p><div class="aopts">${st.check.opts.map((o, i) => `<button class="aopt${a != null ? (i === st.check.a ? ' ok' : i === a ? ' no' : '') : ''}" data-act="fcans" data-i="${i}"${a != null ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>${a != null ? `<p class="fvout">${a === st.check.a ? '✓ ' : ''}${esc(st.check.why)}</p>` : ''}`;
+function fcCheckHTML(st, a, ord) {
+  return `<p class="aq">✋ Compruébalo: ${esc(st.check.q)}</p><div class="aopts">${(ord || st.check.opts.map((_, i) => i)).map((i) => `<button class="aopt${a != null ? (i === st.check.a ? ' ok' : i === a ? ' no' : '') : ''}" data-act="fcans" data-i="${i}"${a != null ? ' disabled' : ''}>${esc(st.check.opts[i])}</button>`).join('')}</div>${a != null ? `<p class="fvout">${a === st.check.a ? '✓ ' : ''}${esc(st.check.why)}</p>` : ''}`;
 }
 function facilRender(el, tid) {
   const D = C.facil[tid], g = FC[tid], done = S.facil && S.facil[tid];
   if (!g.open) {
+    g.shown = null;
     el.innerHTML = `<section class="panel facil"><div class="row"><h2 class="grow">🧩 ¿No le entiendes? Empieza desde cero</h2>${done ? '<span class="chip" style="--sc:var(--ok)">Hecho ✓</span>' : ''}</div>
       <p>${esc(D.intro)}</p><p class="small muted">${D.steps.length} pasos cortos con dibujos que puedes tocar · ~10 min</p>
       <button class="btn gold-btn" data-act="fcopen">${done ? 'Repasar' : 'Empezar'} ▶</button></section>`;
     return;
   }
   const st = D.steps[g.i], a = g.ans[g.i], last = g.i === D.steps.length - 1;
+  // Pregunta de control: sus opciones se barajan cada vez que se presenta el paso (como QS.ord en las preguntas), para que
+  // la correcta no tenga lugar fijo: ords[paso][posición en pantalla] = índice en check.opts, que es lo que lleva data-i.
+  // Mientras el paso sigue abierto (g.shown) o si ya se respondió, el orden no cambia.
+  const ords = g.ord || (g.ord = {});
+  if (st.check && (!ords[g.i] || (g.shown !== g.i && a == null))) ords[g.i] = shuffle(st.check.opts.map((_, i) => i));
+  g.shown = g.i;
   el.innerHTML = `<section class="panel facil"><div class="row"><h2 class="grow">🧩 ${esc(D.title)}</h2><button class="btn small ghost" data-act="fcclose" aria-label="Cerrar">✕</button></div>
     <div class="fcdots" role="group" aria-label="Pasos">${D.steps.map((_, i) => `<button class="${i === g.i ? 'on' : g.ans[i] != null ? 'seen' : ''}" data-act="fcdot" data-i="${i}" aria-label="Paso ${i + 1}"></button>`).join('')}</div>
     <h3>${esc(st.h)}</h3><div class="lsec cap">${st.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}</div>
     ${st.vis ? '<div class="fvbox"></div>' : ''}
-    ${st.check ? `<div class="fccheck">${fcCheckHTML(st, a)}</div>` : ''}
+    ${st.check ? `<div class="fccheck">${fcCheckHTML(st, a, ords[g.i])}</div>` : ''}
     <div class="row fcnav"><button class="btn small" data-act="fcgo" data-d="-1"${g.i ? '' : ' disabled'}>◀ Anterior</button><span class="small muted grow" style="text-align:center">${g.i + 1} de ${D.steps.length}</span>${last ? '<button class="btn small gold-btn" data-act="fcdone">Terminar ✓</button>' : '<button class="btn small gold-btn" data-act="fcgo" data-d="1">Siguiente ▶</button>'}</div></section>`;
   if (st.vis && FACIL_VIS[st.vis]) FACIL_VIS[st.vis](el.querySelector('.fvbox'));
 }
@@ -2743,7 +2750,7 @@ function vSlideHTML(x) {
     case 'flow': return `<div class="vs-flow"><span class="h">${esc(v.t)}</span><ol>${v.steps.map((s) => `<li data-r>${esc(s)}</li>`).join('')}</ol></div>`;
     case 'anim': { const s = C.anims[v.id].steps[v.step], m = /<b>(.*?)<\/b>/.exec(s.cap); return `<div class="vs-anim">${esc(v.cap || (m ? m[1].replace(/\.$/, '') : C.anims[v.id].title))}</div>`; }
     case 'case': { const p = v.p || { name: 'Paciente', age: '', sex: 'H', skin: '#D9A07A', hair: '#2A1A12', gown: '#7FC8A9' }; return `<div class="vs-case"><div class="pt">${patientSpr(p, 5)}<span>${esc(p.name)}${p.age ? `, ${p.age} años` : ''}</span></div><div class="tx"><span class="h">${esc(v.t || 'Caso clínico')}</span><p>${esc(v.text)}</p>${v.vit ? `<div class="vit">${Object.entries(v.vit).map(([k, val]) => `<span><b>${esc(k)}</b> ${esc(val)}</span>`).join('')}</div>` : ''}</div></div>`; }
-    case 'quiz': return `<div class="vs-quiz"><span class="h">Pausa · ¿qué harías?</span><p class="q">${esc(v.q)}</p><div class="vopts">${v.opts.map((o, k) => `<button class="vopt" data-act="vpick" data-k="${k}">${LET[k]}. ${esc(o)}</button>`).join('')}</div><div class="vcount"><i></i></div></div>`;
+    case 'quiz': return `<div class="vs-quiz"><span class="h">Pausa · ¿qué harías?</span><p class="q">${esc(v.q)}</p><div class="vopts">${(x.ord || v.opts.map((_, k) => k)).map((oi, k) => `<button class="vopt" data-act="vpick" data-k="${oi}">${LET[k]}. ${esc(v.opts[oi])}</button>`).join('')}</div><div class="vcount"><i></i></div></div>`;
     case 'mnemo': return `<div class="vs-box box mnemo gold">${GEMS}<span class="lab">Mnemotecnia</span><span class="big">${esc(v.t)}</span><p>${esc(v.d)}</p></div>`;
     case 'recap': return `<div class="vs-recap${v.fin ? ' fin' : ''}">${GEMS}<span class="h">${v.fin ? '★ ' : '⚡ '}${esc(v.t)}</span><ol>${v.items.map((it) => `<li data-r>${esc(it)}</li>`).join('')}</ol></div>`;
     case 'tip': return `<div class="vs-box box ${v.kind}"><span class="lab">${v.kind === 'pearl' ? 'Perla de examen' : 'Trampa típica'}</span><p>${esc(v.t)}</p></div>`;
@@ -2828,8 +2835,13 @@ function vProgress() {
   const tm = $('#vtime'); if (tm) tm.textContent = `${mmss(pos)} / ${mmss(VS.total)}`;
 }
 function vShow(i) {
+  const same = VS.i === clamp(i, 0, VS.flat.length - 1) && VS.phase !== 'exp';
   VS.i = clamp(i, 0, VS.flat.length - 1); VS.sent = 0; VS.phase = 'say'; VS.picked = null;
   const x = VS.flat[VS.i], v = x.sc.v;
+  // Pausa con pregunta: las opciones se barajan cada vez que se presenta (como QS.ord en las preguntas), para que la
+  // correcta no tenga lugar fijo. x.ord[posición en pantalla] = índice en v.opts; data-k lleva ese índice y las letras
+  // van en orden visual. Si la misma pausa sigue en pantalla sin responder (se reinicia la escena), conserva el orden.
+  if (v.k === 'quiz' && !(same && x.ord)) x.ord = shuffle(v.opts.map((_, k) => k));
   VS.sents = sentences(x.sc.say);
   const sl = $('#vslide');
   sl.classList.remove('enter'); void sl.offsetWidth; sl.classList.add('enter');
@@ -2905,7 +2917,7 @@ function vQuizReveal(k) {
   hush(); clearLater();
   const x = VS.flat[VS.i], v = x.sc.v;
   VS.phase = 'exp'; VS.picked = k;
-  document.querySelectorAll('#vslide .vopt').forEach((b, j) => { b.disabled = true; if (j === v.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); });
+  document.querySelectorAll('#vslide .vopt').forEach((b) => { const j = +b.dataset.k; b.disabled = true; if (j === v.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); });
   const box = document.querySelector('#vslide .vcount'); if (box) box.classList.remove('run');
   if (k === v.a) {
     VS.combo = (VS.combo || 0) + 1; vfx('ok'); if (VS.combo >= 2) later(() => vfx('combo', VS.combo), 450);
@@ -2934,7 +2946,7 @@ function vEnd() {
   }
 }
 // Gancho para la herramienta de vista previa (tools/preview.cjs): solo existe con #preview en la URL
-if (location.hash === '#preview') window.__gp = { show: (i) => { VS.started = true; vBtn(); vShow(i); document.querySelectorAll('#vslide [data-r]').forEach((r) => r.classList.add('on')); const x = VS.flat[VS.i]; vSub(''); sentences(x.sc.say).forEach((t) => keyTerms(t, x.sc.v).forEach(vConcept)); if (x.sc.v.k === 'quiz') document.querySelectorAll('#vslide .vopt').forEach((b, j) => j === x.sc.v.a && b.classList.add('ok')); return VS.flat.length; },
+if (location.hash === '#preview') window.__gp = { show: (i) => { VS.started = true; vBtn(); vShow(i); document.querySelectorAll('#vslide [data-r]').forEach((r) => r.classList.add('on')); const x = VS.flat[VS.i]; vSub(''); sentences(x.sc.say).forEach((t) => keyTerms(t, x.sc.v).forEach(vConcept)); if (x.sc.v.k === 'quiz') document.querySelectorAll('#vslide .vopt').forEach((b) => +b.dataset.k === x.sc.v.a && b.classList.add('ok')); return VS.flat.length; },
   // Frases que se graban por tema (tools/narrate): video, explicaciones de quiz, repasos y pasos de la animación
   smear: (id) => { const cv = document.createElement('canvas'); smearDraw(cv, id, 42, true); return cv.toDataURL(); },
   facts: (id) => ecgFacts(id), hsraw: (id, man, at) => Array.from(hsSynth(id, man, at), (v) => Math.round(v * 32767)), hs: (id, man, at) => { const d = hsSynth(id, man, at); let mx = 0, e = 0; for (const v of d) { mx = Math.max(mx, Math.abs(v)); e += v * v; } return [mx, Math.sqrt(e / d.length)]; },
@@ -3077,7 +3089,7 @@ VIEWS.quiz = (m) => {
     <div class="verdict ${r.ok ? 'ok' : 'no'}">${r.ok ? '✓ Correcto' : '✗ Incorrecto'}<span class="xpgain">+${r.xp} XP</span></div>
     <p>${esc(q.exp)}</p>
     <ul class="why">${ord.map((oi, k) => `<li><b>${LET[k]}</b><span>${oi === q.ans ? '<strong>Es la correcta.</strong>' : esc(q.why[oi])}</span></li>`).join('')}</ul>
-    <p class="ref">Fuente: ${esc(q.ref)}</p></div>` : '';
+    <p class="ref">Fuente: ${esc(q.ref)}</p>${tutorExplainBtn(q, r.pick, ord)}</div>` : '';
   m.innerHTML = `
   <div class="qhead"><button class="btn small ghost" data-act="qexit">Salir</button><div class="grow"><b>${esc(QS.title)}</b><span class="qprog">${QS.mode === 'boss' ? `Pregunta ${QS.i + 1}` : `${idx}/${n}`}</span></div>
   ${QS.mode === 'boss' ? `<div class="lives" aria-label="${QS.lives} vidas">${[0, 1, 2].map((k) => lifeIcon(k < QS.lives)).join('')}</div>` : ''}
@@ -3157,6 +3169,9 @@ function enterNode() {
   if (n.vit) Object.assign(CS.vit, n.vit);
   if (n.ecg) CS.ecg = n.ecg;
   CS.pick = null; CS.timeout = false; CS.t0 = Date.now();
+  // Cuál de las dos opciones sale primero se decide al azar en cada decisión, para que la correcta no tenga lugar fijo.
+  // Todo lo demás (resultado, signos, ECG, vidas, resumen) sigue a la opción elegida por su clave (A o B del contenido).
+  CS.ord = shuffle(['A', 'B']);
 }
 function vitalsHTML() {
   const v = CS.vit, c = CS.c;
@@ -3182,10 +3197,10 @@ VIEWS.caso = (m) => {
   ${n.text ? `<p class="scene">${esc(n.text)}</p>` : ''}
   <h2>${esc(n.q)}</h2>
   ${timerOn ? `<div class="tbar" id="tbar" role="progressbar" aria-label="Tiempo para decidir" aria-valuemin="0" aria-valuemax="${S.settings.timer}"><i></i></div>` : ''}
-  <div class="ab">${['A', 'B'].map((k) => {
+  <div class="ab">${(CS.ord || ['A', 'B']).map((k, j) => {
     let cls = '';
     if (picked) cls = n[k].ok ? ' right' : k === picked ? ' wrong' : '';
-    return `<button class="abbtn${cls}" data-act="cpick" data-k="${k}"${picked ? ' disabled' : ''}><span class="k">${k}</span><span>${esc(n[k].t)}</span></button>`;
+    return `<button class="abbtn${cls}" data-act="cpick" data-k="${k}"${picked ? ' disabled' : ''}><span class="k">${LET[j]}</span><span>${esc(n[k].t)}</span></button>`;
   }).join('')}</div>
   ${picked ? `<div class="outcome ${opt.ok ? 'ok' : 'no'}" id="outc"><div class="verdict ${opt.ok ? 'ok' : 'no'}">${opt.ok ? '✓ Buena decisión' : CS.timeout ? '⏱ Se te fue el tiempo' : '✗ Mala decisión'}</div><p>${esc(opt.res)}</p><p><b>Por qué:</b> ${esc(n.why)}</p></div>
   <button class="btn gold-btn big" data-act="cnext">${CS.i + 1 >= c.nodes.length || CS.lives <= 0 ? 'Ver el resumen' : 'Continuar'}</button>` : ''}`;
@@ -3323,7 +3338,7 @@ VIEWS.perlas = (m) => {
 // ═══════════ Más: herramientas
 VIEWS.mas = (m) => {
   const tiles = [
-    ['plan', 'Plan', 'Día por día hasta el examen'], ['diag', 'Diagnóstico', S.diag.done ? 'Ver tu mapa de calor' : '30 preguntas para empezar'],
+    ...tutorTile(), ['plan', 'Plan', 'Día por día hasta el examen'], ['diag', 'Diagnóstico', S.diag.done ? 'Ver tu mapa de calor' : '30 preguntas para empezar'],
     ['sim', 'Simulacro', 'Con reloj, como el examen'], ['taller', 'Taller', 'Algoritmos, ECG, gasometría y simuladores'], ['calc', 'Calculadoras', 'Escalas que te explican el resultado'],
     ['comp', 'Comparadores', 'Lado a lado: × '], ['ruleta', 'Ruleta', '¿Cuál será tu enfermedad?'],
     ['videos', 'Videos', 'Un video por tema, con voz'], ['perlas', 'Perlas', 'Repaso final de un vistazo'], ['logros', 'Logros', `${Object.keys(S.ach).length} de ${ACH.length}`],
