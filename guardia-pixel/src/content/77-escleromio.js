@@ -192,7 +192,7 @@ export default {
   cases: [
     { id: 'g-escleromio', topic: 'escleromio', subj: 'reuma',
       title: 'La presión que se disparó', place: 'Urgencias',
-      patient: { name: 'Sra. Elena', age: 46, sex: 'M', skin: '#E2B08A', hair: '#3A2A1E', gown: '#C6E84A' },
+      patient: { name: 'Sra. Rocío', age: 46, sex: 'M', skin: '#E2B08A', hair: '#3A2A1E', gown: '#C6E84A' },
       intro: 'Esclerosis sistémica difusa de 1 año (anti-RNA pol III). Le dieron prednisona 40 mg hace 10 días por artralgias. Hoy cefalea intensa y visión borrosa.',
       extra: { label: 'Cr', unit: 'mg/dL' },
       start: { FC: 98, PAS: 208, PAD: 118, SpO2: 96, FR: 18, X: 2.4 },

@@ -180,7 +180,7 @@ export default {
     q({ id: 'asma-17', dif: 2, stem: 'Paciente con asma bien controlada por 3 meses con CSI-LABA dosis media. ¿Qué haces?', opts: ['Suspender todo', 'Bajar de escalón (reducir la dosis de CSI)', 'Subir', 'Agregar biológico', 'Esteroide oral'], ans: 1,
       exp: 'Con control sostenido se reduce a la dosis mínima eficaz, sin suspender el CSI.', why: ['Riesgo de crisis.', '', 'No.', 'No.', 'No.'], ref: 'GINA 2024' }),
     q({ id: 'asma-18', dif: 2, stem: 'En una crisis asmática, ¿cuál es la meta de saturación de O₂ en adultos?', opts: ['100 %', '93–95 %', '85–88 %', '80 %', 'Irrelevante'], ans: 1,
-      exp: 'Se titula O₂ a 93–95 %; la hiperoxia tampoco es beneficiosa.', why: ['Innecesario.', '', 'Es meta en EPOC con hipercapnia.', 'Insuficiente.', 'Incorrecto.'], ref: 'GINA 2024' }),
+      exp: 'Se titula O₂ a 93–95 %; la hiperoxia tampoco es beneficiosa.', why: ['Innecesario.', '', 'Insuficiente: incluso en EPOC hipercápnico la meta es 88–92 %.', 'Insuficiente.', 'Incorrecto.'], ref: 'GINA 2024' }),
     q({ id: 'asma-19', dif: 2, stem: 'Joven con disnea y sibilancias solo con el ejercicio. ¿Tratamiento?', opts: ['Nada', 'Budesonida-formoterol antes del ejercicio (o SABA + CSI)', 'Antibiótico', 'Prednisona diaria', 'Teofilina'], ans: 1,
       exp: 'El broncoespasmo inducido por ejercicio se previene con inhalación previa; si hay asma de base, controlador.', why: ['Tiene síntomas.', '', 'No.', 'Excesivo.', 'No.'], ref: 'GINA 2024' }),
     q({ id: 'asma-20', dif: 2, stem: '¿Qué hallazgo de laboratorio esperas al inicio de una crisis asmática moderada?', opts: ['Acidosis respiratoria', 'Alcalosis respiratoria (PaCO₂ baja)', 'Acidosis metabólica grave', 'Hipercapnia marcada', 'Normal siempre'], ans: 1,

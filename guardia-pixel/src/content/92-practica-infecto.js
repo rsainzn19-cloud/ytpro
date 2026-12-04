@@ -8,7 +8,7 @@ export default {
         esta: { q: 'Estafilococo: ¿ya tienes antibiograma?', opts: [{ t: 'Sensible a oxacilina (MSSA)', go: 'mssa' }, { t: 'Resistente (MRSA) o aún sin antibiograma en hospitalizado grave', go: 'mrsa' }] },
         gneg: { q: 'Gramnegativo: ¿qué perfil?', opts: [{ t: 'Pseudomonas', go: 'pseudo' }, { t: 'Enterobacteria productora de BLEE', go: 'blee' }, { t: 'E. coli sensible en cistitis no complicada', go: 'cist' }] },
         mssa: { end: 'Cefazolina u oxacilina (dicloxacilina oral)', d: 'Un betalactámico antiestafilocócico es superior a la vancomicina contra MSSA: desescala siempre.' },
-        mrsa: { end: 'Vancomicina (o linezolid; daptomicina si no es pulmón)', d: 'Mide niveles de vancomicina por riesgo renal. Ceftarolina es la única cefalosporina que cubre MRSA.' },
+        mrsa: { end: 'Vancomicina (o linezolid; daptomicina si no es pulmón)', d: 'Mide niveles de vancomicina por riesgo renal. Ceftarolina y ceftobiprol son las cefalosporinas que cubren MRSA.' },
         pseudo: { end: 'Piperacilina-tazobactam, cefepime o meropenem', d: 'También ceftazidima, aztreonam (alergia), ciprofloxacino o un aminoglucósido según el antibiograma.' },
         blee: { end: 'Carbapenémico', d: 'Meropenem en grave; ertapenem si no hay riesgo de Pseudomonas. Las cefalosporinas fallan aunque el reporte diga sensible.' },
         cist: { end: 'Nitrofurantoína 5 días o fosfomicina dosis única', d: 'No sirven en pielonefritis ni con TFG menor de 30 (nitrofurantoína).' },

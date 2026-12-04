@@ -6,7 +6,7 @@ const SRC = { short: 'De tu Guía Infecto', vs: 'tu guía', name: 'Guía Infecto
 export default {
   lessons: {
     vacunas: {
-      hook: 'Las vacunas vivas (triple viral, varicela, fiebre amarilla, BCG) están contraindicadas en embarazo e inmunosupresión grave. Todos los adultos: influenza cada año y Td cada 10 años (Tdap en cada embarazo). A los 50: zóster recombinante; a los 65 (o antes con riesgo): neumococo.',
+      hook: 'Las vacunas vivas (triple viral, varicela, fiebre amarilla, BCG) están contraindicadas en embarazo e inmunosupresión grave. Todos los adultos: influenza cada año y Td cada 10 años (Tdap en cada embarazo). A los 50: zóster recombinante y neumococo conjugada (PCV20 o PCV21; antes si hay riesgo).',
       nn: [], yt: 'adult immunization schedule live vaccines contraindications',
       video: [
         { ch: 'Vivas o inactivadas', sc: [
@@ -24,8 +24,8 @@ export default {
         { ch: 'El esquema del adulto', sc: [
           { v: { k: 'list', t: 'Para todos', items: ['Influenza: cada año', 'Tdap una vez; Td o Tdap cada 10 años', 'Hepatitis B: 19 a 59 años', 'COVID según recomendación vigente'] },
             say: 'Para todos los adultos: influenza cada año. Tdap una vez en la vida y después refuerzo de tétanos cada diez años. Hepatitis B de los diecinueve a los cincuenta y nueve años. Y COVID según la recomendación vigente.' },
-          { v: { k: 'vs', a: 'Vacuna', b: 'A quién', rows: [['Zóster recombinante', '50 años o más; 19 si inmunosuprimido', '2 dosis, aunque ya haya tenido zóster'], ['Neumococo PCV20 o 21', '50 años o más', '19 a 49 con riesgo'], ['VSR', '75 o más; 60 a 74 con riesgo', 'Embarazo 32 a 36 semanas'], ['VPH', 'Hasta 26 años', '27 a 45: decisión compartida']] },
-            say: 'Por edad: zóster recombinante desde los cincuenta años, o desde los diecinueve si hay inmunosupresión, en dos dosis, aunque ya haya tenido zóster. Neumococo conjugada de veinte o veintiún serotipos desde los cincuenta, o antes si hay riesgo como diabetes, EPOC o asplenia. Virus sincitial respiratorio desde los setenta y cinco, o de sesenta a setenta y cuatro con riesgo. Y VPH hasta los veintiséis años.' },
+          { v: { k: 'vs', a: 'Vacuna', b: 'A quién', rows: [['Zóster recombinante', '50 años o más; 19 si inmunosuprimido', '2 dosis, aunque ya haya tenido zóster'], ['Neumococo PCV20 o 21', '50 años o más', '19 a 49 con riesgo'], ['VSR', '75 o más; 50 a 74 con riesgo', 'Embarazo 32 a 36 semanas'], ['VPH', 'Hasta 26 años', '27 a 45: decisión compartida']] },
+            say: 'Por edad: zóster recombinante desde los cincuenta años, o desde los diecinueve si hay inmunosupresión, en dos dosis, aunque ya haya tenido zóster. Neumococo conjugada de veinte o veintiún serotipos desde los cincuenta, o antes si hay riesgo como diabetes, EPOC o asplenia. Virus sincitial respiratorio desde los setenta y cinco, o de cincuenta a setenta y cuatro con riesgo. Y VPH hasta los veintiséis años.' },
           { v: { k: 'tip', kind: 'pearl', t: 'La vacuna de zóster recombinante es inactivada: sirve en inmunosuprimidos y se pone aunque ya haya tenido zóster.' },
             say: 'Perla: la vacuna recombinante contra zóster es inactivada, así que se puede poner en inmunosuprimidos, y se aplica aunque el paciente ya haya tenido zóster, porque puede repetir.' },
           { v: { k: 'quiz', q: 'Marta va a iniciar adalimumab. ¿Puede recibir la vacuna de zóster?', opts: ['No, es viva', 'Sí, la recombinante es inactivada', 'Solo si los CD4 son mayores de 200'], a: 1 },
@@ -68,7 +68,7 @@ export default {
 <tr><td><b>Td/Tdap</b></td><td>Tdap una vez; refuerzo Td/Tdap cada 10 años; Tdap en cada embarazo; heridas: refuerzo si &gt;5 años (sucias) o &gt;10 (limpias)</td></tr>
 <tr><td><b>Zóster recombinante</b> (RZV)</td><td>≥50 años (≥19 si inmunosuprimidos), 2 dosis separadas 2–6 meses, aunque haya tenido zóster</td></tr>
 <tr><td><b>Neumococo</b></td><td>≥50 años (ACIP 2024; antes ≥65) y 19–49 con riesgo (DM, EPOC, IC, ERC, tabaco, alcohol, asplenia, inmunosupresión, implante coclear, fístula de LCR): <b>PCV20 o PCV21</b> (o PCV15 → PPSV23)</td></tr>
-<tr><td><b>VSR</b></td><td>≥75 años; 60–74 con riesgo (ACIP 2024); embarazo 32–36 semanas</td></tr>
+<tr><td><b>VSR</b></td><td>≥75 años; 50–74 con riesgo (ACIP 2025); embarazo 32–36 semanas</td></tr>
 <tr><td><b>VPH</b></td><td>Hasta 26 años (27–45 decisión compartida); 2 dosis si se inicia &lt;15 años, 3 si ≥15</td></tr>
 <tr><td><b>Hepatitis B</b></td><td>Todos 19–59 años; ≥60 con riesgo (DM, diálisis, VIH, salud)</td></tr>
 <tr><td>Hepatitis A</td><td>Riesgo: hepatopatía crónica, viajeros, HSH, drogas, VIH, sin techo</td></tr>
@@ -95,11 +95,11 @@ export default {
 <li>Alergia al huevo → influenza <b>sí</b>.</li>
 </ul>` }
       ],
-      mnemo: { t: 'Vivas: SRP, varicela, fiebre amarilla, BCG, influenza nasal', d: 'No en embarazo ni inmunosupresión grave. Todos: influenza anual y Td cada 10 años. 50: zóster recombinante. 50–65: neumococo conjugada.' },
+      mnemo: { t: 'Vivas: SRP, varicela, fiebre amarilla, BCG, influenza nasal', d: 'No en embarazo ni inmunosupresión grave. Todos: influenza anual y Td cada 10 años. 50: zóster recombinante y neumococo conjugada.' },
       pearl: 'La vacuna recombinante de zóster se aplica aunque el paciente ya haya tenido herpes zóster y también en inmunosuprimidos (no es viva).',
       trap: 'La alergia al huevo ya no contraindica la vacuna de influenza; lo que la contraindica es la anafilaxia a una dosis previa.',
       guide: [
-        'ACIP 2024: neumococo conjugada (PCV20 o PCV21) a todos desde los 50 años; VSR a ≥75 y a 60–74 con riesgo.',
+        'ACIP 2024: neumococo conjugada (PCV20 o PCV21) a todos desde los 50 años; VSR a ≥75 y a 50–74 con riesgo (ACIP 2025).',
         'Tu guía usa PCV13 + PPSV23 a los ≥65; hoy se usa PCV20/PCV21 en dosis única (o PCV15 seguida de PPSV23) desde los 50.'
       ],
       refs: [
@@ -133,7 +133,7 @@ export default {
     ['Tdap en embarazo', 'Semanas 27–36 de cada embarazo'],
     ['Zóster recombinante', '≥50 años, 2 dosis; aunque haya tenido zóster'],
     ['Neumococo (ACIP 2024)', 'PCV20 o PCV21 desde los 50 años o con riesgo'],
-    ['VSR', '≥75 años; 60–74 con riesgo'],
+    ['VSR', '≥75 años; 50–74 con riesgo'],
     ['VPH', 'Hasta 26 años'],
     ['Asplenia', 'Neumococo, meningococo ACWY y B, Hib'],
     ['Alergia al huevo', 'No contraindica influenza'],
@@ -168,7 +168,7 @@ export default {
     q({ id: 'vacunas-13', dif: 2, stem: 'Paciente en hemodiálisis sin anti-HBs. ¿Qué vacuna es prioritaria?', opts: ['Fiebre amarilla', 'Hepatitis B (dosis alta) y verificar respuesta', 'BCG', 'Rotavirus', 'Dengue'], ans: 1,
       exp: 'Alto riesgo de VHB en diálisis; menor respuesta: dosis alta y medir anti-HBs.', why: ['No.', '', 'No.', 'No.', 'No.'], ref: 'CDC 2025' }),
     q({ id: 'vacunas-14', dif: 2, stem: 'Mujer de 76 años sin vacuna contra VSR. ¿Recomendación?', opts: ['No indicada', 'Una dosis de vacuna contra VSR', 'Anual', 'Solo si tiene EPOC', 'Solo en embarazo'], ans: 1,
-      exp: 'ACIP 2024: ≥75 años una dosis (60–74 si hay riesgo).', why: ['Sí está indicada.', '', 'No es anual.', 'A los 75 no necesita riesgo.', 'También en ancianos.'], ref: 'ACIP 2024' }),
+      exp: 'ACIP 2025: ≥75 años una dosis (50–74 si hay riesgo).', why: ['Sí está indicada.', '', 'No es anual.', 'A los 75 no necesita riesgo.', 'También en ancianos.'], ref: 'ACIP 2024' }),
     q({ id: 'vacunas-15', dif: 2, stem: 'Persona mordida por un perro callejero que no se puede observar, sin vacuna antirrábica previa. ¿Conducta?', opts: ['Solo antibiótico', 'Lavar la herida + inmunoglobulina antirrábica + vacuna (días 0, 3, 7, 14)', 'Solo vacuna 1 dosis', 'Observar', 'Solo Td'], ans: 1,
       exp: 'Profilaxis posexposición completa en no vacunados.', why: ['Insuficiente.', '', 'Insuficiente.', 'Peligroso.', 'Insuficiente (aunque también se revisa tétanos).'], ref: 'ACIP' })
   ]

@@ -260,10 +260,10 @@ export default {
       ref: 'ACG 2023 celiaca' }),
 
     q({ id: 'diarrea-05', dif: 2,
-      stem: 'Paciente con anti-TTG positiva. Antes de la endoscopia, decidió dejar el gluten por su cuenta hace 2 meses. ¿Qué le indicas?',
+      stem: 'Paciente con anti-TTG positiva hace un año. Antes de la endoscopia dejó el gluten por su cuenta; lleva 12 meses sin él y hoy su anti-TTG ya es negativa. ¿Qué le indicas?',
       opts: ['Continuar sin gluten y no hacer biopsia', 'Reintroducir gluten (prueba de provocación) antes de la biopsia', 'Hacer la biopsia de inmediato', 'Pedir HLA y con eso confirmar', 'Iniciar budesonida'],
       ans: 1,
-      exp: 'Sin gluten, la mucosa se recupera y la biopsia puede salir normal. Se reintroduce gluten (~3 g/día por 2–6 semanas o más) antes de la biopsia.',
+      exp: 'Tras meses sin gluten y con serología ya negativa, la mucosa se recupera y la biopsia puede salir normal. Se reintroduce gluten (~3 g/día por 2–6 semanas o más) antes de la biopsia.',
       why: ['No se confirmaría el diagnóstico.', '', 'Podría salir falsamente normal.', 'El HLA no confirma.', 'No está indicada.'],
       ref: 'ACG 2023 celiaca' }),
 

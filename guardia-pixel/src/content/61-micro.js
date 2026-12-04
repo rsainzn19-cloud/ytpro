@@ -99,7 +99,7 @@ export default {
       pearl: 'Toma los hemocultivos (2 sets de sitios distintos) antes de la primera dosis de antibiótico: una sola dosis puede negativizarlos.',
       trap: 'S. aureus en un solo hemocultivo nunca es contaminante: requiere tratamiento, eco y búsqueda de foco.',
       guide: [
-        'CLSI/EUCAST: la categoría “I” ahora significa “sensible a exposición aumentada” (dosis altas), no “dudoso”.',
+        'EUCAST (2019): la categoría “I” ahora significa “sensible a exposición aumentada” (dosis altas), no “dudoso”; CLSI conserva “intermedio” y “sensible dependiente de dosis”.',
         'Tu guía incluye medios clásicos; en la práctica la identificación se hace cada vez más por MALDI-TOF y PCR.'
       ],
       refs: [

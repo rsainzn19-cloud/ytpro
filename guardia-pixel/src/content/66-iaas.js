@@ -50,8 +50,8 @@ export default {
             exp: 'Vancomicina oral o fidaxomicina por diez días: es un episodio grave. El metronidazol oral ya no es de primera línea, y la loperamida está contraindicada porque favorece el megacolon.' }
         ] },
         { ch: 'Personal de salud y cierre', sc: [
-          { v: { k: 'big', h: 'Pinchazo con aguja hueca', t: 'Regla de 3', s: 'Riesgo de transmisión: VHB ~30% (no vacunado), VHC ~3%, VIH ~0.3%.' },
-            say: 'Para el personal de salud, la regla de tres: después de un pinchazo con aguja hueca, el riesgo de contagio es de treinta por ciento para hepatitis B en no vacunados, alrededor de tres por ciento para hepatitis C y cero punto tres por ciento para VIH. Se lava con agua y jabón, se reporta, se toman pruebas basales y se inicia profilaxis de VIH en menos de setenta y dos horas si aplica.' },
+          { v: { k: 'big', h: 'Pinchazo con aguja hueca', t: 'Regla de 3', s: 'Riesgo de transmisión: VHB ~30% (no vacunado), VHC ~1.8%, VIH ~0.3%.' },
+            say: 'Para el personal de salud, la regla de tres: después de un pinchazo con aguja hueca, el riesgo de contagio es de treinta por ciento para hepatitis B en no vacunados, alrededor de uno punto ocho por ciento para hepatitis C, aunque la regla lo redondea a tres, y cero punto tres por ciento para VIH. Se lava con agua y jabón, se reporta, se toman pruebas basales y se inicia profilaxis de VIH en menos de setenta y dos horas si aplica.' },
           { v: { k: 'list', t: 'Doña Teresa: final del caso', items: ['C. difficile grave: vancomicina oral', 'Aislamiento de contacto, agua y jabón', 'Suspender levofloxacino y el IBP', 'Retirar la sonda que ya no necesita', 'Catéter central: revisar si sigue indicado'] },
             say: 'Doña Teresa tiene difficile grave: recibe vancomicina oral, queda en aislamiento de contacto con lavado de manos con agua y jabón, y se suspenden el levofloxacino y el inhibidor de bomba. Además se retira la sonda urinaria, que ya no necesitaba, y se revisa si el catéter central sigue indicado.' },
           { v: { k: 'tip', kind: 'pearl', t: 'Cada día, pregunta: ¿este paciente todavía necesita la sonda, el catéter y el antibiótico? Retirar a tiempo es la mejor prevención.' },
@@ -128,10 +128,10 @@ export default {
         '5 grandes: sitio quirúrgico, neumonía nosocomial, IVU por catéter, torrente sanguíneo, gastrointestinales.',
         'Sitio quirúrgico: E. coli y S. aureus; superficial (30 d) o profunda (30–90 d); profilaxis antibiótica antes de la cirugía.',
         'NIH &gt;48 h de ingreso; NAV &gt;48 h de intubación; Pseudomonas, MRSA, Acinetobacter, Enterobacter.',
-        'IVU por catéter: cultivo con síntomas + catéter &gt;48 h; bacteriuria asintomática solo se trata en embarazo, cirugía urológica y trasplante.',
+        'IVU por catéter: cultivo con síntomas + catéter &gt;48 h; bacteriuria asintomática solo se trata en embarazo y antes de cirugía urológica.',
         'C. difficile: antibióticos en las últimas 8 semanas; GDH → toxinas → PCR; fidaxomicina o vancomicina oral; trasplante fecal en recurrencia. Retirar catéter con hongos, hipotensión, MRSA o bacteriemia &gt;72 h.'
       ],
-      ojo: ['La profilaxis quirúrgica se da <b>en los 60 minutos previos a la incisión</b> (no 24 h antes, como dice tu guía).'],
+      ojo: ['La profilaxis quirúrgica se da <b>en los 60 minutos previos a la incisión</b> (no 24 h antes, como dice tu guía).', 'La bacteriuria asintomática <b>no</b> se trata en trasplante renal (&gt;1 mes) ni en otros trasplantes; solo en embarazo y antes de cirugía urológica con sangrado de mucosa (IDSA 2019).'],
       cards: [['Profilaxis quirúrgica', 'Cefazolina en los 60 min previos a la incisión']] }
   },
 

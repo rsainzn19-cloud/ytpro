@@ -22,7 +22,7 @@ export default {
         { tag: 'Diagnóstico', ecg: 'tachy',
           text: 'Hemólisis intravascular, Coombs negativo, células mordidas. El antibiótico fue TMP-SMX.',
           q: '¿Qué es y qué haces?',
-          A: { t: 'Déficit de G6PD: suspender el oxidante, hidratar y transfundir si es grave', ok: true, res: 'Hb estable en 7.6 tras 1 unidad; orina más clara.', vit: { X: 8.4, FC: 98 } },
+          A: { t: 'Déficit de G6PD: suspender el oxidante, hidratar y transfundir si es grave', ok: true, res: 'Hb sube a 8.4 tras 1 unidad y se mantiene; orina más clara.', vit: { X: 8.4, FC: 98 } },
           B: { t: 'Prednisona por AHAI', ok: false, res: 'No es autoinmune: el esteroide no ayuda.' },
           why: 'Oxidante (sulfa, habas) + Coombs negativo + Heinz/células mordidas = G6PD.' },
         { tag: 'Medición', ecg: 'normal', vit: { FC: 88 },

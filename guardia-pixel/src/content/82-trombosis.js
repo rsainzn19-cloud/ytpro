@@ -181,7 +181,7 @@ export default {
       nodes: {
         emb: { q: '¿Embarazo o lactancia?', opts: [{ t: 'Sí', go: 'hbpm' }, { t: 'No', go: 'esp' }] },
         esp: { q: '¿Válvula mecánica, SAF triple positivo, estenosis mitral o diálisis?', opts: [{ t: 'Sí', go: 'warf' }, { t: 'No', go: 'acod' }] },
-        acod: { q: 'ACOD (apixabán o rivaroxabán). ¿Qué provocó la trombosis?', opts: [{ t: 'Cirugía o trauma (factor mayor transitorio)', go: 'tres' }, { t: 'Nada (no provocada)', go: 'ext' }, { t: 'Cáncer activo', go: 'cancer' }] },
+        acod: { q: 'ACOD (apixabán o rivaroxabán). ¿Qué provocó la trombosis?', opts: [{ t: 'Factor transitorio (cirugía, trauma, estrógenos)', go: 'tres' }, { t: 'Nada (no provocada)', go: 'ext' }, { t: 'Cáncer activo', go: 'cancer' }] },
         hbpm: { end: 'HBPM', d: 'Durante el embarazo y ≥6 semanas posparto.' },
         warf: { end: 'Warfarina (INR 2–3)', d: 'Traslape con heparina ≥5 días y hasta INR en rango 24 h.' },
         tres: { end: 'ACOD por 3 meses', d: 'Sin estudio de trombofilia.' },

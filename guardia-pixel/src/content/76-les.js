@@ -5,7 +5,7 @@ const q = (o) => ({ ...T, ...o });
 export default {
   lessons: {
     les: {
-      hook: 'Mujer joven con artritis, eritema malar, citopenias y proteinuria: ANA (la entrada) → anti-DNAdc y anti-Sm (específicos) → complemento bajo (actividad). Todos llevan hidroxicloroquina. Si hay trombosis o abortos: busca antifosfolípidos y anticoagula con warfarina.',
+      hook: 'Mujer joven con artritis, eritema malar, citopenias y proteinuria: ANA (la entrada) → anti-DNAdc y anti-Sm (específicos) → complemento bajo (actividad). Todos llevan hidroxicloroquina. Si hay trombosis o abortos: busca antifosfolípidos; trombosis → warfarina, embarazo → HBPM + aspirina.',
       nn: [], yt: 'systemic lupus erythematosus antiphospholipid syndrome',
       video: [
         { ch: 'La enfermedad de los mil disfraces', sc: [

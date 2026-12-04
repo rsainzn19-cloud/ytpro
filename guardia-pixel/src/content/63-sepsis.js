@@ -78,7 +78,7 @@ export default {
 <li>Metas: PAM ≥65, uresis ≥0.5 mL/kg/h, lactato descendente, llenado capilar normal. Glucosa 144–180 mg/dL. Transfusión con Hb &lt;7. Profilaxis de TEV y de úlcera de estrés (si hay riesgo de sangrado).</li>
 <li>Ventilación protectora en SDRA (6 mL/kg de peso ideal, presión meseta &lt;30, prono si PaO₂/FiO₂ &lt;150).</li>
 <li><b>Desescalar</b> al tener cultivos; duración corta (5–7 días en la mayoría); procalcitonina ayuda a suspender.</li>
-<li>No se recomienda: bicarbonato con pH ≥7.2 (salvo LRA grave), almidones (hidroxietil almidón), vitamina C de rutina.</li>
+<li>No se recomienda: bicarbonato para la acidosis láctica (solo considerarlo si pH ≤7.2 con LRA grave), almidones (hidroxietil almidón), vitamina C de rutina.</li>
 </ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `
 <ul>

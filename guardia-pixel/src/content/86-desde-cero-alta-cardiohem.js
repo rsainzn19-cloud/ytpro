@@ -6,12 +6,13 @@ export default {
     ic: { title: 'Insuficiencia cardiaca desde cero', intro: 'Piensa en la bomba de agua de un edificio que ya no alcanza. Al final vas a poder explicar cada síntoma, leer el BNP y el eco, y escoger el tratamiento crónico y el de urgencias.',
       steps: [
         { h: '1. Una bomba que no alcanza', html: `
-<p>El corazón es la <b>bomba de agua</b> de un edificio: recibe el agua (la sangre que regresa por las venas) y la empuja a todos los pisos (los órganos).</p>
+<p>El corazón es la <b>bomba de agua</b> de un edificio. Su <b>tanque</b> (el ventrículo izquierdo) se llena con la sangre que regresa y la empuja a todos los pisos (los órganos).</p>
 <p>En la <b>insuficiencia cardiaca (IC)</b> la bomba ya no mueve lo que el cuerpo necesita. Puede fallar de dos maneras:</p>
-<ul><li><b>No empuja</b>: el músculo está débil y en cada latido saca poca sangre. El porcentaje que saca es la <b>FEVI</b> (fracción de eyección del ventrículo izquierdo). Si es <b>≤40 %</b> es IC con <b>FEVI reducida</b>. Causa #1: el <b>infarto</b>.</li>
+<ul><li><b>No empuja</b>: el músculo débil saca poca sangre en cada latido. El porcentaje que saca es la <b>FEVI</b> (fracción de eyección del ventrículo izquierdo). Si es <b>≤40 %</b> es IC con <b>FEVI reducida</b>. Causa #1: el <b>infarto</b>.</li>
 <li><b>No se llena</b>: empuja bien, pero el tanque está rígido y le entra poca agua. Si la FEVI es <b>≥50 %</b> es IC con <b>FEVI preservada</b>. Causa #1: la <b>hipertensión</b>, que engruesa y endurece el músculo.</li></ul>
+<p class="small muted">Entre 41 y 49 % se llama FEVI levemente reducida.</p>
 <p>En los dos casos pasa lo mismo: el agua <b>se regresa</b> por las tuberías (congestión) y <b>no llega</b> bien a los pisos (poca perfusión).</p>`,
-          check: { q: 'Hombre de 62 años con un infarto hace 3 años. El eco muestra un ventrículo grande que se contrae poco, FEVI 30 %. ¿Qué tipo de falla tiene?', opts: ['FEVI preservada: el tanque no se llena', 'FEVI preservada: la presión lo endureció', 'FEVI reducida: la bomba ya no empuja'], a: 2, why: 'El infarto dejó músculo muerto que no se contrae, así que cada latido saca poca sangre: una FEVI de 30 % es reducida. La preservada es la del corazón rígido que empuja bien pero se llena mal.' } },
+          check: { q: 'Hombre de 62 años con un infarto hace 3 años. El eco muestra un ventrículo grande que se contrae poco, FEVI 30 %. ¿Qué tipo de falla tiene?', opts: ['FEVI levemente reducida: empuja algo menos', 'FEVI preservada: el tanque no se llena', 'FEVI reducida: la bomba ya no empuja'], a: 2, why: 'El infarto dejó músculo muerto que no se contrae, así que cada latido saca poca sangre: 30 % es reducida (≤40 %). La levemente reducida va de 41 a 49 %, y la preservada es la del corazón rígido que empuja bien pero se llena mal.' } },
         { h: '2. El agua se regresa: de dónde salen los síntomas', html: `
 <p>Si la bomba no saca la sangre, la sangre <b>se estanca en las tuberías que llegan a ella</b>. El síntoma depende del lado que falla:</p>
 <ul><li><b>Lado izquierdo</b>: recibe la sangre de los <b>pulmones</b>. Si se atasca, sube la presión en los vasos del pulmón y el líquido se sale a los alvéolos: <b>disnea</b> y <b>estertores</b>. Al acostarse, la sangre de las piernas sube al tórax y todo empeora: <b>ortopnea</b> (necesita varias almohadas para dormir) y <b>disnea paroxística nocturna</b> (despierta ahogándose).</li>
@@ -19,15 +20,15 @@ export default {
 <p>La causa #1 de falla derecha es la <b>falla izquierda</b>: el agua estancada en el pulmón termina regresando hasta el lado derecho.</p>`,
           check: { q: 'Paciente que despierta ahogado a las 3 de la mañana y ya duerme con tres almohadas. ¿Dónde está estancada la sangre?', opts: ['En el pulmón, porque falla el lado izquierdo', 'En las piernas, porque falla el lado derecho', 'En el hígado, porque falla el lado derecho'], a: 0, why: 'Al acostarse llega más sangre al tórax, y un ventrículo izquierdo que no la saca la deja estancada en el pulmón. El edema de piernas y el hígado grande son del lado derecho y no explican que se ahogue acostado.' } },
         { h: '3. Las alarmas que empeoran todo', html: `
-<p>Cuando al <b>riñón</b> le llega poca sangre, él “cree” que el cuerpo se está deshidratando y prende dos alarmas:</p>
-<ul><li>El sistema <b>renina-angiotensina-aldosterona</b>: retiene <b>sal y agua</b> y aprieta las arterias.</li>
-<li>El <b>sistema simpático</b> (adrenalina): <b>acelera</b> y fuerza a la bomba.</li></ul>
+<p>Cuando la bomba saca poca sangre, el cuerpo “cree” que se está deshidratando y prende dos alarmas:</p>
+<ul><li>El <b>riñón</b>, porque le llega poca sangre, prende el sistema <b>renina-angiotensina-aldosterona</b>: retiene <b>sal y agua</b> y aprieta las arterias.</li>
+<li>Los detectores de presión de las arterias (barorreceptores) prenden el <b>sistema simpático</b> (adrenalina): <b>acelera</b> y fuerza a la bomba.</li></ul>
 <p>Por unos días ayudan. A la larga son el problema: más agua para una bomba que no puede con ella (más congestión), tubos más apretados contra los que empujar, y una bomba forzada que se <b>agota y se deforma</b> cada vez más (eso se llama <b>remodelación</b>).</p>
 <p>Esta es la idea clave del tratamiento: los fármacos que <b>alargan la vida</b> en la FEVI reducida son los que <b>apagan estas alarmas</b>. El diurético solo saca el agua que ya se juntó.</p>`,
-          check: { q: 'Un paciente con IC ya tiene las piernas hinchadas, pero su riñón sigue reteniendo sal y agua. ¿Por qué?', opts: ['Toma demasiada agua por la sed del diurético', 'Al riñón le llega poca sangre y prende la alarma', 'El hígado grande ya no fabrica la albúmina'], a: 1, why: 'El riñón no mide cuánta agua sobra en el cuerpo, sino cuánta sangre le llega. Con una bomba débil le llega poca, así que retiene sal y agua aunque sobre; por eso bloquear esa alarma ayuda tanto.' } },
+          check: { q: 'Un paciente con IC ya tiene las piernas hinchadas, pero su riñón sigue reteniendo sal y agua. ¿Por qué?', opts: ['El diurético dañó el riñón y ya no filtra', 'Al riñón le llega poca sangre y prende la alarma', 'El hígado grande ya no fabrica la albúmina'], a: 1, why: 'El riñón no mide cuánta agua sobra en el cuerpo, sino cuánta sangre le llega. Con una bomba débil le llega poca, así que retiene sal y agua aunque sobre; por eso bloquear esa alarma ayuda tanto.' } },
         { h: '4. Cómo se confirma: el sensor de presión y el eco', html: `
 <p>Cuando la sangre estancada <b>estira</b> las paredes del corazón, el músculo suelta una señal a la sangre: el <b>BNP</b> (péptido natriurético; también se mide el NT-proBNP). Es el <b>sensor de presión</b> del tanque.</p>
-<ul><li><b>Alto</b> apoya IC. Fuera de urgencias: BNP >35 o NT-proBNP >125; en urgencias: BNP >100 o NT-proBNP >300.</li>
+<ul><li><b>Alto</b> apoya IC. Fuera de urgencias: BNP >35 o NT-proBNP >125 pg/mL; en urgencias: BNP >100 o NT-proBNP >300. Sube también con la edad y la ERC; baja con la obesidad.</li>
 <li>Su verdadera fuerza es cuando sale <b>normal</b>: casi <b>descarta</b> IC (alto valor predictivo negativo). Entonces busca otra causa de la disnea.</li></ul>
 <p>El estudio que <b>confirma</b> y separa los tipos es el <b>ecocardiograma</b>: mide la <b>FEVI</b> y revisa válvulas y paredes.</p>
 <p>Lo demás busca la causa o lo que la descompensó: ECG (infarto, FA), Rx de tórax (corazón grande, líquido en el pulmón), creatinina, potasio, sodio (el sodio bajo es mal pronóstico), TSH y hierro.</p>`,
@@ -83,7 +84,7 @@ export default {
         { h: '4. Pregunta 3: ¿regular o irregular?', html: `
 <p>Con QRS estrecho, mira si los coches llegan <b>parejos</b> o <b>a lo loco</b>:</p>
 <ul><li><b>Irregular</b>, sin ningún patrón: casi siempre <b>fibrilación auricular (FA)</b> (paso 5).</li>
-<li><b>Regular</b> a 150–250 en una persona joven y sana: la más común es la <b>reentrada nodal (TRNAV)</b>. Hay un circuito pequeño, como una <b>glorieta</b>, que da vueltas <b>dentro de la caseta</b>, y cada vuelta manda un latido. No se ve la onda P.</li>
+<li><b>Regular</b> a 150–250 en una persona joven y sana: la más común es la <b>reentrada nodal (TRNAV)</b>. Hay un circuito pequeño, como una <b>glorieta</b>, que da vueltas <b>dentro de la caseta</b>, y cada vuelta manda un latido. La onda P casi no se ve: queda escondida en el QRS.</li>
 <li><b>Regular</b> a 150 justos: piensa en <b>flutter 2:1</b>, con ondas en “dientes de sierra”.</li></ul>
 <p>Para romper la glorieta hay que <b>cerrar la caseta un instante</b>: primero <b>maniobras vagales</b> (Valsalva modificada: pujar 15 segundos y luego acostarse con las piernas elevadas); si fallan, <b>adenosina 6 mg</b> en bolo rápido con lavado y luego <b>12 mg</b>. La adenosina bloquea el nodo AV unos segundos y el circuito se corta. La curación definitiva es la <b>ablación</b>.</p>`,
           check: { q: 'Mujer de 24 años con palpitaciones de inicio súbito: taquicardia regular de QRS estrecho a 190, PA normal. Fallan las maniobras vagales. ¿Qué sigue?', opts: ['Adenosina 6 mg IV en bolo rápido', 'Amiodarona 150 mg IV en 10 min', 'Anticoagular antes de cualquier cosa'], a: 0, why: 'Es una reentrada nodal: el circuito pasa por el nodo AV, y bloquearlo unos segundos con adenosina lo rompe. La amiodarona es para la TV y la anticoagulación es tema de la FA.' } },
@@ -102,7 +103,7 @@ export default {
 <ul><li>Taquicardia <b>inestable</b> con pulso → <b>cardioversión sincronizada</b>; sin pulso → <b>desfibrilación</b>.</li>
 <li>Regular de QRS estrecho en mujer joven estable → <b>maniobras vagales → adenosina 6 mg → 12 mg</b>.</li>
 <li>QRS ancho y regular → asume <b>TV</b>; estable → <b>amiodarona</b>.</li>
-<li>FA: anticoagula con <b>CHA₂DS₂-VASc ≥2 en hombre o ≥3 en mujer</b>, de preferencia con DOAC; <b>warfarina</b> en estenosis mitral o válvula mecánica. Pide <b>TSH</b>.</li>
+<li>FA: anticoagula con <b>CHA₂DS₂-VASc ≥2 en hombre o ≥3 en mujer</b> (equivale al CHA₂DS₂-VA ≥2 de la guía ESC 2024, que quita el punto por ser mujer), de preferencia con anticoagulante oral directo; <b>warfarina</b> en estenosis mitral o válvula mecánica. Pide <b>TSH</b>.</li>
 <li>Torsades de pointes → <b>sulfato de magnesio</b>.</li></ul>
 <p><b>Trampa clásica</b>: tratar una FA con WPW (irregular, ancha y muy rápida) con adenosina, betabloqueador, diltiazem o digoxina. Bloquear el nodo puede desencadenar fibrilación ventricular: usa <b>procainamida</b> o cardioversión.</p>` }
       ] },
@@ -146,12 +147,12 @@ export default {
 <ul><li><b>Eritrocitos</b>: transfunde si la <b>Hb es menor de 7 g/dL</b> en un paciente estable, o <b>menor de 8</b> si tiene cardiopatía o cirugía cardiaca u ortopédica. Da <b>una unidad</b> y reevalúa: cada una sube la Hb cerca de <b>1 g/dL</b>.</li>
 <li><b>Plaquetas</b>: profilácticas si son <b>menos de 10 000</b>; menos de 50 000 si sangra o va a cirugía mayor. No se dan en la <b>PTT</b> (púrpura trombocitopénica trombótica) ni en la trombocitopenia por heparina: ahí las plaquetas forman trombos y darlas alimenta el problema.</li>
 <li><b>Plasma fresco congelado</b>: sangrado con TP o TTPa alargados más de 1.5 veces.</li>
-<li><b>Crioprecipitado</b>: es casi puro fibrinógeno; se da si el fibrinógeno está bajo (menor de 150 mg/dL) y hay sangrado, como en la CID.</li></ul>`,
+<li><b>Crioprecipitado</b>: plasma concentrado, rico en <b>fibrinógeno</b> (también trae factor VIII y von Willebrand); se da si el fibrinógeno está bajo (menor de 150 mg/dL) y hay sangrado, como en la CID.</li></ul>`,
           check: { q: 'Mujer de 45 años sin cardiopatía, estable tras una cirugía abdominal: Hb 7.6 g/dL y sin síntomas. ¿Qué haces?', opts: ['No transfundo y la sigo vigilando', 'Transfundo dos unidades juntas', 'Transfundo una unidad de inmediato'], a: 0, why: 'Está estable, sin cardiopatía y por arriba de 7: el convoy no hace falta y solo agrega riesgos. Si lo necesitara, sería una unidad a la vez, revisando después de cada una.' } },
         { h: '6. Cuando el convoy trae problemas', html: `
 <p>Ante cualquier reacción transfusional, lo primero es <b>suspender la transfusión</b>. Luego distingue por el tiempo y el órgano:</p>
 <ul><li><b>Hemolítica aguda</b> (minutos): sangre de grupo ABO equivocado; los anticuerpos del paciente revientan los eritrocitos que entran. Fiebre, escalofríos, <b>dolor lumbar</b>, hipotensión, <b>orina oscura</b>. Solución salina, revisar la identidad y Coombs directo.</li>
-<li><b>Febril no hemolítica</b> (1–6 h): solo fiebre, por sustancias de los leucocitos del donador. Se previene con productos leucorreducidos (con los leucocitos filtrados).</li>
+<li><b>Febril no hemolítica</b> (1–6 h): solo fiebre, por citocinas que sueltan los leucocitos del donador. Se previene con productos leucorreducidos (con los leucocitos filtrados).</li>
 <li><b>Anafiláctica</b> (hipotensión, broncoespasmo), típica del <b>déficit de IgA</b> → epinefrina; después, productos lavados.</li>
 <li>Dos que llenan el pulmón de agua en horas: <b>TRALI</b>, donde anticuerpos del donador dañan el pulmón (edema <b>no cardiogénico</b>, presión normal o baja, sin diurético), y <b>TACO</b>, donde entró <b>demasiado volumen</b> (edema por sobrecarga con <b>hipertensión</b> y BNP alto → <b>diurético</b>).</li></ul>`,
           check: { q: 'Hombre con cardiopatía al que le pasaron 3 unidades rápido: a las 4 h tiene disnea, estertores, PA 180/100 y BNP alto. ¿Qué es?', opts: ['TRALI: anticuerpos dañaron el pulmón', 'TACO: entró más volumen del que aguanta', 'Hemolítica aguda por grupo ABO'], a: 1, why: 'La presión alta y el BNP alto dicen que el corazón está sobrecargado de volumen: es TACO y mejora con diurético. En el TRALI la presión es normal o baja, porque el líquido sale por daño del pulmón y no por exceso de volumen.' } },

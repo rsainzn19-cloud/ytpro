@@ -229,9 +229,9 @@ export default {
         { tag: 'Familia', ecg: 'normal', vit: { FC: 78, PAS: 126, PAD: 76, SpO2: 98, FR: 14, X: 13 },
           text: 'Su hijo de 35 años pregunta cuándo hacerse colonoscopia.',
           q: '¿Qué le dices?',
-          A: { t: 'A los 40 años (padre diagnosticado a los 63), cada 5 años', ok: true, res: 'Agenda su colonoscopia a los 40.' },
+          A: { t: 'A los 40 años (padre diagnosticado a los 63), luego cada 10 años', ok: true, res: 'Agenda su colonoscopia a los 40.' },
           B: { t: 'A los 45, como todos', ok: false, res: 'Con familiar de primer grado se adelanta a los 40.' },
-          why: 'Familiar de primer grado: empezar a los 40 (o 10 años antes si el familiar tenía menos de 60).' }
+          why: 'Familiar de primer grado: empezar a los 40 (o 10 años antes si el familiar tenía menos de 60). Si el familiar tenía 60 o más, después intervalos habituales (colonoscopia cada 10 años); cada 5 años solo si era menor de 60 o hay 2 familiares.' }
       ] },
     { id: 'g-hepatitis', topic: 'hepatitis', subj: 'gastro',
       title: 'Treinta tabletas', place: 'Urgencias',

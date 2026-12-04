@@ -113,7 +113,7 @@ export default {
       pearl: 'Ninguna cefalosporina cubre enterococo ni Listeria: en meningitis de mayores de 50 años o inmunosuprimidos se agrega ampicilina.',
       trap: 'Daptomicina no sirve en neumonía (el surfactante la inactiva), y nitrofurantoína no sirve en pielonefritis (no alcanza niveles en tejido renal).',
       guide: [
-        'FDA: advertencias de caja negra para quinolonas (tendones, neuropatía, SNC, aneurisma aórtico); evitarlas cuando hay alternativas en infecciones no complicadas.',
+        'FDA: advertencia de caja negra para quinolonas (tendinitis/rotura, neuropatía, efectos en SNC, miastenia) y alerta aparte por aneurisma aórtico; evitarlas cuando hay alternativas en infecciones no complicadas.',
         'Tu guía clasifica betalactamasas por clases A, B, C; para el examen basta saber qué inhibidor o qué antibiótico vence a cada una (BLEE → carbapenémico).'
       ],
       refs: [
@@ -174,8 +174,8 @@ export default {
       exp: 'Acumulación de acetaldehído.', why: ['No.', '', 'No.', 'No.', 'No.'], ref: 'Sanford 2024' }),
     q({ id: 'atb-08', dif: 2, stem: 'Paciente con neumonía por MRSA. ¿Qué fármaco NO debe usarse?', opts: ['Vancomicina', 'Linezolid', 'Daptomicina', 'Ceftarolina', 'Telavancina'], ans: 2,
       exp: 'El surfactante pulmonar inactiva la daptomicina.', why: ['Útil.', 'Útil.', '', 'Útil.', 'Útil.'], ref: 'Sanford 2024' }),
-    q({ id: 'atb-09', dif: 2, stem: 'Paciente con anafilaxia a penicilina que requiere cobertura de gramnegativos incluida Pseudomonas. ¿Opción betalactámica segura?', opts: ['Ceftriaxona', 'Aztreonam', 'Meropenem', 'Amoxicilina', 'Cefazolina'], ans: 1,
-      exp: 'El aztreonam (monobactam) prácticamente no tiene reacción cruzada con penicilinas (salvo con ceftazidima por cadena lateral).', why: ['Riesgo de reacción cruzada y no cubre Pseudomonas.', '', 'Riesgo bajo pero existente en anafilaxia.', 'Contraindicada.', 'Riesgo.'], ref: 'Sanford 2024' }),
+    q({ id: 'atb-09', dif: 2, stem: 'Paciente con anafilaxia a penicilina que requiere cobertura de gramnegativos incluida Pseudomonas. ¿Opción betalactámica segura?', opts: ['Ceftriaxona', 'Aztreonam', 'Piperacilina-tazobactam', 'Amoxicilina', 'Cefazolina'], ans: 1,
+      exp: 'El aztreonam (monobactam) prácticamente no tiene reacción cruzada con penicilinas (salvo con ceftazidima por cadena lateral) y cubre Pseudomonas. Hoy los carbapenémicos y las cefalosporinas de cadena lateral distinta también se aceptan sin prueba previa (AAAAI/ACAAI 2022).', why: ['No cubre Pseudomonas.', '', 'Es una penicilina: contraindicada en anafilaxia.', 'Penicilina: contraindicada y no cubre Pseudomonas.', 'No cubre gramnegativos como Pseudomonas.'], ref: 'Sanford 2024; AAAAI/ACAAI Drug Allergy 2022' }),
     q({ id: 'atb-10', dif: 2, stem: '¿Qué grupo antibiótico NO actúa contra anaerobios porque requiere oxígeno para entrar a la bacteria?', opts: ['Betalactámicos', 'Aminoglucósidos', 'Metronidazol', 'Clindamicina', 'Carbapenémicos'], ans: 1,
       exp: 'El transporte de aminoglucósidos depende de oxígeno.', why: ['Algunos cubren anaerobios.', '', 'Es el anaerobicida clásico.', 'Cubre anaerobios.', 'Cubren anaerobios.'], ref: 'Sanford 2024' }),
     q({ id: 'atb-11', dif: 2, stem: 'Embarazada con cistitis no complicada. ¿Qué antibiótico evitas?', opts: ['Nitrofurantoína (2º trimestre)', 'Cefalexina', 'Fosfomicina', 'Ciprofloxacino', 'Amoxicilina'], ans: 3,
