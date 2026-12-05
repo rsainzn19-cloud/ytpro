@@ -23,7 +23,7 @@ export default {
               then: { k: 'organ', t: 'Por qué duele y por qué cede', ids: ['descending-colon', 'rectum'],
                 ls: ['Colon izq.: se distiende y duele', 'Recto: al vaciarse, cede'] } },
             say: 'Predice. El dolor de Mariana mejora cuando evacúa. ¿Por qué: porque baja la distensión del colon o porque se desinflama la mucosa?',
-            exp: 'Porque baja la distensión: en el intestino irritable no hay mucosa inflamada. Su dolor bajo nace del colon, por ejemplo del descendente y el sigmoides, que se distienden con gas y heces. Al evacuar, el recto y el sigmoides se vacían, la pared se relaja y los nervios hipersensibles dejan de disparar.' }
+            exp: 'Porque baja la distensión: en el intestino irritable no hay una colitis que se desinflame. Su dolor bajo nace del colon, por ejemplo del descendente y el sigmoides, que se distienden con gas y heces. Al evacuar, el recto y el sigmoides se vacían, la pared se relaja y los nervios hipersensibles disparan menos.' }
         ] },
         { ch: 'Criterios de Roma IV', sc: [
           { v: { k: 'big', h: 'Roma IV · dolor abdominal', t: '≥1 día', u: 'por semana', s: 'En los últimos 3 meses, con inicio de los síntomas hace ≥6 meses.' },
@@ -47,7 +47,7 @@ export default {
                 { id: 'noc', ic: 'immune', l: 'Noche, fiebre', st: 'bad', at: [2, 2] }, { id: 'fam', ic: 'dna', l: 'Familia: CCR', st: 'up', at: [0, 2] }],
               links: [['edad', 'les'], ['fam', 'les'], ['les', 'san'], ['les', 'peso'], ['les', 'noc']],
               beats: ['les', 'edad', 'san', 'peso', 'noc', 'fam'] },
-            say: 'Antes de etiquetar a alguien con intestino irritable, busca datos de alarma: señales de una lesión real, que el intestino irritable nunca da. Inicio después de los cuarenta y cinco a cincuenta años. Sangrado rectal o anemia por falta de hierro. Pérdida de peso. Síntomas que lo despiertan en la noche, fiebre o una masa. Y familiares con cáncer colorrectal, enfermedad inflamatoria o celiaca.' },
+            say: 'Antes de etiquetar a alguien con intestino irritable, busca datos de alarma: señales de una lesión real, que el intestino irritable no explica. Inicio después de los cuarenta y cinco a cincuenta años. Sangrado rectal o anemia por falta de hierro. Pérdida de peso. Síntomas que lo despiertan en la noche, fiebre o una masa. Y familiares con cáncer colorrectal, enfermedad inflamatoria o celiaca.' },
           { v: { k: 'flow', t: 'Sin alarma: diagnóstico positivo', steps: ['Cumple Roma IV', 'SII-D o SII-M → serología de celiaca', 'Calprotectina fecal + PCR', 'Normales → diagnóstico de SII', 'Con alarma → colonoscopia'] },
             say: 'Sin datos de alarma, la guía del Colegio Americano de Gastroenterología pide un diagnóstico positivo, no de exclusión. Con diarrea o mixto pides serología de celiaca, y calprotectina fecal con proteína C reactiva para descartar enfermedad inflamatoria. Si todo es normal, haces el diagnóstico. La colonoscopia es para los datos de alarma o el tamizaje por edad.' },
           { v: { k: 'tip', kind: 'trap', t: 'Hombre de 58 años con “colitis” nueva y anemia ferropénica: no es SII. Va a colonoscopia.' },
@@ -57,14 +57,14 @@ export default {
         ] },
         { ch: 'Tratamiento para todos', sc: [
           { v: { k: 'mech', t: 'La base para todos',
-              nodes: [{ id: 'com', ic: 'fluid', l: 'Gas y agua', at: [0, 0] }, { id: 'dis', ic: 'gut', l: 'Distensión', st: 'up', at: [1, 0] },
+              nodes: [{ id: 'com', ic: 'fluid', l: 'Gas y agua', at: [0, 0] }, { id: 'dis', ic: 'gut', l: 'Distensión', at: [1, 0] },
                 { id: 'ner', ic: 'receptor', l: 'Hipersensible', st: 'up', at: [2, 0] }, { id: 'cer', ic: 'brain', l: 'Cerebro alerta', st: 'up', at: [2, 1] },
                 { id: 'est', ic: 'hormone', l: 'Estrés, miedo', st: 'up', at: [2, 2] }, { id: 'dol', ic: 'gut', l: 'Dolor', st: 'bad', at: [1, 1] }],
               links: [['com', 'dis'], ['dis', 'ner'], ['ner', 'cer'], ['est', 'cer'], ['cer', 'dol']],
               beats: ['com', 'dis', 'ner', ['est', 'cer'], 'dol'],
-              block: [{ at: 'est>cer', by: 'Explicar, ejercicio, TCC', ic: 'brain' }, { at: 'com>dis', by: 'Psyllium, baja FODMAP', ic: 'pill' }],
+              block: [{ at: 'est>cer', by: 'Explicar, ejercicio, TCC', ic: 'brain' }, { at: 'com>dis', by: 'Dieta baja en FODMAP', ic: 'glucose' }],
               at: [0, 1, 2, 3, 4, 5, 7] },
-            say: 'Para tratar, vuelve a la cadena: al colon de Mariana llegan gas y agua, como a cualquier persona. El colon se distiende un poco, algo normal. Pero sus nervios son hipersensibles y mandan esa señal como si fuera grave. El estrés y el miedo a tener algo malo ponen al cerebro en alerta, y amplifica la señal. Resultado: una distensión normal se siente como dolor. Por eso el tratamiento empieza con explicar: entender que su dolor es real y que no tiene cáncer apaga la alarma. El ejercicio y las terapias psicológicas dirigidas al intestino actúan en el mismo punto. Y la fibra soluble como el psyllium y la dieta baja en FODMAP bajan el gas; el salvado, en cambio, distiende más.' },
+            say: 'Para tratar, vuelve a la cadena: al colon de Mariana llegan gas y agua, como a cualquier persona. El colon se distiende un poco, algo normal. Pero sus nervios son hipersensibles y mandan esa señal como si fuera grave. El estrés y el miedo a tener algo malo ponen al cerebro en alerta, y amplifica la señal. Resultado: una distensión normal se siente como dolor. Por eso el tratamiento empieza con explicar: entender que su dolor es real y que no tiene cáncer apaga la alarma. El ejercicio y las terapias psicológicas dirigidas al intestino actúan en el mismo punto. Y la dieta baja en FODMAP baja el gas que distiende; la fibra soluble, como el psyllium, fermenta poco, y el salvado, en cambio, distiende más.' },
           { v: { k: 'anim', id: 'sii', step: 3 },
             say: 'Los FODMAP son carbohidratos fermentables que se absorben mal: fructanos del trigo y la cebolla, lactosa, fructosa y polioles como el sorbitol. Atraen agua y las bacterias del colon los fermentan con gas. La dieta tiene tres fases: eliminar unas semanas, reintroducir por grupos y personalizar.' }
         ] },
