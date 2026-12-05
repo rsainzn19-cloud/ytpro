@@ -103,7 +103,7 @@ export default {
 <li>Exploración: <b>R1 intenso</b>, <b>chasquido de apertura</b>, <b>retumbo diastólico</b> en el ápex en decúbito lateral izquierdo, con refuerzo presistólico (desaparece en FA). Más grave cuanto más corto el intervalo R2–chasquido.</li>
 <li>Gravedad (eco): área valvular <b>≤1.5 cm²</b> = significativa; ≤1.0 cm² = muy grave.</li>
 <li>Tratamiento: diuréticos, control de la FC (betabloqueador). <b>Anticoagulación con warfarina</b> si hay FA, embolia previa o trombo en la aurícula (los ACOD no se usan en estenosis mitral reumática moderada-grave).</li>
-<li>Intervención en estenosis significativa sintomática: <b>comisurotomía mitral percutánea</b> (valvuloplastia con balón) si la anatomía es favorable (Wilkins ≤8), sin trombo en la aurícula y sin insuficiencia mitral más que leve. Si no: cirugía.</li>
+<li>Intervención en estenosis significativa sintomática: <b>comisurotomía mitral percutánea</b> (valvuloplastia con balón) si la anatomía es favorable (Wilkins ≤8), sin trombo en la aurícula y sin insuficiencia mitral más que leve. Si no: cirugía. Sin síntomas, el balón se considera cuando hay alto riesgo: PSAP &gt;50 mmHg, FA nueva, embolia previa o deseo de embarazo.</li>
 </ul>` },
         { h: 'Insuficiencia mitral', html: `
 <ul>

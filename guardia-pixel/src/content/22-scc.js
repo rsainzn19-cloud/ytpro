@@ -132,7 +132,7 @@ export default {
 <li>La prueba de esfuerzo con ECG sola tiene menor sensibilidad; no sirve si el ECG basal no es interpretable (BRIHH, marcapasos, WPW, digoxina, infradesnivel ≥1 mm): usa imagen.</li>
 <li>Contraindicaciones de la prueba de esfuerzo: SCA reciente, estenosis aórtica grave sintomática, IC descompensada, arritmias no controladas, TEP agudo, disección aórtica.</li>
 <li>Si no puede hacer ejercicio: <b>estrés farmacológico</b> con dobutamina (eco) o con un vasodilatador como adenosina o regadenosón (SPECT, PET o RM). Con BRIHH se prefiere el vasodilatador.</li>
-<li><b>Datos de alto riesgo</b> → coronariografía: isquemia ≥10% del VI en SPECT o PET, ≥3 de 16 segmentos con alteración inducida en el eco de estrés, isquemia con poca carga o hipotensión durante el esfuerzo; en la angio-TC, lesión del tronco o de 3 vasos proximales.</li>
+<li><b>Datos de alto riesgo</b> → coronariografía: isquemia ≥10% del VI en SPECT o PET, ≥3 de 16 segmentos con alteración inducida en el eco de estrés, isquemia con poca carga o hipotensión durante el esfuerzo; en la angio-TC, lesión del tronco (≥50%), de 3 vasos o que incluya la DA proximal.</li>
 </ul>` },
         { h: 'Tratamiento', html: `
 <p><b>Mejoran el pronóstico</b> (prevención de eventos):</p>

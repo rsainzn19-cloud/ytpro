@@ -53,6 +53,12 @@ Los 30 temas tienen:
   con video, lección, preguntas, tarjetas, algoritmo y guardia. Reumatología entra en el mismo final del 14 de
   diciembre. `C.exam.also` (hoy vacío) sirve para agregar el examen de una sola materia: sus temas suben de prioridad en el
   plan, el día anterior trae un repaso y el inicio muestra la cuenta regresiva. `97-guardias-extra.js` completa casos de Guardia para todos los temas del curso completo.
+- **Guardia y algoritmo en los 67 temas** (`src/content/99-guardias-final.js`): 13 guardias y 8 algoritmos con casos para
+  los temas que no tenían (cardiopatía isquémica crónica, válvula aórtica y mitral, hipertensión pulmonar, ERGE, STDA,
+  diarrea, deglución, SII, espondiloartritis, osteoartritis, abordaje reumatológico, hipófisis, dislipidemia, HTA y
+  diálisis). Cada pieza se escribió sobre la lección, se jugó a ciegas y se revisó contra la lección y las guías. Hoy
+  hay 67 guardias, 59 algoritmos y 1293 preguntas (todas con opciones de largo parejo y un "por qué" por distractor).
+  En el monitor de la guardia, el dato extra con nombre largo va en dos renglones (nombre y unidad).
 - **Práctica de los temas del curso completo** (`src/content/91-practica-neumo.js` … `96-practica-endo-1p.js`): los 30 temas
   agregados para el final tienen video de 5 capítulos (18 a 24 escenas, ~5–6 min, con caso que se resuelve al final y
   2–3 pausas de pregunta), un algoritmo con 4–6 casos en la pestaña Taller, y 16 casos de Guardia nuevos con monitor.
