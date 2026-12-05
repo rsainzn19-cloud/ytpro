@@ -164,7 +164,7 @@ export default {
       trap: 'Hiperprolactinemia moderada + TSH alta: es hipotiroidismo primario. Trata el tiroides antes de pensar en prolactinoma.',
       guide: [
         'Nombre: desde 2022 se recomienda “deficiencia de arginina vasopresina (AVP-D)” en lugar de “diabetes insípida central”. Tu examen puede usar cualquiera de los dos.',
-        'Supresión de GH tras glucosa: el punto de corte clásico es <1 ng/mL; con ensayos ultrasensibles algunos consensos usan <0.4 ng/mL.',
+        'Supresión de GH tras glucosa: el punto de corte clásico es <1 ng/mL; con ensayos ultrasensibles algunos consensos usan <0.4 ng/mL. El consenso de 2024 ya da por confirmada la acromegalia con IGF-1 >1.3 veces el límite superior y cuadro típico, y deja la curva para los casos dudosos; en el examen, la prueba confirmatoria clásica sigue siendo la curva.',
         '⚠️ Depende de la guía: prolactinoma y embarazo. La Endocrine Society 2011 prefiere bromocriptina cuando la paciente busca embarazo (más datos de seguridad); hoy muchos expertos aceptan la cabergolina. En el microprolactinoma, el agonista se suspende al confirmar el embarazo.'
       ],
       refs: [

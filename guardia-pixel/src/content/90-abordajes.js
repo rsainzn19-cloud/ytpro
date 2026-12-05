@@ -226,7 +226,7 @@ export default {
         { h: 'Busca datos de alarma', t: `Disfagia, odinofagia, pérdida de peso, sangrado o anemia, vómito persistente, masa, inicio &gt;60 años → <b>endoscopia primero</b>.` },
         { h: 'Sin alarma: prueba con IBP', t: `IBP una vez al día, <b>30–60 min antes del desayuno, por 8 semanas</b>, + medidas (bajar de peso, elevar la cabecera, no cenar 2–3 h antes de dormir).` },
         { h: 'Si no responde', t: `Revisa apego y horario; sube a 2 veces al día. Si sigue: endoscopia y <b>pH-metría con impedancia</b> (sin IBP) para confirmar; considera hipersensibilidad al reflujo o pirosis funcional.` },
-        { h: 'Lee la endoscopia', t: `Esofagitis Los Ángeles A–D (C o D confirma ERGE). <b>Barrett</b> = metaplasia intestinal → vigilancia (sin displasia cada 3–5 años; con displasia, ablación por radiofrecuencia).` },
+        { h: 'Lee la endoscopia', t: `Esofagitis Los Ángeles A–D (B, C o D confirma ERGE según Lyon 2.0). <b>Barrett</b> = metaplasia intestinal → vigilancia (sin displasia cada 3–5 años; con displasia, ablación por radiofrecuencia).` },
         { h: 'Mantenimiento o cirugía', t: `IBP a la dosis mínima eficaz (vonoprazán en esofagitis erosiva). <b>Funduplicatura laparoscópica</b> en regurgitación refractaria o hernia grande, con manometría previa para descartar acalasia.` }
       ],
       examen: 'Típico sin alarma = IBP empírico 8 semanas, sin endoscopia. Con alarma o &gt;60 años = endoscopia primero. La pH-metría es el estándar para confirmar ERGE sin esofagitis.'

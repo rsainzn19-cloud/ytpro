@@ -210,7 +210,8 @@ export default {
         'Metas vs umbrales: la ESC/EAS fija metas numéricas (<55, <70, <100). La ACC/AHA habla de intensidad de estatina por grupos (ECV, LDL ≥190, DM 40–75 años, riesgo a 10 años ≥7.5%) y de umbrales para agregar ezetimiba o iPCSK9 (LDL ≥70, o ≥55 en muy alto riesgo según la vía de decisión 2022). Si te preguntan “meta”, contesta con la ESC.',
         'Cintura: el umbral cambia según la guía y la población (102/88 en ATP III; 90/80 para Latinoamérica según IDF). ⚠️ Pregunta cuál usa tu profesor; en los casos de esta app los números funcionan con ambos.',
         '⚠️ Depende de la guía: TG “muy altos” con riesgo de pancreatitis son >880 mg/dL (10 mmol/L) para la ESC/EAS y ≥500 mg/dL para la ACC/AHA. Con xantomas eruptivos, lipemia retinalis o dolor abdominal, actúa con cualquiera de las dos.',
-        '⚠️ Depende de la guía: calcio coronario. La ACC/AHA 2018 permite diferir la estatina con CAC = 0 en riesgo intermedio (salvo DM, tabaquismo o historia familiar de ECV prematura); la ESC lo usa solo para reclasificar el riesgo calculado con SCORE2.'
+        '⚠️ Depende de la guía: calcio coronario. La ACC/AHA 2018 permite diferir la estatina con CAC = 0 en riesgo intermedio (salvo DM, tabaquismo o historia familiar de ECV prematura); la ESC lo usa solo para reclasificar el riesgo calculado con SCORE2.',
+        'Actualización ESC/EAS 2025: tras un síndrome coronario agudo, si se prevé que la estatina sola no alcanzará la meta, se puede iniciar estatina de alta intensidad + ezetimiba desde el ingreso. El ácido bempedoico se suma a las opciones cuando no se tolera la estatina o falta para llegar a la meta.'
       ],
       refs: [
         'Mach F, et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2020; y la actualización focalizada ESC/EAS 2025.',

@@ -98,7 +98,7 @@ export default {
 <ul>
 <li><b>A</b>cidosis metabólica grave refractaria (pH &lt;7.1–7.15).</li>
 <li><b>E</b>lectrólitos: hiperkalemia refractaria o con cambios en el ECG.</li>
-<li><b>I</b>ntoxicaciones dializables: metanol, etilenglicol, litio, salicilatos, metformina (acidosis láctica), valproato, teofilina.</li>
+<li><b>I</b>ntoxicaciones dializables: metanol, etilenglicol, litio, salicilatos, metformina (acidosis láctica), valproato, teofilina. Si son graves se dializan de entrada, sin esperar a que falle otro tratamiento; en metanol y etilenglicol se da además fomepizol.</li>
 <li><b>O</b>verload: sobrecarga de volumen refractaria a diuréticos (edema pulmonar).</li>
 <li><b>U</b>remia: pericarditis, encefalopatía, sangrado urémico.</li>
 </ul>` },

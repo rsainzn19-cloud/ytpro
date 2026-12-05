@@ -3383,12 +3383,14 @@ function enterNode() {
 function vitalsHTML() {
   const v = CS.vit, c = CS.c;
   const al = { FC: v.FC < 50 || v.FC > 120, PA: v.PAS < 90, Sp: v.SpO2 < 90, FR: v.FR > 28 };
+  // El dato extra con nombre largo (p. ej. «NT-proBNP pg/mL») va en dos renglones, nombre y unidad, para que no se corte.
+  const two = c.extra.unit && `${c.extra.label} ${c.extra.unit}`.length > 9;
   return `<div class="vitals">
     <div class="vit${al.FC ? ' alarm' : ''}"><span class="l">FC lpm</span><span class="v">${v.FC}</span></div>
     <div class="vit pa${al.PA ? ' alarm' : ''}"><span class="l">PA mmHg</span><span class="v">${v.PAS}<small>/${v.PAD}</small></span></div>
     <div class="vit sat${al.Sp ? ' alarm' : ''}"><span class="l">SpO₂ %</span><span class="v">${v.SpO2}</span></div>
     <div class="vit${al.FR ? ' alarm' : ''}"><span class="l">FR rpm</span><span class="v">${v.FR}</span></div>
-    <div class="vit x"><span class="l">${esc(c.extra.label)} ${esc(c.extra.unit)}</span><span class="v">${esc(v.X)}</span></div></div>`;
+    <div class="vit x${String(v.X).length > 4 ? ' long' : ''}"><span class="l">${esc(c.extra.label)} ${two ? '<br>' : ''}${esc(c.extra.unit)}</span><span class="v">${esc(v.X)}</span></div></div>`;
 }
 VIEWS.caso = (m) => {
   if (!CS) { VIEWS.guardia(m); return; }

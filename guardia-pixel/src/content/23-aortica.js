@@ -106,7 +106,7 @@ export default {
 <li><b>Síntomas</b>: angina, síncope de esfuerzo, disnea o IC. Sin tratamiento, supervivencia media: angina 5 años, síncope 3, IC 2.</li>
 <li><b>Exploración</b>: soplo sistólico expulsivo en crescendo-decrescendo en foco aórtico, irradiado a carótidas; pulso <i>parvus et tardus</i>; S2 disminuido; S4. Cuanto más tardío el pico del soplo, más grave.</li>
 <li><b>Síndrome de Heyde</b>: estenosis aórtica + angiodisplasia intestinal sangrante (von Willebrand adquirido).</li>
-<li><b>Grave por eco</b>: velocidad pico ≥4 m/s, gradiente medio ≥40 mmHg, área ≤1.0 cm² (≤0.6 cm²/m²). Bajo flujo-bajo gradiente con FEVI baja → eco con dobutamina; con FEVI conservada → calcio valvular por TC.</li>
+<li><b>Grave por eco</b>: velocidad pico ≥4 m/s, gradiente medio ≥40 mmHg, área ≤1.0 cm² (≤0.6 cm²/m²). Bajo flujo-bajo gradiente con FEVI baja → eco con dobutamina; con FEVI conservada y bajo flujo (volumen latido indexado ≤35 mL/m²) → calcio valvular por TC (grave si &gt;2000 UA en hombres o &gt;1200 UA en mujeres).</li>
 <li><b>Indicación de intervención</b>: grave sintomática; o grave asintomática con FEVI &lt;50%, prueba de esfuerzo anormal, muy grave (≥5 m/s) o si irá a otra cirugía cardiaca.</li>
 <li><b>TAVI vs cirugía (SAVR)</b>: TAVI en pacientes mayores (ESC/EACTS 2025: ≥70 años con anatomía adecuada; ACC/AHA 2020: &gt;80 años, decisión compartida entre 65 y 80) o de alto riesgo; cirugía en jóvenes de bajo riesgo, bicúspide o anatomía desfavorable.</li>
 <li>No hay fármaco que frene la estenosis. Cuidado con vasodilatadores y nitratos en estenosis grave (dependiente de precarga).</li>

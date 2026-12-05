@@ -201,7 +201,8 @@ export default {
         'Definición y meta: la ESC 2024 diagnostica HTA con ≥140/90 y busca PAS de 120–129 si se tolera. La AHA/ACC 2025 diagnostica estadio 1 desde 130/80 y recomienda meta <130/80 para la mayoría, con sugerencia de acercarse a una PAS <120. ⚠️ Confirma qué guía y qué cifras usa tu profesor.',
         'Inicio con combinación: ambas guías favorecen dos fármacos de inicio en la mayoría; la ESC lo pide en una sola pastilla.',
         'Cuándo dar fármaco con 130–139/80–89: la ESC 2024 lo indica si el riesgo CV es alto (SCORE2 ≥10%, ECV, DM, ERC o daño a órgano blanco) y la PA sigue ≥130/80 tras 3 meses de estilo de vida. La AHA/ACC 2025 trata el estadio 1 si hay ECV, DM, ERC o riesgo PREVENT a 10 años ≥7.5%; si el riesgo es bajo, tras 3–6 meses de estilo de vida si sigue ≥130/80. ⚠️ Depende de la guía.',
-        'Nombre de la “urgencia hipertensiva”: documentos recientes de la AHA prefieren llamarla “PA muy elevada sin daño agudo a órgano blanco”. El manejo no cambia: vía oral y descenso gradual.'
+        'Nombre de la “urgencia hipertensiva”: documentos recientes de la AHA prefieren llamarla “PA muy elevada sin daño agudo a órgano blanco”. El manejo no cambia: vía oral y descenso gradual.',
+        '⚠️ Depende de la guía: cifras fuera del consultorio. Las de esta lección (en casa o MAPA diurno ≥135/85; MAPA de 24 h ≥130/80) son las de la ESC. Para la AHA/ACC, el estadio 1 equivale a ≥130/80 en casa o en el MAPA diurno y a ≥125/75 en el MAPA de 24 h.'
       ],
       refs: [
         'McEvoy JW, et al. 2024 ESC Guidelines for the management of elevated blood pressure and hypertension. Eur Heart J 2024.',

@@ -195,7 +195,7 @@ export default {
       trap: 'Triple esquema con claritromicina por 7 días en México: alta resistencia. La respuesta esperada suele ser la cuádruple con bismuto por 14 días.',
       guide: [
         'Primera línea para H. pylori: ACG 2024 prefiere la cuádruple con bismuto y deja la triple con claritromicina para cepas sensibles. El consenso mexicano también recomienda esquemas cuádruples por la resistencia local. ⚠️ Si tu profesor enseña otra combinación, apréndete esa para el examen.',
-        'Momento de la endoscopia: ACG y ESGE coinciden en ≤24 h; la ESGE pide <12 h en pacientes de muy alto riesgo que siguen inestables.',
+        'Momento de la endoscopia: ACG y ESGE coinciden en ≤24 h, después de reanimar. En el sangrado no variceal, la ESGE 2021 no recomienda adelantarla a menos de 12 h porque no mejora los resultados; en el variceal sí se hace en ≤12 h.',
         'Umbral de transfusión: la ESGE 2021 transfunde con Hb ≤7 g/dL (≤8 con enfermedad cardiovascular aguda) y el consenso internacional de 2019 (Barkun) sugiere <8 g/dL. ⚠️ Depende de la guía; todas coinciden en una estrategia restrictiva.'
       ],
       refs: [
