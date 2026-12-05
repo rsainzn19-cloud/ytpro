@@ -34,6 +34,8 @@ Los 30 temas tienen:
 - **Capítulo completo (estilo libro)** en los 30 temas (`70-libro-cardio.js` … `75-libro-reuma.js`; clave `libro.<tema>`):
   definición, epidemiología, etiología, fisiopatología, clínica, diagnóstico, diferencial, tratamiento, complicaciones y
   pronóstico, con índice. En la lección se elige “📖 Capítulo completo” o “⚡ Repaso para el examen” (se recuerda en ajustes).
+  De los 37 temas agregados para el final ya lo tienen hepatitis y cirrosis (`89-libro-gastro2.js`); los demás se van
+  agregando por materia en archivos `89-libro-<materia>2.js`, con el mismo formato.
 - **Guías de la rotación** (carpeta “4. Interna” de Drive): `60-guia-cardio.js`, `61-guia-gastro.js`, `62-resumen-1p.js`
   y `63-guias-nefro-hemato-endo.js`. Su contenido está integrado en los capítulos; además, en la lección de cada tema, un
   recuadro con lo que agregan y “Ojo: … vs las guías actuales” donde difieren, tarjetas, preguntas y la “Chuleta” de ECG.
