@@ -2757,24 +2757,43 @@ function clipBox(box, tid) {
 }
 const hasVideo = (tid) => !!(C.lessons[tid] && C.lessons[tid].video);
 // Ideas clave que se ven en pantalla en un grupo de escenas (cifras, listas, algoritmos, mnemotecnias, comparadores)
+function vKeyOf(v) {
+  let t = '';
+  if (v.k === 'big') t = `${v.h ? v.h + ': ' : ''}${v.t}${v.u ? ' ' + v.u : ''}`;
+  else if (v.k === 'list' || v.k === 'flow' || v.k === 'mnemo' || v.k === 'mech' || v.k === 'range') t = v.t || '';
+  else if (v.k === 'vs') { const c = vCmp(v); t = v.t || `${c.a} × ${c.b}`; }
+  return t.replace(/\s*[·:]\s*$/, '').trim();
+}
 function vKeys(scs) {
   const out = [];
-  for (const { v } of scs) {
-    let t = '';
-    if (v.k === 'big') t = `${v.h ? v.h + ': ' : ''}${v.t}${v.u ? ' ' + v.u : ''}`;
-    else if (v.k === 'list' || v.k === 'flow' || v.k === 'mnemo' || v.k === 'mech' || v.k === 'range') t = v.t;
-    else if (v.k === 'vs') { const c = vCmp(v); t = v.t || `${c.a} × ${c.b}`; }
-    t = t.replace(/\s*[·:]\s*$/, '').trim();
-    if (t && t.length <= 72 && !out.includes(t)) out.push(t);
-  }
+  for (const { v } of scs) { const t = vKeyOf(v); if (t && t.length <= 72 && !out.includes(t)) out.push(t); }
   return out.slice(0, 4);
 }
-// Narración de un repaso: por cada idea en pantalla, la frase de la propia narración que mejor la dice (nunca el título
-// leído en voz alta). Un tema con voz grabada sigue sonando grabado: esas frases ya están en su audio.
+// Narración de un repaso: por cada idea en pantalla, la frase del capítulo que mejor la dice (la que comparte más palabras
+// con ella). Si ninguna comparte palabras («Clínica», «Causas»), se toma de la escena que muestra esa idea la primera frase
+// completa que dice lo que hay en pantalla, sin frases de transición. Solo una cifra o una mnemotecnia sin frase se leen
+// tal cual, porque ellas son el dato. Un tema con voz grabada sigue sonando grabado: esas frases ya están en su audio.
 const sayItem = (x) => speakable(x.replace(/ × /g, ' contra ')).replace(/[.\s]+$/, '') + '.';
+const recapWords = (t) => t.split(/[\s,;:.¿?¡!()/·×–-]+/).map(norm).filter((w) => w.length >= 4);
+// Frase que se entiende sola: empieza como oración y no depende de la anterior
+const recapAlone = (t, lo, hi) => { const n = t.split(/\s+/).length; return n >= lo && n <= hi && /[.!]$/.test(t) && /^[A-ZÁÉÍÓÚÑ0-9¿¡"“«]/.test(t); };
+// Frases que señalan el dibujo o dependen de la anterior («Ahora mira…», «Así se ve…»): no sirven para repasar
+const RECAP_POINT = /^(Eso|Esto|Esta|Este|Ese|Esa|Así|Pero|Y|Pausa|Ahora|Mira|Fíjate|Aquí)(?=[\s,:;.])/;
+const RECAP_LINK = /^(Eso|Esto|Esta|Este|Ese|Esa|Así|Pero|Y|O|Pausa|También|Luego|Además|Después|Ahora|Aquí|Ya|Por eso|Entonces|Otr[oa]s?|Segund[oa]|Tercer[oa]?|Cuart[oa]|Quint[oa]|Por último|Al final|En cambio|Mira|Fíjate|Vuelve|Regresa)(?=[\s,:;.])/;
+// Palabras que una escena muestra en pantalla: su título y sus filas, pasos, nodos o bandas
+function vWords(v) {
+  const ws = new Set(), walk = (x, key) => {
+    if (typeof x === 'string') { if (!/^(k|id|ic|st|kind|cmp)$/.test(key)) for (const w of recapWords(x)) ws.add(w); }
+    else if (Array.isArray(x)) x.forEach((y) => walk(y, key));
+    else if (x && typeof x === 'object') for (const [k2, y] of Object.entries(x)) walk(y, k2);
+  };
+  walk(v.k === 'vs' ? { ...v, ...vCmp(v) } : v, '');
+  return ws;
+}
 function recapSay(tid, scs, items, lead) {
-  const pool = scs.filter((x) => !isAsk(x.v) && x.v.k !== 'case' && x.v.k !== 'title').flatMap((x) => sentences(x.say))
-    .filter((t) => { const n = t.split(/\s+/).length; return n >= 6 && n <= 26 && /[.!]$/.test(t) && !/^(Eso|Esto|Esta|Este|Ese|Esa|Así|Pero|Y|Pausa)\b/.test(t); });
+  const body = scs.filter((x) => !isAsk(x.v) && x.v.k !== 'case' && x.v.k !== 'title');
+  const pool = body.flatMap((x) => sentences(x.say))
+    .filter((t) => { const n = t.split(/\s+/).length; return n >= 6 && n <= 26 && /[.!]$/.test(t) && /^[A-ZÁÉÍÓÚÑ0-9¿¡"“«]/.test(t) && !RECAP_POINT.test(t); });
   const used = new Set(), out = [lead];
   for (const it of items) {
     const ws = new Set(it.split(/[\s,;:()/·×–-]+/).map(norm).filter((w) => w.length >= 4));
@@ -2784,7 +2803,15 @@ function recapSay(tid, scs, items, lead) {
       const n = new Set(t.split(/[\s,;:.¿?¡!()]+/).map(norm).filter((w) => ws.has(w))).size;
       if (n > bs || (n === bs && n && t.length < best.length)) { best = t; bs = n; }
     }
-    if (best) { used.add(best); out.push(best); } else out.push(sayItem(it)); // ninguna frase la dice: se lee la idea, para que el repaso dure lo que tarda en leerse
+    if (!best) {
+      const own = body.find((x) => (x.v.k === 'tip' ? x.v.t === it : vKeyOf(x.v) === it));
+      if (own && own.v.k !== 'big' && own.v.k !== 'mnemo') {
+        const on = vWords(own.v), sc = (t) => new Set(recapWords(t).filter((w) => on.has(w))).size;
+        const ss = sentences(own.say).filter((t) => !used.has(t)), a = ss.filter((t) => recapAlone(t, 6, 26) && !RECAP_LINK.test(t));
+        best = a.find((t) => sc(t) >= 2) || a.find((t) => sc(t) >= 1) || a[0] || ss.find((t) => recapAlone(t, 4, 34) && !RECAP_LINK.test(t)) || ss.find((t) => recapAlone(t, 4, 34)) || null;
+      }
+    }
+    if (best) { used.add(best); out.push(best); } else out.push(sayItem(it)); // sin frase que la diga: se lee la idea, para que el repaso dure lo que tarda en leerse
   }
   const say = out.join(' '), old = lead + ' ' + items.map(sayItem).join(' ');
   // Con voz grabada: si alguna frase de este repaso no está en la grabación, se narra como se grabó (las ideas leídas)

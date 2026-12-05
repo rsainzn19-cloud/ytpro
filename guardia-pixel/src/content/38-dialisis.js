@@ -36,8 +36,8 @@ export default {
           { v: { k: 'anim', id: 'dialisis', step: 2 },
             say: 'Para la hemodiálisis crónica necesitas un buen acceso. La fístula arteriovenosa une una arteria con una vena del antebrazo. La vena recibe presión arterial, se engrosa y se puede puncionar. Al tocarla sientes un frémito continuo: si desaparece, sospecha trombosis.' },
           { v: { k: 'organ', t: 'Dónde va cada acceso', ids: ['radial-arteries', 'cephalic-veins', 'jugular-veins', 'subclavian-veins'],
-              ls: ['Radial: la fístula', 'Cefálica: madura y se punciona', 'Yugular der.: catéter', 'Subclavia: evítala'], at: [0, 1, 2, 4, 5] },
-            say: 'Rosa necesitará un acceso para la diálisis crónica, y el orden es fístula, luego injerto protésico y al final catéter. La fístula ideal une la arteria radial, en la muñeca del brazo no dominante, con la vena cefálica. La vena tarda semanas en madurar antes de poder puncionarla, por eso la fístula se planea meses antes. Y esas venas se cuidan desde hoy: nada de venopunciones ni catéteres centrales de inserción periférica en ese brazo. Si no hay fístula, el catéter va en la yugular interna derecha, pero tiene más infecciones, más trombosis y mayor mortalidad. Evita la subclavia: si se estrecha, arruina los accesos futuros de todo ese brazo.' }
+              ls: ['Radial (muñeca): fístula', 'Cefálica: madura y se punciona', 'Yugular der.: catéter', 'Subclavia: evítala'], at: [0, 1, 2, 4, 5] },
+            say: 'Rosa necesitará un acceso para la diálisis crónica, y el orden es fístula, luego injerto protésico y al final catéter. La fístula ideal une la arteria radial, en la muñeca del brazo no dominante, con la vena cefálica. La vena tarda semanas en madurar antes de poder puncionarla, por eso la fístula se planea meses antes. Y esas venas se cuidan desde hoy: nada de venopunciones ni catéteres centrales de inserción periférica en ese brazo. Hoy Rosa no tiene fístula y la diálisis es urgente: el catéter va en la yugular interna derecha, aunque tiene más infecciones, trombosis y mortalidad. Evita la subclavia: si se estrecha, arruina los accesos futuros de todo ese brazo.' }
         ] },
         { ch: 'Diálisis peritoneal', sc: [
           { v: { k: 'anim', id: 'dialisis', step: 3 },
@@ -48,7 +48,7 @@ export default {
         { ch: 'Complicaciones', sc: [
           { v: { k: 'predict', q: 'Rosa empieza diálisis con la urea altísima. Si la bajas muy rápido, ¿qué arriesga?', opts: ['Edema cerebral', 'Edema pulmonar', 'Hiperkalemia'], a: 0,
               then: { k: 'mech', t: 'Síndrome de desequilibrio',
-                nodes: [{ id: 'ure', l: 'Urea muy alta', ic: 'toxin', st: 'up', at: [0, 0] }, { id: 'san', l: 'Urea en sangre', ic: 'vessel', st: 'down', at: [1, 0] },
+                nodes: [{ id: 'ure', l: 'Urea muy alta', ic: 'toxin', st: 'up', at: [0, 0] }, { id: 'san', l: 'Caída rápida', ic: 'vessel', st: 'down', at: [1, 0] },
                   { id: 'cer', l: 'Cerebro: urea', ic: 'brain', st: 'up', at: [2, 0] }, { id: 'agu', l: 'Agua a neurona', ic: 'fluid', at: [2, 1] },
                   { id: 'ede', l: 'Edema cerebral', ic: 'brain', st: 'bad', at: [1, 1] }],
                 links: [['ure', 'san'], ['san', 'cer'], ['cer', 'agu'], ['agu', 'ede']],

@@ -48,7 +48,7 @@ export default {
         ] },
         { ch: 'Nefrítico: el reloj y el complemento', sc: [
           { v: { k: 'vs', a: 'Postinfecciosa', b: 'IgA', rows: [['Inicio', '1–3 semanas tras faringitis', '1–2 días tras la infección'], ['C3', 'Bajo (normaliza en 6–8 sem)', 'Normal'], ['Depósito', 'Subepitelial: jorobas', 'Mesangial de IgA'], ['Paciente', 'Niño', 'Adulto joven']] },
-            say: 'En el nefrítico, el reloj es tu mejor pista. Si la orina oscura aparece de una a tres semanas después de una faringitis, con complemento C3 bajo, es la glomerulonefritis postestreptocócica. Si aparece uno o dos días después de una infección respiratoria, con C3 normal, es la nefropatía por IgA.' },
+            say: 'En el nefrítico, el reloj es tu mejor pista. Si la orina oscura aparece de una a tres semanas después de una faringitis, con complemento C3 bajo, es la glomerulonefritis postestreptocócica. Si aparece uno o dos días después de una infección respiratoria, con C3 normal, es la nefropatía por IgA. El reloj tiene lógica: en la postestreptocócica, el cuerpo tarda semanas en fabricar anticuerpos nuevos contra el estreptococo. En la IgA, la infección de la mucosa dispara de inmediato una IgA defectuosa que ya existía.' },
           { v: { k: 'anim', id: 'glomerulo', step: 4 },
             say: 'En la nefropatía por IgA los depósitos quedan en el mesangio, entre los capilares. Es la glomerulonefritis primaria más común del mundo. Da brotes de hematuria macroscópica, y su pronóstico depende de la proteinuria, la presión arterial y la función renal.' },
           { v: { k: 'anim', id: 'glomerulo', step: 3 },

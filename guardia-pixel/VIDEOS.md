@@ -84,10 +84,16 @@ hasta que el tema se vuelve a grabar (ver «Narración grabada» al final: un mi
   `vs` por un `mech` u `organ`) y usa `at` para que los beats caigan en las frases que ya existen; también puedes
   cambiar el `then` de un `predict`. No toques un solo carácter de `say` ni de `exp`, y no agregues ni quites escenas
   `quiz` o `predict` (su `exp` también está grabado).
-- Cuidado: el “Repaso relámpago” de cada capítulo toma los títulos de `big`, `list`, `flow`, `mnemo`, `mech`, `range` y
-  `vs` (no `organ`, `case`, `tip` ni `anim`); si quitas o cambias uno, cambian sus frases: cambiar un `vs` por un `organ`
-  quita esa idea del repaso, y esas frases nuevas también hay que grabarlas. `__gp.segs(tema)` (con `#preview`) da todas
-  las frases que el video dice; las que no estén en `src/voice/<tema>.json` son las que faltan por grabar.
+- Cuidado: el “Repaso relámpago” de cada capítulo toma hasta 4 títulos de `big`, `list`, `flow`, `mnemo`, `mech`,
+  `range` y `vs` (no `organ`, `case`, `tip` ni `anim`) y, por cada uno, **dice una frase completa que el capítulo ya
+  narró**: la que comparte más palabras con el título (frases de 6 a 26 palabras que se entienden solas; no las que
+  señalan el dibujo, como «Ahora mira…» o «Así se ve…»). Si ninguna comparte palabras, toma de la escena que muestra
+  ese título la primera frase completa que nombra lo que está en pantalla. Solo si no hay ninguna frase útil (o en
+  `big` y `mnemo` sin frase afín) lee el título tal cual. Por eso conviene que cada escena con título tenga al menos
+  una frase que se entienda sola y lo resuma. Si quitas o cambias una escena, cambia el repaso: cambiar un `vs` por un
+  `organ` quita esa idea, y un título leído tal cual es una frase nueva que también hay que grabar.
+  `__gp.segs(tema)` (con `#preview`) da todas las frases que el video dice; las que no estén en
+  `src/voice/<tema>.json` son las que faltan por grabar.
 - `say` y `exp` no pueden llevar estos caracteres: `< > ≥ ≤ ↑ ↓ → ← × ± = % / & * # @ _ ~ ^ |` ni corchetes `[ ]`
   (el build lo rechaza: escríbelos con palabras). El texto en pantalla (`t`, etiquetas) sí puede llevarlos.
 
