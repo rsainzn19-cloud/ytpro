@@ -156,7 +156,7 @@ export default {
         { h: 'Insuficiencia cardiaca aguda', html: `
 <ul>
 <li>Perfiles por congestión (húmedo/seco) y perfusión (caliente/frío). <b>Húmedo y caliente</b> (el más común): <b>furosemida IV</b> (dosis IV = 1–2.5 veces la oral diaria) ± <b>nitroglicerina</b> si PAS &gt;110.</li>
-<li><b>Húmedo y frío</b> (choque cardiogénico): <b>inotrópico</b> (dobutamina, milrinona) ± vasopresor (norepinefrina) y diurético.</li>
+<li><b>Húmedo y frío</b> (bajo gasto; si además hay hipotensión, choque cardiogénico): <b>inotrópico</b> (dobutamina, milrinona) ± vasopresor (norepinefrina) y diurético.</li>
 <li>O₂ si SatO₂ &lt;90 %; <b>VMNI</b> (CPAP/BiPAP) en edema pulmonar con trabajo respiratorio.</li>
 <li>No se inicia el betabloqueador en plena descompensación (si ya lo tomaba, se mantiene salvo choque). Busca y trata el desencadenante.</li>
 <li>Al egreso: iniciar/optimizar los 4 pilares y revisión temprana (1–2 semanas).</li>
@@ -175,7 +175,8 @@ export default {
       trap: 'Verapamilo y diltiazem están contraindicados con FEVI reducida (inotrópicos negativos). Para controlar la FC usa betabloqueador o digoxina.',
       guide: [
         'Guías ESC 2021/2023 y AHA 2022: los cuatro pilares se inician juntos o en secuencia rápida; ya no se espera a maximizar uno antes del siguiente.',
-        'Tu guía usa los cortes BNP >35 y NT-proBNP >125 (ambulatorio); en urgencias los cortes son BNP >100 y NT-proBNP >300.'
+        'Tu guía usa los cortes BNP >35 y NT-proBNP >125 (ambulatorio); en urgencias los cortes son BNP >100 y NT-proBNP >300.',
+        'Los tres grupos por FEVI (≤40, 41–49 y ≥50 %) son de la AHA 2022 y la ESC 2021. La ESC 2026 dejó solo dos: reducida &lt;50 % y preservada ≥50 %, y pone al iSGLT2 y al antagonista de mineralocorticoides como base con cualquier FEVI. Si el examen no dice la guía, usa los tres grupos.'
       ],
       refs: [
         'McDonagh TA, et al. 2021 ESC Guidelines for heart failure (y actualización 2023). Eur Heart J.',

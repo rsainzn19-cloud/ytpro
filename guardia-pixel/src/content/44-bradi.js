@@ -141,7 +141,7 @@ export default {
         { h: 'Bloqueos de rama', html: `
 <ul>
 <li>QRS ≥120 ms. <b>Derecha (BRDHH)</b>: rSR′ en V1 (“orejas de conejo”), S ancha en DI y V6; puede ser normal; nuevo en TEP.</li>
-<li><b>Izquierda (BRIHH)</b>: QS o rS en V1, R ancha y mellada en DI, aVL, V5–V6; casi siempre hay cardiopatía (HTA, isquemia, estenosis aórtica). Nuevo con dolor torácico: tratar como SCA de alto riesgo.</li>
+<li><b>Izquierda (BRIHH)</b>: QS o rS en V1, R ancha y mellada en DI, aVL, V5–V6; casi siempre hay cardiopatía (HTA, isquemia, estenosis aórtica). Con dolor torácico y sospecha de isquemia se trata como IAMCEST, sea nuevo o ya conocido (ESC 2023; ayudan los criterios de Sgarbossa).</li>
 <li>Hemibloqueo anterior izquierdo: eje a la izquierda (–45°). Bifascicular (BRDHH + hemibloqueo) con síncope → estudio y marcapasos.</li>
 </ul>` },
         { h: 'Manejo agudo de la bradicardia', html: `

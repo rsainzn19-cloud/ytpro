@@ -29,7 +29,7 @@ export default {
           stages: [
             { l: 'Conducción normal', P: { rate: 72 }, t: 'QRS menor de 120 ms: ambas ramas conducen a la vez.' },
             { l: 'Bloqueo de rama derecha', P: { rate: 72, qrsW: 1.35, ext: 0.035 }, m: BRD, hl: ['V1', 'V2', 'I', 'V6'], t: '<b>rSR′ en V1</b> (orejas de conejo) y S ancha en DI y V6. Puede ser normal; si es nuevo, piensa en TEP.' },
-            { l: 'Bloqueo de rama izquierda', P: { rate: 72, qrsW: 1.75, ext: 0.02 }, m: BRI, hl: ['V1', 'V2', 'I', 'aVL', 'V5', 'V6'], t: '<b>V1 negativo</b> y R ancha y mellada en DI, aVL, V5 y V6. Casi siempre hay cardiopatía. Nuevo con dolor torácico: tratar como SCA de alto riesgo. Con FEVI ≤35% y QRS ≥150: resincronización.' }
+            { l: 'Bloqueo de rama izquierda', P: { rate: 72, qrsW: 1.75, ext: 0.02 }, m: BRI, hl: ['V1', 'V2', 'I', 'aVL', 'V5', 'V6'], t: '<b>V1 negativo</b> y R ancha y mellada en DI, aVL, V5 y V6. Casi siempre hay cardiopatía. Con dolor torácico y sospecha de isquemia se trata como IAMCEST, sea nuevo o ya conocido (ESC 2023; ayudan los criterios de Sgarbossa). Con FEVI ≤35% y QRS ≥150: resincronización.' }
           ] }
       ]
     },

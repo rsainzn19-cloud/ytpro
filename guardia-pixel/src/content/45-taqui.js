@@ -131,7 +131,7 @@ export default {
 <ul>
 <li>La arritmia sostenida más común. Ondas f, <b>RR irregularmente irregular</b>, sin P. Causas: HTA, cardiopatía (valvular, isquémica, IC), <b>hipertiroidismo</b> (pide TSH), alcohol (“corazón de fin de semana”), apnea, EPOC, cirugía, TEP. Tipos: paroxística (&lt;7 d), persistente (&gt;7 d), permanente.</li>
 <li><b>Frecuencia</b> (meta &lt;110 en reposo): betabloqueador o diltiazem/verapamilo; <b>digoxina o amiodarona si hay IC con FEVI reducida</b> o hipotensión (evita calcioantagonistas no DHP en FEVI reducida).</li>
-<li><b>Anticoagulación</b> según <b>CHA₂DS₂-VASc</b> (IC, HTA, edad ≥75 [2], DM, EVC/AIT [2], enfermedad vascular, edad 65–74, sexo femenino): ≥2 hombres / ≥3 mujeres → anticoagular; 1 (hombre) → considerar. <b>DOAC</b> (apixabán, rivaroxabán, dabigatrán, edoxabán) de elección; <b>warfarina</b> (INR 2–3) en <b>estenosis mitral moderada-grave o válvula mecánica</b>. HAS-BLED estima el sangrado; no contraindica.</li>
+<li><b>Anticoagulación</b> según <b>CHA₂DS₂-VASc</b> (IC, HTA, edad ≥75 [2], DM, EVC/AIT [2], enfermedad vascular, edad 65–74, sexo femenino): ≥2 hombres / ≥3 mujeres → anticoagular; 1 (hombre) → considerar. <b>DOAC</b> (apixabán, rivaroxabán, dabigatrán, edoxabán) de elección; <b>warfarina</b> en <b>estenosis mitral moderada-grave</b> (INR 2–3) <b>o válvula mecánica</b> (INR 2–3 en la aórtica sin factores de riesgo; 2.5–3.5 en la mitral). HAS-BLED estima el sangrado; no contraindica.</li>
 <li><b>Ritmo</b>: cardioversión (eléctrica o farmacológica) si &lt;48 h; si ≥48 h o tiempo desconocido → <b>3 semanas de anticoagulación antes</b> (o eco transesofágico sin trombo) y <b>4 semanas después</b>. Antiarrítmicos: flecainida/propafenona (corazón sano), amiodarona (cardiopatía estructural/IC), sotalol, dronedarona. <b>Ablación</b> de venas pulmonares en sintomáticos; mejora pronóstico en IC.</li>
 <li>Inestable → cardioversión sincronizada (bifásico: 200 J según la AHA 2025; antes, 120–200 J) + heparina.</li>
 </ul>` },
@@ -171,10 +171,11 @@ export default {
       ],
       mnemo: { t: 'CHA₂DS₂-VASc', d: 'C: IC · H: HTA · A₂: edad ≥75 (2) · D: DM · S₂: EVC/AIT (2) · V: enfermedad vascular · A: 65–74 · Sc: sexo femenino. Anticoagula con ≥2 (hombre) o ≥3 (mujer).' },
       pearl: 'Pide TSH en toda FA nueva: el hipertiroidismo es causa reversible y el betabloqueador controla ambos.',
-      trap: 'En FA con WPW no bloquees el nodo AV (adenosina, BB, calcioantagonistas, digoxina): puedes desencadenar FV. Procainamida o cardioversión.',
+      trap: 'En FA con WPW no bloquees el nodo AV (adenosina, BB, calcioantagonistas, digoxina, ni amiodarona IV): puedes desencadenar FV. Procainamida o cardioversión.',
       guide: [
         'ESC 2024 de FA: CHA₂DS₂-VA (sin el punto del sexo femenino) para decidir anticoagulación; ≥2 → anticoagular. Tu examen puede usar la versión clásica con sexo.',
-        'AHA 2020: la amiodarona en paro va 300 mg y luego 150 mg; la lidocaína es alternativa.'
+        'AHA 2020: la amiodarona en paro va 300 mg y luego 150 mg; la lidocaína es alternativa.',
+        'Cardiovertir sin anticoagular antes: FA de &lt;48 h según la AHA 2023 (la regla que usa la app); la ESC 2024 bajó el corte a &lt;24 h.'
       ],
       refs: [
         'Van Gelder IC, et al. 2024 ESC Guidelines for the management of atrial fibrillation. Eur Heart J 2024.',
