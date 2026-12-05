@@ -2763,7 +2763,7 @@ function vKeys(scs) {
     let t = '';
     if (v.k === 'big') t = `${v.h ? v.h + ': ' : ''}${v.t}${v.u ? ' ' + v.u : ''}`;
     else if (v.k === 'list' || v.k === 'flow' || v.k === 'mnemo' || v.k === 'mech' || v.k === 'range') t = v.t;
-    else if (v.k === 'vs') { const c = vCmp(v); t = `${c.a} × ${c.b}`; }
+    else if (v.k === 'vs') { const c = vCmp(v); t = v.t || `${c.a} × ${c.b}`; }
     t = t.replace(/\s*[·:]\s*$/, '').trim();
     if (t && t.length <= 72 && !out.includes(t)) out.push(t);
   }
@@ -2831,7 +2831,12 @@ function vSlideHTML(x) {
     case 'title': return `<div class="vs-title">${subjIcon(t.subj, 4)}<span class="eyebrow">${esc(v.s || SUBJ[t.subj].name)}</span><span class="t">${esc(v.t)}</span></div>`;
     case 'list': return `<div class="vs-list"><span class="h">${esc(v.t)}</span><ul>${v.items.map((it) => `<li data-r>${esc(it)}</li>`).join('')}</ul></div>`;
     case 'big': return `<div class="vs-big">${v.h ? `<span class="h">${esc(v.h)}</span>` : ''}<span class="n">${esc(v.t)}</span>${v.u ? `<span class="u">${esc(v.u)}</span>` : ''}${v.s ? `<span class="s">${esc(v.s)}</span>` : ''}</div>`;
-    case 'vs': { const c = vCmp(v); return `<div class="vs-cmp"><div class="hd"><span class="a">${esc(c.a)}</span><span class="x">×</span><span class="b">${esc(c.b)}</span></div>${c.rows.map(([k, a, b]) => `<div class="r" data-r><span class="k">${esc(k)}</span><span class="va">${esc(a)}</span><span class="vb2">${esc(b)}</span></div>`).join('')}</div>`; }
+    case 'vs': {
+      // Dos formas: comparador (A × B, una fila por atributo) y tabla (`tab`: título, y por fila su clave, el dato y un detalle opcional)
+      const c = vCmp(v), tab = !!v.tab;
+      const hd = tab ? `<div class="hd">${esc(v.t || `${c.a}: ${c.b}`)}</div>` : `<div class="hd"><span class="a">${esc(c.a)}</span><span class="x">×</span><span class="b">${esc(c.b)}</span></div>`;
+      return `<div class="vs-cmp${tab ? ' vtab' : ''}">${hd}${c.rows.map(([k, a, b]) => { const one = tab && (!b || b === '—'); return `<div class="r${one ? ' one' : ''}" data-r><span class="k">${esc(k)}</span><span class="va">${esc(a)}</span>${one ? '' : `<span class="vb2">${esc(b)}</span>`}</div>`; }).join('')}</div>`;
+    }
     case 'flow': return `<div class="vs-flow"><span class="h">${esc(v.t)}</span><ol>${v.steps.map((s) => `<li data-r>${esc(s)}</li>`).join('')}</ol></div>`;
     case 'anim': { const s = C.anims[v.id].steps[v.step], m = /<b>(.*?)<\/b>/.exec(s.cap); return `<div class="vs-anim">${esc(v.cap || (m ? m[1].replace(/\.$/, '') : C.anims[v.id].title))}</div>`; }
     case 'case': { const p = v.p || { name: 'Paciente', age: '', sex: 'H', skin: '#D9A07A', hair: '#2A1A12', gown: '#7FC8A9' }; return `<div class="vs-case"><div class="pt">${patientSpr(p, 5)}<span>${esc(p.name)}${p.age ? `, ${p.age} años` : ''}</span></div><div class="tx"><span class="h">${esc(v.t || 'Caso clínico')}</span><p>${esc(v.text)}</p>${v.vit ? `<div class="vit">${Object.entries(v.vit).map(([k, val]) => `<span><b>${esc(k)}</b> ${esc(val)}</span>`).join('')}</div>` : ''}</div></div>`; }
@@ -2918,7 +2923,37 @@ function vStage(x, v) {
   $('#vscreen').dataset.k = v.k;
   const st = v.k === 'anim' ? C.anims[v.id].steps[v.step] : null;
   $('#vlabels').innerHTML = st ? (st.labels || []).map(([lx, ly, txt]) => `<span style="left:${(lx / 160) * 100}%;top:${(ly / 160) * 100}%">${esc(txt)}</span>`).join('') : v.k === 'mech' ? mechLabelsHTML(v) : v.k === 'organ' ? organLabelsHTML(v) : '';
+  vFit();
 }
+// Si lo escrito no cabe en el cuadro del video (se corta abajo o se mete debajo de la etiqueta del capítulo), la diapositiva
+// se dibuja en un cuadro lógico más grande y se encoge con scale hasta que quepa: nunca se pierde un renglón. No aplica a
+// los dibujos (anim, mech, organ) ni a range, que colocan sus piezas sobre el lienzo. Piso: 70 % del tamaño.
+function vFit() {
+  const sl = $('#vslide'), sq = $('#vsq'), scr = $('#vscreen');
+  if (!sl || !sq || !scr) return;
+  const st = sl.style;
+  st.transform = st.transformOrigin = st.width = st.height = st.right = st.bottom = '';
+  sl.dataset.z = '1';
+  if (['anim', 'mech', 'organ', 'range'].includes(scr.dataset.k)) return;
+  const kids = [...sl.children], chip = $('#vchip');
+  if (!kids.length) return;
+  const fits = () => {
+    const R = sq.getBoundingClientRect(), c = chip && chip.textContent.trim() ? chip.getBoundingClientRect() : null;
+    let top = Infinity, bot = -Infinity;
+    // Cada pieza y sus hijos directos: si una caja quedara más chica que su contenido, cuenta hasta dónde llega el contenido
+    for (const k of kids) for (const e of [k, ...k.children]) { if (e.classList.contains('gem')) continue; const r = e.getBoundingClientRect(); if (r.height) { top = Math.min(top, r.top); bot = Math.max(bot, r.bottom); } }
+    return top === Infinity || (top >= (c && c.height ? c.bottom + 2 : R.top + 2) && bot <= R.bottom - 3);
+  };
+  if (!sq.clientHeight || fits()) return;
+  for (let z = 0.95; z > 0.69; z -= 0.05) {
+    st.transformOrigin = '0 0'; st.transform = `scale(${z.toFixed(2)})`; st.right = st.bottom = 'auto'; st.width = st.height = (100 / z).toFixed(3) + '%';
+    sl.dataset.z = z.toFixed(2);
+    if (fits()) break;
+  }
+}
+// Al girar el teléfono o cuando termina de cargar la tipografía, las medidas cambian: se vuelve a ajustar
+addEventListener('resize', () => { if (VS) vFit(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (VS) vFit(); });
 // Predict ya respondido: el escenario pasa al visual "then" mientras se narra la explicación
 function vThen() {
   if (!VS || VS.thenOn || VS.phase !== 'exp') return;
@@ -2964,8 +2999,9 @@ function vShow(i) {
   // van en orden visual. Si la misma pausa sigue en pantalla sin responder (se reinicia la escena), conserva el orden.
   if (isAsk(v) && !(same && x.ord)) x.ord = shuffle(v.opts.map((_, k) => k));
   VS.sents = sentences(x.sc.say);
+  $('#vchip').textContent = x.ch; // antes de vStage: vFit mide contra la etiqueta del capítulo
   vStage(x, v);
-  $('#vchip').textContent = x.ch; VS.shown = 0;
+  VS.shown = 0;
   const card = $('#vccard');
   if (x.si === 0 && card) { card.innerHTML = `<span>Capítulo ${x.ci + 1}</span><b>${esc(x.ch)}</b>`; card.classList.remove('on'); void card.offsetWidth; card.classList.add('on'); }
   if (VS.playing) {

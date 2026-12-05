@@ -305,7 +305,8 @@ const mechHTML = (v) => `<div class="vs-mech"><span class="mt">${esc(v.t)}</span
 // ───── Escala con umbrales: bandas de colores de abajo (min) hacia arriba (max), todas de la misma altura
 const rangeDec = (v) => Math.max(0, ...[v.min, v.max, ...v.stops, ...v.bands.map((b) => b[0])].map((x) => (String(x).split('.')[1] || '').length));
 const rangeFmt = (v, x) => (+x).toFixed(rangeDec(v));
-function rangeBand(v, x) { const j = v.bands.findIndex((b) => x <= b[0]); return j < 0 ? v.bands.length - 1 : j; }
+// Un valor igual a un límite queda en la banda de abajo («hasta X»); si la banda lleva un 4o elemento, queda en la de arriba («X o más»)
+function rangeBand(v, x) { const j = v.bands.findIndex((b) => (b[3] ? x < b[0] : x <= b[0])); return j < 0 ? v.bands.length - 1 : j; }
 // Posición (porcentaje desde arriba): lineal dentro de cada banda
 function rangeY(v, x) {
   const nb = v.bands.length, j = rangeBand(v, x), lo = j ? v.bands[j - 1][0] : v.min, hi = v.bands[j][0];
@@ -609,6 +610,7 @@ function visCheck(v, nSent) {
       prev = b[0];
       if (String(b[1]).length > 18) E(`range banda ${i + 1}: etiqueta de más de 18 caracteres`);
       if (b[2] != null && !VIS_TONES[b[2]]) E(`range banda ${i + 1}: tono ok, warn, bad o info`);
+      if (b[3] && i === bands.length - 1) E('range: la última banda no lleva la marca de «o más» (termina en max)');
     });
     if (bands.length && bands[bands.length - 1][0] !== v.max) E('range: la última banda termina en max');
     const stops = Array.isArray(v.stops) ? v.stops : [];

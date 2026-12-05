@@ -263,7 +263,7 @@ for (const [tid, L] of Object.entries(C.lessons)) {
       if (!s.say) errs.push(`${here}: falta say`);
       else { if (SYM.test(s.say)) errs.push(`${here}: say con símbolos (${s.say.match(SYM)[0]}); escríbelo con palabras`); w += s.say.split(/\s+/).length; }
       if (v.k === 'anim') { const a = C.anims[v.id]; if (!a) errs.push(`${here}: animación ${v.id} no existe`); else if (!(v.step >= 0 && v.step < a.steps.length)) errs.push(`${here}: paso ${v.step} fuera de rango`); }
-      if (v.k === 'vs') { if (v.cmp ? !C.compares[v.cmp] : !(v.a && v.b && Array.isArray(v.rows) && v.rows.length)) errs.push(`${here}: vs necesita cmp existente o a, b y rows`); }
+      if (v.k === 'vs') { if (v.cmp ? !C.compares[v.cmp] : !(((v.a && v.b) || (v.tab && v.t)) && Array.isArray(v.rows) && v.rows.length)) errs.push(`${here}: vs necesita cmp existente, o a, b y rows, o tab, t y rows`); }
       if (v.k === 'list' && !(Array.isArray(v.items) && v.items.length >= 1 && v.items.length <= 6)) errs.push(`${here}: list con 1 a 6 items`);
       if (v.k === 'flow' && !(Array.isArray(v.steps) && v.steps.length >= 2 && v.steps.length <= 6)) errs.push(`${here}: flow con 2 a 6 pasos`);
       if (v.k === 'mech' || v.k === 'range' || v.k === 'organ') visErr(here, v, s.say);

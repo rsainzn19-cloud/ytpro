@@ -19,8 +19,14 @@ export default {
             say: 'Rogelio tiene una placa estable en una coronaria: un núcleo de grasa cubierto por una capa fibrosa gruesa, que difícilmente se rompe. La luz está estrecha, pero en reposo el flujo alcanza para lo que el miocardio necesita.' },
           { v: { k: 'anim', id: 'scc', step: 1 },
             say: 'Con el esfuerzo suben la frecuencia, la contractilidad y la presión. El miocardio pide más oxígeno, pero la placa no deja que el flujo aumente. La demanda supera al aporte y aparecen isquemia subendocárdica, dolor e infradesnivel del ST. Al descansar, todo se corrige.' },
-          { v: { k: 'list', t: 'Consumo de O₂ del miocardio', items: ['Frecuencia cardiaca (el principal)', 'Contractilidad', 'Tensión de pared: precarga y poscarga', 'El VI se perfunde en diástole'] },
-            say: 'Memoriza qué determina el consumo de oxígeno: la frecuencia cardiaca, que es lo principal, la contractilidad y la tensión de la pared, que depende de la precarga y la poscarga. Y recuerda que el ventrículo izquierdo se perfunde en diástole: la taquicardia la acorta.' }
+          { v: { k: 'mech', t: 'Consumo de O₂ del miocardio',
+              nodes: [{ id: 'fc', l: 'Frecuencia', ic: 'heart', st: 'up', at: [0, 0] }, { id: 'con', l: 'Contractilidad', ic: 'muscle', st: 'up', at: [1, 0] },
+                { id: 'ten', l: 'Tensión pared', ic: 'gauge', st: 'up', at: [2, 0] }, { id: 'dem', l: 'Demanda O₂', ic: 'o2', st: 'up', at: [1, 1] },
+                { id: 'dia', l: 'Diástole corta', ic: 'heart', st: 'down', at: [0, 1] }, { id: 'apo', l: 'Aporte O₂', ic: 'vessel', st: 'down', at: [0, 2] },
+                { id: 'isq', l: 'Angina', ic: 'heart', st: 'bad', at: [1, 2] }],
+              links: [['fc', 'dem'], ['con', 'dem'], ['ten', 'dem'], ['fc', 'dia'], ['dia', 'apo'], ['apo', 'isq'], ['dem', 'isq']],
+              beats: ['fc', 'con', 'ten', 'dem', 'dia', 'apo', 'isq'] },
+            say: 'El oxígeno que gasta el miocardio depende sobre todo de la frecuencia cardiaca. También de la contractilidad: un latido más fuerte gasta más oxígeno. Y de la tensión de la pared, que sube con la precarga y con la poscarga. Frecuencia, contractilidad y tensión suman la demanda de oxígeno del miocardio. Pero el ventrículo izquierdo solo se perfunde en diástole, y la taquicardia acorta la diástole. Con menos diástole y una placa que estrecha la luz, el aporte cae justo cuando más se necesita. Por eso la taquicardia, la anemia o una crisis hipertensiva desencadenan la angina de Rogelio.' }
         ] },
         { ch: '¿Es angina?', sc: [
           { v: { k: 'list', t: 'Angina típica: 3 de 3', items: ['Molestia retroesternal opresiva', 'La desencadena el esfuerzo o el estrés', 'Cede con reposo o nitroglicerina en minutos', '2 de 3: atípica · 0–1: no anginoso'] },
@@ -34,38 +40,63 @@ export default {
         { ch: '¿Qué estudio pido?', sc: [
           { v: { k: 'list', t: 'A todos', items: ['ECG en reposo', 'Ecocardiograma: FEVI y movilidad', 'Lípidos, glucosa o A1c, creatinina', 'Biometría hemática'] },
             say: 'A todos: electrocardiograma en reposo, ecocardiograma para ver la fracción de expulsión y la movilidad, lípidos, glucosa o hemoglobina glucosilada, creatinina y biometría hemática, porque la anemia también provoca angina.' },
-          { v: { k: 'flow', t: 'Probabilidad → estudio (ESC 2024)', steps: ['≤5%: no más pruebas', '>5–50%: angio-TC coronaria', '>15–85%: imagen funcional con estrés', '>85% o alto riesgo: coronariografía'] },
-            say: 'Luego estimas la probabilidad clínica con la edad, el sexo, el tipo de síntoma y los factores de riesgo. Si es de cinco por ciento o menos, no necesitas más pruebas. Baja o moderada: angiotomografía coronaria. Moderada o alta: prueba funcional con imagen. Muy alta, o con datos de alto riesgo: coronariografía invasiva.' },
+          { v: { k: 'range', t: 'Probabilidad → estudio (ESC 2024)', unit: '%', min: 0, max: 100,
+              bands: [[5, 'No más pruebas', 'ok'], [50, 'Angio-TC coronaria', 'info'], [85, 'Imagen funcional', 'warn'], [100, 'Coronariografía', 'bad']],
+              stops: [3, 20, 65, 92, 30], at: [0, 2, 3, 4, 5] },
+            say: 'Luego estimas la probabilidad clínica con la edad, el sexo, el tipo de síntoma y los factores de riesgo. Si es de cinco por ciento o menos, no necesitas más pruebas. Baja o moderada: angiotomografía coronaria. Moderada o alta: prueba funcional con imagen. Muy alta, o con datos de alto riesgo: coronariografía invasiva. Rogelio, hombre de sesenta y dos años con angina típica, hipertensión y colesterol alto, cae en la zona baja a moderada: le toca angiotomografía.' },
           { v: { k: 'anim', id: 'scc', step: 3 },
             say: 'Hay dos formas de buscar la enfermedad. La angiotomografía ve la anatomía: la placa y cuánto estrecha la luz; si sale normal, prácticamente la descarta. Las pruebas funcionales ven la isquemia: con esfuerzo o fármacos aparece un defecto de perfusión, una pared que no se mueve o infradesnivel del ST.' },
+          { v: { k: 'predict', q: 'Rogelio sube dos pisos y la placa no deja pasar más sangre. ¿Qué aparece primero?', opts: ['Dolor en el pecho', 'Infradesnivel del ST', 'Defecto de perfusión'], a: 2,
+              then: { k: 'mech', t: 'Cascada isquémica: el dolor llega al final',
+                nodes: [{ id: 'per', l: 'Menos flujo', ic: 'vessel', st: 'down' }, { id: 'dia', l: 'Relaja mal', ic: 'heart', st: 'bad' },
+                  { id: 'mov', l: 'Pared quieta', ic: 'muscle', st: 'bad' }, { id: 'ecg', l: 'ST abajo', ic: 'gauge', st: 'down' }, { id: 'dol', l: 'Dolor', ic: 'brain', st: 'bad' }],
+                links: [['per', 'dia'], ['dia', 'mov'], ['mov', 'ecg'], ['ecg', 'dol']],
+                beats: ['per', ['dia', 'mov'], ['ecg', 'dol']],
+                at: [0, 2, 3] } },
+            say: 'Predice. Rogelio sube dos pisos y la placa no deja pasar más sangre. ¿Qué aparece primero: el dolor, el infradesnivel del ST o el defecto de perfusión?',
+            exp: 'Lo primero es la falta de perfusión; el dolor llega al final. La placa no deja pasar más sangre y una zona recibe menos flujo: el gammagrama lo ve como un defecto de perfusión. Sin oxígeno, ese músculo primero se relaja mal y luego deja de contraerse: el eco de estrés ve una pared quieta. Solo después baja el ST, y hasta el final aparece el dolor. Por eso las pruebas con imagen ven la isquemia antes que la prueba de esfuerzo con electrocardiograma.' },
           { v: { k: 'list', t: 'ECG basal no interpretable → imagen', items: ['Bloqueo de rama izquierda', 'Marcapasos', 'Wolff-Parkinson-White', 'Digoxina o infradesnivel basal ≥1 mm', '¿No puede caminar? Estrés farmacológico'] },
             say: 'La prueba de esfuerzo con electrocardiograma es menos sensible y no sirve si el trazo basal no se puede interpretar: bloqueo de rama izquierda, marcapasos, Wolff Parkinson White, digoxina o infradesnivel basal de un milímetro o más. Ahí usas imagen. Si no puede caminar, estrés con dobutamina o con un vasodilatador.' },
           { v: { k: 'big', h: 'Isquemia de alto riesgo', t: '≥10%', u: 'del VI en SPECT', s: 'o ≥3 de 16 segmentos en eco de estrés → coronariografía' },
             say: 'Si el gammagrama muestra isquemia en diez por ciento o más del ventrículo, o el eco de estrés en tres o más de dieciséis segmentos, el riesgo es alto. Ese paciente va a coronariografía.' },
-          { v: { k: 'quiz', q: 'Hombre de 66 años con angina de esfuerzo y bloqueo de rama izquierda. ¿Qué estudio pides?', opts: ['Prueba de esfuerzo con ECG', 'SPECT con estrés vasodilatador'], a: 1 },
+          { v: { k: 'quiz', q: 'Hombre de 66 años con angina de esfuerzo y bloqueo de rama izquierda. ¿Qué estudio pides?', opts: ['Prueba de esfuerzo con ECG', 'SPECT con vasodilatador'], a: 1 },
             say: 'Pausa. Hombre de sesenta y seis años con angina de esfuerzo y bloqueo de rama izquierda. ¿Qué estudio pides?',
             exp: 'Un gammagrama de perfusión con estrés vasodilatador. Con bloqueo de rama izquierda el ST no se puede interpretar, y el ejercicio produce defectos septales falsos. Por eso se prefiere un vasodilatador, como adenosina o regadenosón.' }
         ] },
         { ch: 'Tratar: vivir más y sin dolor', sc: [
           { v: { k: 'mnemo', t: 'Pronóstico: A-E-I · Síntomas: B-C-N', d: 'Aspirina, Estatina, IECA (si hay indicación) · Betabloqueador, Calcioantagonista, Nitratos.' },
             say: 'El tratamiento tiene dos metas. Para vivir más: A, E, I. Aspirina, estatina de alta intensidad, e inhibidor de la enzima convertidora si hay hipertensión, diabetes, enfermedad renal o fracción baja. Para quitar la angina: B, C, N. Betabloqueador, calcioantagonista y nitratos.' },
-          { v: { k: 'big', h: 'Meta de LDL', t: '<55', u: 'mg/dL', s: 'y ↓ ≥50% de la basal; si no llega: ezetimiba y luego iPCSK9' },
-            say: 'La meta de colesterol LDL es menor de cincuenta y cinco miligramos por decilitro, con una reducción de al menos la mitad. Si no llegas con estatina, agrega ezetimiba y luego un inhibidor de PCSK9. Puedes considerar colchicina a dosis baja.' },
+          { v: { k: 'range', t: 'Meta de LDL: <55 y ↓ ≥50%', unit: 'mg/dL', min: 30, max: 200,
+              bands: [[55, 'Meta: menos de 55', 'ok', 1], [200, 'Fuera de meta', 'bad']],
+              stops: [40, 130, 65, 48], at: [0, 1, 2, 4] },
+            say: 'La meta de colesterol LDL es menor de cincuenta y cinco miligramos por decilitro, con una reducción de al menos la mitad. Rogelio llega con un colesterol LDL de ciento treinta. Con estatina de alta intensidad baja a la mitad, sesenta y cinco: cumplió la reducción, pero no la meta. Si no llegas con estatina, agrega ezetimiba y luego un inhibidor de PCSK9. Con ezetimiba, Rogelio baja a cuarenta y ocho y queda en meta. Puedes considerar colchicina a dosis baja.' },
           { v: { k: 'anim', id: 'scc', step: 2 },
             say: 'Ahora los antianginosos. El betabloqueador baja la frecuencia y la contractilidad, y alarga la diástole. Los nitratos dilatan las venas y bajan la precarga y la tensión de la pared. La demanda vuelve a quedar por debajo del aporte y el dolor desaparece.' },
-          { v: { k: 'list', t: 'Antianginosos', items: ['1ª línea: betabloqueador y/o calcioantagonista', 'Rescate: nitroglicerina sublingual', '2ª línea: nitrato de acción larga, ranolazina', 'Ivabradina: solo en ritmo sinusal', 'Trimetazidina, nicorandil'] },
-            say: 'Primera línea: betabloqueador, calcioantagonista, o los dos. Nitroglicerina sublingual de rescate. Si no basta, segunda línea: nitratos de acción prolongada, ranolazina, ivabradina, que solo sirve en ritmo sinusal, trimetazidina o nicorandil. Ninguno reduce la mortalidad.' },
+          { v: { k: 'list', t: 'Antianginosos', items: ['1ª línea: betabloqueador y/o calcioantagonista', 'Rescate: nitroglicerina sublingual', '2ª línea: nitrato largo, ranolazina, trimetazidina, nicorandil', 'Ivabradina: ritmo sinusal; no si FEVI >40%', 'Ninguno reduce la mortalidad'] },
+            say: 'Primera línea: betabloqueador, calcioantagonista, o los dos. Nitroglicerina sublingual de rescate. Si no basta, segunda línea: nitratos de acción prolongada, ranolazina, trimetazidina o nicorandil. La ivabradina solo sirve en ritmo sinusal, y la guía europea de dos mil veinticuatro ya no la agrega si la fracción de expulsión es mayor de cuarenta por ciento. Ninguno reduce la mortalidad.' },
+          { v: { k: 'predict', q: 'Rogelio tomó sildenafil anoche y hoy tiene angina. ¿Qué hace la nitroglicerina?', opts: ['Le quita el dolor', 'Le tira la presión', 'Le sube la presión'], a: 1,
+              then: { k: 'mech', t: 'Nitrato + sildenafil: el GMPc se acumula',
+                nodes: [{ id: 'nit', l: 'Nitroglicerina', ic: 'pill', at: [0, 0] }, { id: 'no', l: 'Óxido nítrico', ic: 'hormone', st: 'up', at: [1, 0] },
+                  { id: 'gmp', l: 'GMPc', ic: 'dna', st: 'up', at: [2, 0] }, { id: 'vaso', l: 'Vasodilatación', ic: 'vessel', st: 'up', at: [2, 1] },
+                  { id: 'pde', l: 'PDE5', ic: 'enzyme', at: [1, 1] }, { id: 'sil', l: 'Sildenafil', ic: 'pill', at: [0, 1] },
+                  { id: 'pa', l: 'Hipotensión', ic: 'gauge', st: 'bad', at: [2, 2] }],
+                links: [['nit', 'no'], ['no', 'gmp'], ['gmp', 'vaso'], ['pde', 'gmp', 'brake'], ['sil', 'pde', 'brake'], ['vaso', 'pa']],
+                beats: [['nit', 'no'], ['gmp', 'vaso'], 'pde', ['sil', 'pa']],
+                at: [0, 2, 3, 4] } },
+            say: 'Predice. Rogelio tomó sildenafil anoche y hoy tiene angina. Si le das nitroglicerina sublingual, ¿qué pasa?',
+            exp: 'Le tira la presión, a veces hasta el choque. La nitroglicerina libera óxido nítrico dentro del vaso. El óxido nítrico produce guanosín monofosfato cíclico, el mensajero que relaja el músculo del vaso. La enzima fosfodiesterasa cinco destruye ese mensajero y pone un límite a la dilatación. El sildenafil bloquea esa enzima: el mensajero se acumula, los vasos se abren de más y la presión se desploma.' },
           { v: { k: 'tip', kind: 'trap', t: 'Betabloqueador + verapamilo o diltiazem = bradicardia y bloqueo AV: combina con amlodipino. Nunca nitratos con sildenafil (24 h) o tadalafil (48 h).' },
             say: 'Dos trampas clásicas. Betabloqueador con verapamilo o diltiazem causa bradicardia y bloqueo auriculoventricular: si necesitas combinar, usa amlodipino. Y nunca des nitratos si tomó sildenafil en veinticuatro horas, o tadalafil en cuarenta y ocho.' }
         ] },
         { ch: '¿Cuándo revascularizar?', sc: [
-          { v: { k: 'list', t: 'Revascularizar si…', items: ['Angina que persiste con tratamiento óptimo', 'Tronco >50%', '3 vasos o DA proximal con isquemia extensa', 'Miocardiopatía isquémica con FEVI ≤35%'] },
-            say: 'Se revasculariza por síntomas, si la angina persiste a pesar del tratamiento óptimo, o por pronóstico: estenosis del tronco mayor de cincuenta por ciento, tres vasos o descendente anterior proximal con isquemia extensa, y miocardiopatía isquémica con fracción de treinta y cinco por ciento o menos.' },
+          { v: { k: 'organ', t: 'Revascularizar: dónde está la placa', ids: ['left-coronary', 'left-coronary', 'right-coronary', 'left-ventricle'],
+              ls: ['Tronco >50%', 'DA proximal + isquemia extensa', '3 vasos: también la derecha', 'FEVI ≤35%'], at: [0, 2, 3, 4, 5] },
+            say: 'Se revasculariza por dos razones. Por síntomas, si la angina persiste a pesar del tratamiento óptimo. Por pronóstico, si el tronco de la coronaria izquierda está estrecho más de cincuenta por ciento: de él depende la mayor parte del ventrículo izquierdo. También si está tomada la descendente anterior proximal, con isquemia extensa. O si hay enfermedad de tres vasos, con la coronaria derecha también enferma. Y en la miocardiopatía isquémica, con fracción de expulsión de treinta y cinco por ciento o menos.' },
           { v: { k: 'anim', id: 'scc', step: 4 },
             say: 'Hay dos maneras de hacerlo. La intervención coronaria percutánea coloca un stent dentro de la placa. La cirugía de revascularización lleva un puente, como la arteria mamaria, más allá de la lesión. Las dos devuelven el flujo cuando aumenta la demanda.' },
           { v: { k: 'vs', a: 'ICP (stent)', b: 'Cirugía (CABG)', rows: [['Anatomía', '1–2 vasos, menos compleja', 'Tronco complejo, 3 vasos'], ['Diabetes multivaso', 'Inferior', 'Preferida (FREEDOM)'], ['FEVI ≤35%', 'No mejoró la supervivencia (REVIVED)', 'Mejora la supervivencia (STICH)']] },
             say: '¿Stent o cirugía? La intervención percutánea va bien en enfermedad menos compleja. La cirugía se prefiere en diabéticos con varios vasos, como mostró el estudio FREEDOM, en el tronco complejo y con fracción de expulsión baja.' },
-          { v: { k: 'quiz', q: 'Rogelio ya no tiene angina con tratamiento. Circunfleja 70%, sin lesión de tronco, FEVI 60%. ¿Qué haces?', opts: ['ICP para evitar un infarto', 'Seguir con tratamiento médico óptimo'], a: 1 },
+          { v: { k: 'quiz', q: 'Rogelio ya no tiene angina con tratamiento. Circunfleja 70%, sin lesión de tronco, FEVI 60%. ¿Qué haces?', opts: ['ICP para evitar un infarto', 'Tratamiento médico óptimo'], a: 1 },
             say: 'Pausa. Rogelio ya no tiene angina con su tratamiento. Tiene una estenosis de setenta por ciento en la circunfleja, sin lesión del tronco, y fracción normal. ¿Qué haces?',
             exp: 'Seguir con tratamiento médico óptimo. El estudio ISCHEMIA mostró que, en enfermedad estable sin lesión del tronco, revascularizar de rutina no redujo la muerte ni el infarto, aunque sí mejoró la angina. Si los síntomas regresan, se revasculariza.' }
         ] },
@@ -116,7 +147,7 @@ export default {
 <ul>
 <li><b>Primera línea</b>: betabloqueador y/o calcioantagonista; nitroglicerina SL de rescate (nunca con sildenafil o tadalafil).</li>
 <li>Combinar betabloqueador + dihidropiridina (amlodipino); evitar betabloqueador + verapamilo o diltiazem (bradicardia y bloqueo).</li>
-<li>Segunda línea: nitratos de acción prolongada, ranolazina, ivabradina (ritmo sinusal con FC &gt;70), trimetazidina, nicorandil.</li>
+<li>Segunda línea: nitratos de acción prolongada, ranolazina, trimetazidina, nicorandil. La ivabradina (solo en ritmo sinusal con FC &gt;70) era de segunda línea; la ESC 2024 ya no la agrega si la FEVI es &gt;40% sin IC.</li>
 </ul>` },
         { h: 'Revascularización', html: `
 <ul>
@@ -230,7 +261,7 @@ export default {
       opts: ['Ranolazina o trimetazidina', 'Betabloqueador o calcioantagonista', 'Ivabradina o digoxina', 'Nitrato de acción prolongada o nicorandil', 'IECA o diurético tiazídico'],
       ans: 1,
       exp: 'Betabloqueadores y calcioantagonistas son la primera línea para controlar la angina. El resto se agrega si no basta o hay contraindicaciones.',
-      why: ['Ranolazina y trimetazidina son de segunda línea: se agregan si persiste la angina o hay contraindicaciones.', '', 'La ivabradina es de segunda línea y requiere ritmo sinusal; la digoxina no es un antianginoso.', 'Los nitratos de acción prolongada y el nicorandil son de segunda línea; la nitroglicerina SL es solo de rescate.', 'El IECA se usa por pronóstico con HTA, DM o FEVI baja, pero no controla la angina.'],
+      why: ['Ranolazina y trimetazidina son de segunda línea: se agregan si persiste la angina o hay contraindicaciones.', '', 'La ivabradina no es de primera línea y requiere ritmo sinusal; la digoxina no es un antianginoso.', 'Los nitratos de acción prolongada y el nicorandil son de segunda línea; la nitroglicerina SL es solo de rescate.', 'El IECA se usa por pronóstico con HTA, DM o FEVI baja, pero no controla la angina.'],
       ref: 'ESC 2024 SCC' }),
 
     q({ id: 'scc-05', dif: 2,
@@ -277,7 +308,7 @@ export default {
       stem: '¿Cuál es el mecanismo de la ivabradina y su requisito?',
       opts: ['Bloquea canales de calcio tipo L; requiere FEVI conservada', 'Inhibe la corriente If del nodo sinusal; requiere ritmo sinusal', 'Bloquea receptores β1; requiere FC mayor de 50 lpm', 'Inhibe la corriente tardía de sodio; requiere QT normal', 'Abre canales de potasio dependientes de ATP; evitar sildenafil'],
       ans: 1,
-      exp: 'La ivabradina inhibe la corriente “funny” (If) del nodo sinusal y baja la FC sin efecto inotrópico negativo. Requiere ritmo sinusal: no sirve en fibrilación auricular. Se usa en angina con FC >70 y en IC con FE reducida.',
+      exp: 'La ivabradina inhibe la corriente “funny” (If) del nodo sinusal y baja la FC sin efecto inotrópico negativo. Requiere ritmo sinusal: no sirve en fibrilación auricular. Se usa en IC con FE reducida y, como antianginoso, en ritmo sinusal con FC >70 (la ESC 2024 ya no la agrega si la FEVI es >40% sin IC).',
       why: ['Es el mecanismo de los calcioantagonistas; verapamilo y diltiazem se evitan con FEVI reducida.', '', 'Es el mecanismo de los betabloqueadores cardioselectivos, que sí tienen efecto inotrópico negativo.', 'Es el mecanismo de la ranolazina, que puede alargar el QT y no baja la FC.', 'Es el mecanismo del nicorandil, que por su componente nitrato no se combina con sildenafil.'],
       ref: 'ESC 2024 SCC' }),
 

@@ -23,7 +23,8 @@ video: [
 | `list` | `t`, `items` (1–6) | Puntos que aparecen uno a uno mientras se narra |
 | `flow` | `t`, `steps` (2–6) | Algoritmo con flechas, paso a paso |
 | `big` | `t` (muy corto), `h?`, `u?`, `s?` | Un número o umbral clave (“<55”, “≥50%”) |
-| `vs` | `cmp` (id de `compares`) + `rows?` (índices) **o** `a`, `b`, `rows: [[fila, a, b]]` | Comparador lado a lado (máx. 3–4 filas) |
+| `vs` | `cmp` (id de `compares`) + `rows?` (índices) **o** `a`, `b`, `rows: [[fila, a, b]]` | Comparador lado a lado de dos cosas, A × B (máx. 3–4 filas; cada fila es un atributo) |
+| `vs` + `tab: 1` | `t` (título), `rows: [[clave, dato, detalle?]]` | Tabla: una fila por elemento (fármaco, anticuerpo, órgano…), con su dato y un detalle opcional (máx. 5 filas). Úsala cuando no compares dos cosas; el título entra al repaso del capítulo |
 | `anim` | `id`, `step`, `cap?` | Un paso de una animación del tema, con sus etiquetas |
 | `case` | `text`, `t?`, `p?` (paciente como en `cases`), `vit?` ({FC: '98', …}) | Viñeta clínica con paciente en pixel art |
 | `quiz` | `q`, `opts` (2–4), `a` + **`exp`** en la escena | Pausa: 6 s para elegir, luego se narra `exp` |
@@ -150,14 +151,17 @@ Ejemplo 2 (sistema renina angiotensina; 4 beats + 1 bloqueo en un enlace; 6 fras
 ```js
 { k: 'range', t: 'título (máx. 60)', unit: 'mEq/L',   // unit opcional, 12 caracteres o menos
   min: 2, max: 8,                                      // números, min < max
-  bands: [[3.5, 'Bajo', 'warn'], [5, 'Normal', 'ok'], [8, 'Alto', 'bad']],   // 2 a 6 bandas: [hasta, etiqueta, tono]
+  bands: [[3.5, 'Bajo', 'warn'], [5, 'Normal', 'ok'], [8, 'Alto', 'bad']],   // 2 a 6 bandas: [hasta, etiqueta, tono, oMás?]
   stops: [4.2, 6.8],                                   // 1 a 8 valores: un beat cada uno, el marcador viaja ahí
   at: [0, 2] }                                         // opcional
 ```
 
 - Bandas de abajo (min) hacia arriba: cada `hasta` mayor que el anterior y la última termina exactamente en `max`.
   Etiqueta de 18 caracteres o menos. Tono: `ok` (verde), `warn` (ámbar), `bad` (rojo), `info` (cian; por omisión).
-  Un valor justo en el límite cae en la banda de abajo (`x ≤ hasta`).
+  Un valor justo en el límite cae en la banda de abajo (`x ≤ hasta`). Si el corte se enseña como «X o más» (GOLD 2 desde
+  50, diabetes desde 6.5), escribe el corte real y agrega un cuarto elemento `1` a la banda que termina ahí:
+  `[6.5, 'Prediabetes', 'warn', 1]` deja el 6.5 en la banda de arriba y la escala muestra 6.5, no 6.4. Nunca recorras
+  un límite (6.4, 29, 99) para acomodar el valor: en pantalla se ve el número que escribas y es el que ella memoriza.
 - Todas las bandas miden lo mismo en pantalla (no es a escala); los decimales que se muestran son los que escribas.
 - `stops`: números entre `min` y `max`; la cifra corre del valor anterior al nuevo y su banda se enciende.
 
@@ -165,7 +169,7 @@ Ejemplo 1 (potasio; 3 beats, 3 frases):
 
 ```js
 { v: { k: 'range', t: 'Potasio sérico', unit: 'mEq/L', min: 2, max: 8,
-    bands: [[3.5, 'Bajo', 'warn'], [5, 'Normal', 'ok'], [6.4, 'Hiperkalemia', 'warn'], [8, 'Urgencia', 'bad']],
+    bands: [[3.5, 'Bajo', 'warn'], [5, 'Normal', 'ok'], [6.5, 'Hiperkalemia', 'warn', 1], [8, 'Urgencia', 'bad']],
     stops: [4.2, 5.8, 7.1] },
   say: 'Lo normal es de tres punto cinco a cinco miliequivalentes por litro. Con cinco punto ocho ya hay hiperkalemia: revisa fármacos y función renal. Con seis punto cinco o más es una urgencia, y si hay cambios en el electrocardiograma va primero el gluconato de calcio.' }
 ```
@@ -174,7 +178,7 @@ Ejemplo 2 (hemoglobina glucosilada; 3 beats en 4 frases con `at`):
 
 ```js
 { v: { k: 'range', t: 'HbA1c: diagnóstico', unit: '%', min: 4, max: 12,
-    bands: [[5.6, 'Normal', 'ok'], [6.4, 'Prediabetes', 'warn'], [12, 'Diabetes', 'bad']],
+    bands: [[5.7, 'Normal', 'ok', 1], [6.5, 'Prediabetes', 'warn', 1], [12, 'Diabetes', 'bad']],
     stops: [5.2, 6, 7.4], at: [0, 1, 3] },
   say: 'Una hemoglobina glucosilada menor de cinco punto siete es normal. De cinco punto siete a seis punto cuatro es prediabetes. Ahí todavía se puede frenar con dieta, ejercicio y bajar de peso. Seis punto cinco o más es diabetes, y si no hay síntomas se confirma con una segunda prueba.' }
 ```

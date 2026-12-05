@@ -20,7 +20,7 @@ export default {
                 t: "Hipófisis no funcionante, diabetes insípida y SIADH",
                 s: "Semana 1 · Endocrinología"
               },
-              say: "Bienvenida a la semana uno de endocrino. Hoy vas a ver cómo un tumor que no secreta nada puede apagar toda la hipófisis. Y los dos trastornos del agua: la diabetes insípida, donde falta hormona antidiurética, y su secreción inapropiada, donde sobra."
+              say: "Semana uno de endocrino. Hoy vas a ver cómo un tumor que no secreta nada puede apagar toda la hipófisis. Y los dos trastornos del agua: la diabetes insípida, donde falta hormona antidiurética, y su secreción inapropiada, donde sobra."
             },
             {
               v: {
@@ -43,14 +43,14 @@ export default {
               say: "Ernesto tiene cincuenta y ocho años. Le duele la cabeza desde hace meses, ya chocó dos veces los espejos laterales del coche y perdió el deseo sexual. La resonancia muestra una masa de casi tres centímetros en la silla turca y la prolactina está en sesenta y cuatro."
             },
             { v: { k: 'organ', t: 'Dónde aprieta el tumor de Ernesto', ids: ['pituitary-gland', 'optic-chiasm', 'hypophyseal-portal-veins', 'supraoptic-nuclei'],
-                ls: ['Macroadenoma de 2.8 cm', 'Quiasma: hemianopsia', 'Tallo aplastado', 'Supraóptico: fabrica ADH'], at: [0, 1, 3, 5, 6] },
-              say: 'Mira la hipófisis de Ernesto, sentada en la silla turca, debajo del cerebro. Toda la glándula está tomada por un macroadenoma no funcionante, el más común de los macroadenomas. Como no secreta ninguna hormona, crece en silencio hasta casi tres centímetros. Al crecer hacia arriba empuja el quiasma óptico, donde se cruzan las fibras que ven hacia los lados. Pierde los dos campos externos, una hemianopsia bitemporal: por eso choca con los espejos del coche. También aplasta el tallo, el cable que baja del hipotálamo a la hipófisis. Arriba, lejos del tumor, el núcleo supraóptico sigue fabricando hormona antidiurética. Por eso este adenoma casi nunca da diabetes insípida de entrada.' },
+                ls: ['Macroadenoma de 2.8 cm', 'Quiasma: hemianopsia', 'Tallo: vasos porta', 'Supraóptico: fabrica ADH'], at: [0, 1, 3, 5, 6] },
+              say: 'Mira la hipófisis de Ernesto, sentada en la silla turca, debajo del cerebro. Toda la glándula está tomada por un macroadenoma no funcionante, el más común de los macroadenomas. Como no secreta ninguna hormona, crece en silencio hasta casi tres centímetros. Al crecer hacia arriba empuja el quiasma óptico, donde se cruzan las fibras que ven hacia los lados. Pierde los dos campos externos, una hemianopsia bitemporal: por eso choca con los espejos del coche. También aplasta el tallo, por donde bajan los vasos que llevan las órdenes del hipotálamo a la hipófisis. Arriba, lejos del tumor, el núcleo supraóptico sigue fabricando hormona antidiurética. Por eso este adenoma casi nunca da diabetes insípida de entrada.' },
             { v: { k: 'mech', t: 'Efecto tallo: por qué sube la prolactina',
                 nodes: [{ id: 'hip', l: 'Hipotálamo', ic: 'brain' }, { id: 'ade', l: 'Macroadenoma', ic: 'pituitary', st: 'bad' },
                   { id: 'dop', l: 'Dopamina', ic: 'hormone', st: 'down' }, { id: 'prl', l: 'Prolactina', ic: 'hormone', st: 'up' }],
                 links: [['hip', 'dop'], ['ade', 'dop', 'brake'], ['dop', 'prl', 'brake']],
                 beats: ['hip', 'ade', 'dop', 'prl'] },
-              say: 'La prolactina es distinta: el hipotálamo la mantiene frenada todo el tiempo con dopamina, que baja por los vasos del tallo. El macroadenoma de Ernesto aplasta ese tallo. La dopamina ya no llega a la hipófisis y el freno se suelta. La prolactina sube, pero poco, casi nunca más de cien a ciento cincuenta: eso es el efecto tallo.' },
+              say: 'A diferencia de las demás hormonas, la prolactina vive frenada: el hipotálamo le manda dopamina todo el tiempo por esos vasos del tallo. El macroadenoma de Ernesto aplasta ese tallo. La dopamina ya no llega a la hipófisis y el freno se suelta. La prolactina sube, pero poco, casi nunca más de cien a ciento cincuenta: eso es el efecto tallo.' },
             { v: { k: 'range', t: 'Prolactina: ¿tallo o prolactinoma?', unit: 'ng/mL', min: 0, max: 1000,
                 bands: [[20, 'Normal', 'ok'], [150, 'Efecto tallo', 'warn'], [250, 'Zona gris', 'info'], [1000, 'Macroprolactinoma', 'bad']],
                 stops: [10, 90, 200, 600, 64] },
@@ -62,7 +62,7 @@ export default {
                   links: [['cab', 'prl', 'brake'], ['ade', 'qui']],
                   beats: ['cab', 'prl', 'ade', 'qui'] } },
               say: 'Predice. La cabergolina imita a la dopamina. Si se la das a Ernesto, ¿qué pasa con su prolactina y con su tumor?',
-              exp: 'La cabergolina sí baja la prolactina, pero el tumor sigue igual. Devuelve el freno de dopamina a las células de prolactina sanas, y el número se normaliza. Pero el adenoma no está hecho de células de prolactina, así que no se encoge. El quiasma sigue aplastado: un laboratorio normal te daría una falsa tranquilidad.' },
+              exp: 'La cabergolina sí baja la prolactina, pero el tumor sigue igual. Devuelve el freno de dopamina a las células de prolactina sanas, y el número se normaliza. Pero el adenoma no está hecho de células de prolactina, así que casi nunca se encoge. El quiasma sigue aplastado: un laboratorio normal te daría una falsa tranquilidad.' },
             {
               v: {
                 k: "tip",
@@ -96,7 +96,7 @@ export default {
                   { id: 'ald', l: 'Aldosterona', ic: 'adrenal', st: 'ok', at: [2, 2] }],
                 links: [['hip', 'tsh'], ['tsh', 't4'], ['hip', 'acth'], ['acth', 'cor'], ['ren', 'ald']],
                 beats: ['hip', 'tsh', 't4', 'acth', 'cor', 'ren', 'ald'] },
-              say: 'Así se ve en el laboratorio la hipófisis aplastada de Ernesto. La tirotropina sale baja o normal, nunca alta, porque la glándula que debería subirla está dañada. La tiroxina libre sale baja: es un hipotiroidismo central, y se mide y se ajusta con la tiroxina libre, no con la tirotropina. La corticotropina también está baja, y por eso la piel no se oscurece: lo que pigmenta en Addison es el exceso de corticotropina. Sin corticotropina, la suprarrenal fabrica poco cortisol: cansancio, presión baja, sodio bajo e hipoglucemia. La aldosterona, en cambio, la manda la renina del riñón, no la hipófisis. Por eso la aldosterona sigue normal y no hay potasio alto, a diferencia de Addison.' },
+              say: 'Así se ve en el laboratorio la hipófisis aplastada de Ernesto. La tirotropina sale baja o normal, no alta como esperarías, porque la glándula que debería subirla está dañada. La tiroxina libre sale baja: es un hipotiroidismo central, y se mide y se ajusta con la tiroxina libre, no con la tirotropina. La corticotropina también está baja, y por eso la piel no se oscurece: lo que pigmenta en Addison es el exceso de corticotropina. Sin corticotropina, la suprarrenal fabrica poco cortisol: cansancio, presión baja, sodio bajo e hipoglucemia. La aldosterona, en cambio, la manda la renina del riñón, no la hipófisis. Por eso la aldosterona sigue normal y no hay potasio alto, a diferencia de Addison.' },
             { v: { k: 'predict', q: 'Ernesto: si le das solo levotiroxina, ¿qué puede pasar?', opts: ['Mejora sin problemas', 'Crisis suprarrenal', 'Hipertiroidismo grave'], a: 1,
                 then: { k: 'mech', t: 'Por qué primero el cortisol',
                   nodes: [{ id: 'lev', l: 'Levotiroxina', ic: 'pill' }, { id: 'met', l: 'Metabolismo', ic: 'gauge', st: 'up' },
@@ -105,7 +105,7 @@ export default {
                   beats: ['lev', 'met', 'cor', 'cri'],
                   block: { at: 'cor>cri', by: 'Hidrocortisona antes', ic: 'syringe' } } },
               say: 'Predice. Ernesto tiene la tiroxina y el cortisol bajos. Si le das solo levotiroxina, ¿qué puede pasar?',
-              exp: 'Puede caer en una crisis suprarrenal: la levotiroxina sola es peligrosa. La hormona tiroidea acelera el metabolismo de todo el cuerpo. Con él, el cortisol se gasta más rápido, y Ernesto no tiene corticotropina para fabricar más. Su poca reserva se agota: presión baja, vómito y choque. Por eso primero va la hidrocortisona y, días después, la levotiroxina.' },
+              exp: 'Crisis suprarrenal: la levotiroxina sola es peligrosa. La hormona tiroidea acelera todo el metabolismo. Con él, el cortisol se gasta más rápido, y Ernesto no tiene corticotropina para fabricar más. Su poca reserva se agota: presión baja, vómito y choque. Por eso primero va la hidrocortisona y, días después, la levotiroxina.' },
             {
               v: {
                 k: "big",
@@ -129,8 +129,16 @@ export default {
                   { id: 'aqp', l: 'Acuaporina 2', ic: 'kidney' }, { id: 'agua', l: 'Agua a sangre', ic: 'fluid' }],
                 links: [['hip', 'adh'], ['adh', 'v2'], ['v2', 'aqp'], ['aqp', 'agua']],
                 beats: ['hip', 'adh', 'v2', 'aqp', 'agua'],
-                block: [{ at: 'hip>adh', by: 'Cirugía o trauma', ic: 'scalpel' }, { at: 'v2>aqp', by: 'Litio o calcio alto', ic: 'pill' }] },
-              say: 'La hormona antidiurética se fabrica en el hipotálamo y baja por el tallo hasta la hipófisis posterior. Cuando la sangre se concentra, la hipófisis la suelta a la circulación. En el túbulo colector del riñón se pega a su receptor, el V dos. Ese receptor coloca canales de agua en la pared del túbulo: las acuaporinas dos. Por esos canales el agua regresa a la sangre y la orina sale concentrada. En la diabetes insípida central falta la hormona: la cirugía de Ernesto lastimó el tallo y esas neuronas. En la nefrogénica sí hay hormona, pero el riñón no la oye: la causa clásica es el litio, y también el calcio alto. En las dos sale mucha orina diluida, más de tres litros al día, con sed, y el sodio sube si no puede beber.' },
+                block: [{ at: 'aqp', by: 'Litio o calcio alto', ic: 'pill' }, { at: 'hip>adh', by: 'Cirugía o trauma', ic: 'scalpel' }] },
+              say: 'La hormona antidiurética se fabrica en el hipotálamo y baja por el tallo hasta la hipófisis posterior. Cuando la sangre se concentra, la hipófisis la suelta a la circulación. En el túbulo colector del riñón se pega a su receptor, el V dos. Ese receptor coloca canales de agua en la pared del túbulo: las acuaporinas dos. Por esos canales el agua regresa a la sangre y la orina sale concentrada. En la diabetes insípida nefrogénica sí hay hormona, pero el riñón no la oye: la causa clásica es el litio, y también el calcio alto. En la central falta la hormona misma: la cirugía de Ernesto lastimó el tallo y esas neuronas. En las dos sale mucha orina diluida, más de tres litros al día, con sed, y el sodio sube si no puede beber.' },
+            { v: { k: 'predict', q: 'DI nefrogénica: le das una tiazida, que es un diurético. ¿Qué pasa con la orina?', opts: ['Orina más', 'Orina menos', 'Orina igual'], a: 1,
+                then: { k: 'mech', t: 'Tiazida: un diurético que quita la poliuria',
+                  nodes: [{ id: 'tia', l: 'Tiazida', ic: 'pill' }, { id: 'vol', l: 'Pierde sodio', ic: 'na', st: 'down' },
+                    { id: 'prox', l: 'Reabsorbe más', ic: 'kidney', st: 'up' }, { id: 'ori', l: 'Menos orina', ic: 'fluid', st: 'ok' }],
+                  links: [['tia', 'vol'], ['vol', 'prox'], ['prox', 'ori']],
+                  beats: ['tia', 'vol', 'prox', 'ori'] } },
+              say: 'Predice. Un paciente con diabetes insípida nefrogénica recibe una tiazida, que es un diurético. ¿Qué pasa con su orina?',
+              exp: 'Orina menos: la tiazida, aunque es diurético, reduce la poliuria. Hace perder un poco de sodio y el volumen de sangre baja ligeramente. Con menos volumen, el túbulo proximal reabsorbe más sodio y agua. Llega menos agua al final de la nefrona y la orina disminuye. Si es por litio se agrega amilorida, que le cierra al litio la entrada a la célula.' },
             {
               v: {
                 k: "vs",
@@ -154,16 +162,8 @@ export default {
                   ]
                 ]
               },
-              say: "Para separarlas se usa la prueba de deprivación de agua: en las dos, la orina sigue diluida. Luego das desmopresina, que es hormona antidiurética sintética. Si la orina se concentra más de la mitad, faltaba la hormona: es central, como la de Ernesto, y se trata con desmopresina. Si no cambia, el riñón no la oye: es nefrogénica, y se trata con tiazida, más amilorida si es por litio."
+              say: "Para separarlas se usa la prueba de deprivación de agua: en las dos, la orina sigue diluida. Luego das desmopresina, que es hormona antidiurética sintética. Si la concentración de la orina sube más de la mitad, faltaba la hormona: es central, como la de Ernesto, y se trata con desmopresina. Si no cambia, el riñón no la oye: es nefrogénica, y va la tiazida que acabas de ver."
             },
-            { v: { k: 'predict', q: 'DI nefrogénica: le das una tiazida, que es un diurético. ¿Qué pasa con la orina?', opts: ['Orina más', 'Orina menos', 'Orina igual'], a: 1,
-                then: { k: 'mech', t: 'Tiazida: un diurético que quita la poliuria',
-                  nodes: [{ id: 'tia', l: 'Tiazida', ic: 'pill' }, { id: 'vol', l: 'Pierde sodio', ic: 'na', st: 'down' },
-                    { id: 'prox', l: 'Reabsorbe más', ic: 'kidney', st: 'up' }, { id: 'ori', l: 'Menos orina', ic: 'fluid', st: 'ok' }],
-                  links: [['tia', 'vol'], ['vol', 'prox'], ['prox', 'ori']],
-                  beats: ['tia', 'vol', 'prox', 'ori'] } },
-              say: 'Predice. Un paciente con diabetes insípida nefrogénica recibe una tiazida, que es un diurético. ¿Qué pasa con su orina?',
-              exp: 'Orina menos: la tiazida, aunque es diurético, reduce la poliuria. Hace perder un poco de sodio y el volumen de sangre baja ligeramente. Con menos volumen, el túbulo proximal reabsorbe más sodio y agua. Llega menos agua al final de la nefrona y la orina disminuye. Si es por litio se agrega amilorida, que le cierra al litio la entrada a la célula.' },
             {
               v: {
                 k: "quiz",
@@ -175,7 +175,7 @@ export default {
                 ],
                 a: 2
               },
-              say: "Pausa. Un paciente orina mucho, su sodio es de ciento treinta y tres, y al quitarle el agua la orina se concentra sin problema. ¿Qué tiene?",
+              say: "Pausa. Un paciente orina mucho, su sodio es de ciento treinta y tres, y al quitarle el agua la orina se concentra. ¿Qué tiene?",
               exp: "Polidipsia primaria. El eje funciona: al quitarle el agua la orina se concentra. El sodio normal bajo es la pista de que toma de más."
             }
           ]
@@ -195,7 +195,7 @@ export default {
                 beats: ['adh', 'agua', 'na', 'nau', 'cer'] },
               say: 'Hacia el día siete, las neuronas dañadas sueltan de golpe la hormona antidiurética que tenían guardada, y la desmopresina suma más. El riñón retiene agua libre, y la orina sale concentrada, con más de cien miliosmoles, aunque la sangre esté diluida. Esa agua diluye la sangre: el sodio baja de ciento treinta y cinco y la osmolaridad de doscientos setenta y cinco. El agua extra sube un poco el volumen, y el riñón responde tirando sodio: sodio urinario mayor de treinta y nada de edema. Con la sangre diluida, el agua entra a las neuronas y el cerebro se hincha: náusea, confusión y convulsiones.' },
             { v: { k: 'list', t: 'Antes de decir SIADH', items: ['Descarta hipotiroidismo', 'Descarta falta de cortisol', 'Pulmón: células pequeñas, neumonía', 'Cerebro: EVC, meningitis, trauma', 'Fármacos: ISRS, carbamazepina', 'Posoperatorio, como Ernesto'] },
-              say: 'Ojo: el hipotiroidismo y la falta de cortisol imitan este cuadro, así que se descartan antes de diagnosticarla. Ernesto ya recibe hidrocortisona y levotiroxina. Las causas clásicas son el cáncer de pulmón de células pequeñas, la neumonía, los problemas del cerebro, fármacos como los antidepresivos y la carbamazepina, y el posoperatorio.' },
+              say: 'Ojo: el hipotiroidismo y la falta de cortisol imitan este cuadro, así que se descartan antes de diagnosticarla. Las causas clásicas son el cáncer de pulmón de células pequeñas, la neumonía, los problemas del cerebro, fármacos como los antidepresivos y la carbamazepina, y el posoperatorio.' },
             {
               v: {
                 k: "big",
@@ -203,7 +203,7 @@ export default {
                 t: "Salina al 3 %",
                 u: "bolo de 100 a 150 mL"
               },
-              say: "Ernesto convulsiona, así que no esperas a la restricción de líquidos. Suspendes la desmopresina y das solución salina al tres por ciento, en bolo de cien a ciento cincuenta mililitros en diez a veinte minutos."
+              say: "Sin síntomas graves bastaría con restringir líquidos a menos de un litro al día. Ernesto convulsiona: no esperas a la restricción. Suspendes la desmopresina y das solución salina al tres por ciento, en bolo de cien a ciento cincuenta mililitros en diez a veinte minutos."
             },
             { v: { k: 'range', t: 'Cuánto subir el sodio en 24 horas', unit: 'mEq/L', min: 0, max: 16,
                 bands: [[4, 'Poco aún', 'info'], [8, 'Seguro', 'ok'], [10, 'Tope: 8 a 10', 'warn'], [16, 'Desmielinización', 'bad']],
