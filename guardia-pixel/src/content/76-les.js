@@ -141,14 +141,14 @@ export default {
         { h: 'Nefritis lúpica', html: `
 <ul>
 <li>Biopsia si proteinuria ≥0.5 g/día o sedimento activo. Clases ISN/RPS: I–II mesangial (leve), <b>III focal y IV difusa proliferativas</b> (graves), <b>V membranosa</b> (nefrótico), VI esclerosante (diálisis).</li>
-<li>III/IV: inducción con <b>pulsos de metilprednisolona + micofenolato o ciclofosfamida IV</b> (Euro-Lupus); agregar <b>belimumab</b> o <b>voclosporina</b> (KDIGO 2024). Mantenimiento: micofenolato o azatioprina ≥3 años.</li>
+<li>III/IV: inducción con <b>pulsos de metilprednisolona + micofenolato o ciclofosfamida IV</b> (Euro-Lupus); terapia triple: agregar <b>belimumab</b> o <b>voclosporina</b> (esta, solo con micofenolato); KDIGO 2024 la acepta como opción y el ACR 2024 la prefiere. Mantenimiento: micofenolato o azatioprina ≥3 años.</li>
 <li>Todos: hidroxicloroquina, IECA/ARA II, control de PA y lípidos. Micofenolato y ciclofosfamida son teratogénicos.</li>
 </ul>` },
         { h: 'Tratamiento general', html: `
 <ul>
-<li><b>Hidroxicloroquina en todos</b> (≤5 mg/kg/día): menos brotes, daño, trombosis y mortalidad; fondo de ojo basal y anual desde los 5 años.</li>
+<li><b>Hidroxicloroquina en todos</b> (≤5 mg/kg/día): menos brotes, daño, trombosis y mortalidad; revisión de retina (fondo de ojo con tomografía de coherencia óptica y campimetría) basal y anual desde los 5 años.</li>
 <li>Glucocorticoides a la menor dosis y tiempo posible (meta ≤5 mg/día de prednisona). Ahorradores: metotrexato (artritis, piel), azatioprina (segura en embarazo), micofenolato.</li>
-<li>Biológicos: <b>belimumab</b> (anti-BLyS), <b>anifrolumab</b> (anti-interferón tipo I), rituximab en refractarios.</li>
+<li>Biológicos: <b>belimumab</b> (anti-BLyS), <b>anifrolumab</b> (bloquea el receptor del interferón tipo I), rituximab en refractarios.</li>
 <li>Fotoprotección, vacunas inactivadas, anticoncepción sin estrógenos si hay antifosfolípidos, control cardiovascular y óseo.</li>
 <li>Embarazo: planear en remisión ≥6 meses; continuar hidroxicloroquina; aspirina desde la semana 12 (preeclampsia); anti-Ro → vigilar el PR fetal.</li>
 </ul>` },
@@ -156,7 +156,7 @@ export default {
 <ul>
 <li>Clínica: trombosis venosa o arterial, pérdidas fetales (≥3 tempranas o 1 tardía), preeclampsia grave, insuficiencia placentaria; livedo, trombocitopenia, valvulopatía.</li>
 <li>Laboratorio (2 veces, ≥12 semanas aparte): <b>anticoagulante lúpico</b> (TTPa largo que no corrige con plasma), <b>anticardiolipinas</b>, <b>anti-β2 glicoproteína I</b>. Triple positivo = mayor riesgo.</li>
-<li>Trombosis: <b>warfarina INR 2–3</b> indefinida (INR 3–4 o + aspirina en arterial recurrente según el caso). <b>Evitar ACOD</b> en triple positivos o con trombosis arterial.</li>
+<li>Trombosis: <b>warfarina INR 2–3</b>, indefinida si la trombosis venosa no fue provocada (INR 3–4 o + aspirina en arterial recurrente según el caso). <b>Evitar ACOD</b> en triple positivos o con trombosis arterial.</li>
 <li>Embarazo: <b>HBPM + aspirina</b> (dosis terapéutica si hubo trombosis). Asintomático de alto riesgo: aspirina en dosis baja.</li>
 <li><b>Catastrófico</b>: ≥3 órganos en &lt;1 semana con microtrombosis → anticoagulación + glucocorticoide + recambio plasmático o IgIV.</li>
 </ul>` },

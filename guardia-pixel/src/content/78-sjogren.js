@@ -116,7 +116,7 @@ export default {
 <ul>
 <li>Riesgo de <b>linfoma no Hodgkin B</b> (zona marginal/MALT, parótida) 15–20 veces mayor. Predictores: crecimiento parotídeo persistente, <b>púrpura</b>, <b>crioglobulinemia</b>, <b>C4 bajo</b>, linfopenia, componente monoclonal, centros germinales en la biopsia.</li>
 <li>Sequedad: lágrimas sin conservadores, <b>ciclosporina tópica</b>, tapones lagrimales; saliva artificial, <b>pilocarpina o cevimelina</b> (agonistas muscarínicos), flúor y revisión dental.</li>
-<li>Sistémico: <b>hidroxicloroquina</b> (artralgias, piel, fatiga); afección grave o vasculitis: glucocorticoide + <b>rituximab</b> o ciclofosfamida; EPI: micofenolato.</li>
+<li>Sistémico: <b>hidroxicloroquina</b> (artralgias y piel; mejora poco la fatiga y la sequedad); afección grave o vasculitis: glucocorticoide + <b>rituximab</b> o ciclofosfamida; EPI: micofenolato.</li>
 <li>Embarazo con anti-Ro: riesgo de <b>bloqueo AV congénito</b> y lupus neonatal; ecocardiografía fetal (PR) semanas 16–26; hidroxicloroquina reduce el riesgo.</li>
 </ul>` },
         { h: 'Fibromialgia: diagnóstico', html: `

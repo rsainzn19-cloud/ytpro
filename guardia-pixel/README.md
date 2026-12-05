@@ -35,7 +35,8 @@ Los 30 temas tienen:
   definición, epidemiología, etiología, fisiopatología, clínica, diagnóstico, diferencial, tratamiento, complicaciones y
   pronóstico, con índice. En la lección se elige “📖 Capítulo completo” o “⚡ Repaso para el examen” (se recuerda en ajustes).
   De los 37 temas agregados para el final ya lo tienen insuficiencia cardiaca, bradiarritmias y taquiarritmias
-  (`89-libro-cardio2.js`), hepatitis y cirrosis (`89-libro-gastro2.js`); los demás se van
+  (`89-libro-cardio2.js`), hepatitis y cirrosis (`89-libro-gastro2.js`), y LES/antifosfolípidos, esclerosis sistémica y
+  miopatías, y Sjögren/fibromialgia (`89-libro-reuma2.js`); los demás se van
   agregando por materia en archivos `89-libro-<materia>2.js`, con el mismo formato.
 - **Guías de la rotación** (carpeta “4. Interna” de Drive): `60-guia-cardio.js`, `61-guia-gastro.js`, `62-resumen-1p.js`
   y `63-guias-nefro-hemato-endo.js`. Su contenido está integrado en los capítulos; además, en la lección de cada tema, un
@@ -103,6 +104,7 @@ Los 30 temas tienen:
   puede mostrar, con ▶ Ver y Paso ›, el mismo mecanismo, regla u órgano 3D del video de su tema. Cada entrada es
   `<paso desde 0>: [capítulo, toma]`, `[capítulo, toma, 'then']` o `{ r: [...], t: 'título propio' }` (el título propio
   sirve cuando el del video nombra a su paciente). El build comprueba que la referencia exista y no se repita.
+  Ya los tienen hepatitis y los 8 temas de reumatología; los demás se agregan por materia.
 - **Tu progreso en tu cuenta**: con las capacidades `db` y `user`, el estado se guarda en un documento privado
   (`data/users/<id>/progreso`) y se sincroniza entre dispositivos; gana el progreso más reciente y un dispositivo
   nuevo toma el de la cuenta. Fuera de Claude, todo sigue funcionando solo con el navegador.
