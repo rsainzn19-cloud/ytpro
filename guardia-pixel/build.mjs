@@ -13,7 +13,7 @@ const OUT = opt('--out');
 const ONLY = opt('--only') ? new Set(opt('--only').split(',').map((x) => x.trim())) : null;
 const keepTopic = (tid) => !ONLY || ['meta', 'diagnostico'].includes(tid) || ONLY.has(tid);
 
-const C = { questions: [], cards: [], cases: [], lessons: {}, compares: {}, anims: {}, paths: {}, algos: {}, ecg: {}, frotis: {}, soplos: {}, guias: {}, chuletas: {}, libro: {}, cond3d: {}, facil: {}, ecgsim: {}, hssim: {}, sliders: {} };
+const C = { questions: [], cards: [], cases: [], lessons: {}, compares: {}, anims: {}, paths: {}, algos: {}, ecg: {}, frotis: {}, soplos: {}, guias: {}, chuletas: {}, libro: {}, cond3d: {}, facil: {}, facilvis: {}, ecgsim: {}, hssim: {}, sliders: {} };
 for (const f of readdirSync(new URL('content/', src)).filter((f) => f.endsWith('.js')).sort()) {
   const part = (await import(new URL('content/' + f, src))).default;
   // Con --only se cargan solo esos temas, pero los comparadores y órganos 3D de todos (una lección puede usar uno ajeno)
@@ -27,7 +27,7 @@ for (const f of readdirSync(new URL('content/', src)).filter((f) => f.endsWith('
       // Guías de la rotación: varias fuentes pueden complementar el mismo tema
       for (const [tid, G] of Object.entries(v)) (C.guias[tid] = C.guias[tid] || []).push(G);
     } else if (Array.isArray(v)) C[k] = (C[k] || []).concat(v);
-    else if (typeof v === 'object' && ['lessons', 'compares', 'anims', 'paths', 'algos', 'ecg', 'frotis', 'soplos', 'chuletas', 'libro', 'cond3d', 'facil', 'ecgsim', 'hssim', 'sliders'].includes(k)) Object.assign(C[k], v);
+    else if (typeof v === 'object' && ['lessons', 'compares', 'anims', 'paths', 'algos', 'ecg', 'frotis', 'soplos', 'chuletas', 'libro', 'cond3d', 'facil', 'facilvis', 'ecgsim', 'hssim', 'sliders'].includes(k)) Object.assign(C[k], v);
     else C[k] = v;
   }
 }
@@ -158,6 +158,27 @@ for (const [tid, D] of Object.entries(C.facil)) {
     else if (st.vis && !FVIS.includes(st.vis)) errs.push(`desde cero ${tid} paso ${i + 1}: visual ${st.vis} no existe`);
     if (st.check && !(st.check.a >= 0 && st.check.a < st.check.opts.length && st.check.why)) errs.push(`desde cero ${tid} paso ${i + 1}: pregunta mal definida`);
   });
+}
+// Dibujos del video dentro de Desde cero: facilvis.<tema> = { <paso desde 0>: [capítulo, toma] | [capítulo, toma, 'then'] | { r: [...], t: 'título' } }.
+// Cada entrada apunta a un mech, range u organ que existe en el video de ESE tema; un dibujo no se repite en dos pasos del tema.
+for (const [tid, M] of Object.entries(C.facilvis)) {
+  const D = C.facil[tid], V = C.lessons[tid] && C.lessons[tid].video;
+  if (!D || !Array.isArray(V)) { errs.push(`dibujos de desde cero: ${tid} no tiene Desde cero o video`); continue; }
+  const used = new Set();
+  for (const [i, e] of Object.entries(M)) {
+    const w = `dibujos de desde cero ${tid} paso ${+i + 1}`, r = Array.isArray(e) ? e : e && e.r, st = /^\d+$/.test(i) ? D.steps[+i] : null;
+    if (!st) { errs.push(`${w}: ese paso no existe`); continue; }
+    if (st.vis) errs.push(`${w}: el paso ya tiene su propio dibujo`);
+    if (!Array.isArray(r) || r.length < 2 || r.length > 3 || !Number.isInteger(r[0]) || !Number.isInteger(r[1]) || (r.length === 3 && r[2] !== 'then')) { errs.push(`${w}: la referencia es [capítulo, toma] o [capítulo, toma, 'then']`); continue; }
+    const sc = V[r[0]] && V[r[0]].sc && V[r[0]].sc[r[1]], v = sc && sc.v && (r[2] === 'then' ? sc.v.then : sc.v);
+    if (!v || !['mech', 'range', 'organ'].includes(v.k)) { errs.push(`${w}: [${r.join(', ')}] no es un mech, range u organ del video`); continue; }
+    if (!Array.isArray(e)) {
+      const extra = Object.keys(e).filter((k) => k !== 'r' && k !== 't');
+      if (extra.length) errs.push(`${w}: campos no admitidos (${extra.join(', ')})`);
+      if (typeof e.t !== 'string' || e.t.length < 6 || e.t.length > 60) errs.push(`${w}: t (título propio) lleva de 6 a 60 caracteres`);
+    }
+    const key = r.join('.'); if (used.has(key)) errs.push(`${w}: el dibujo [${r.join(', ')}] ya se usa en otro paso`); used.add(key);
+  }
 }
 // Abordajes del temario: ids únicos, temas existentes, pasos con título y texto
 {

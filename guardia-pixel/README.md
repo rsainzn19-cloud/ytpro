@@ -90,11 +90,16 @@ Los 30 temas tienen:
   en que se hacen (con ramas “si… →”), cada punto que pide el renglón, “Así lo preguntan” y el reto “Ordena los pasos”
   (+15 XP la primera vez). Se entra desde Temario y desde la lección de cada tema. Leucemias y Linfoproliferativos no
   vienen en esa lista y se marcan como “No viene en tu lista”.
-- **🧩 Entiéndelo desde cero** (`src/content/85-desde-cero.js`; clave `facil.<tema>`): al inicio de la lección de
-  Anemias y de Paciente con sangrado, una explicación paso a paso con analogías (la fábrica de la médula, la bodega y
-  los camiones del hierro, los dos tiempos de la hemostasia) y un visual interactivo en cada paso, con una pregunta de
-  comprobación y +20 XP al terminar. Incluye la **cascada interactiva** (TP/TTPa/plaquetas/fibrinógeno por enfermedad y
-  anticoagulante, con modo “Ponme a prueba”) y el **mapa de anemias** (VCM + reticulocitos), también en el Taller.
+- **🧩 Entiéndelo desde cero** (`src/content/85-desde-cero.js` y `86-desde-cero-*.js`; clave `facil.<tema>`): al inicio
+  de la lección de los 67 temas, una explicación en 6 o 7 pasos con analogías y una pregunta de comprobación por paso
+  (+20 XP al terminar). Anemias y Paciente con sangrado tienen visuales propios (la fábrica de la médula, la bodega y
+  los camiones del hierro, los dos tiempos de la hemostasia), con la **cascada interactiva** (TP/TTPa/plaquetas/
+  fibrinógeno por enfermedad y anticoagulante, con modo “Ponme a prueba”) y el **mapa de anemias** (VCM +
+  reticulocitos), también en el Taller.
+- **Dibujos del video dentro de Desde cero** (`src/content/87-desde-cero-dibujos.js`; clave `facilvis.<tema>`): un paso
+  puede mostrar, con ▶ Ver y Paso ›, el mismo mecanismo, regla u órgano 3D del video de su tema. Cada entrada es
+  `<paso desde 0>: [capítulo, toma]`, `[capítulo, toma, 'then']` o `{ r: [...], t: 'título propio' }` (el título propio
+  sirve cuando el del video nombra a su paciente). El build comprueba que la referencia exista y no se repita.
 - **Tu progreso en tu cuenta**: con las capacidades `db` y `user`, el estado se guarda en un documento privado
   (`data/users/<id>/progreso`) y se sincroniza entre dispositivos; gana el progreso más reciente y un dispositivo
   nuevo toma el de la cuenta. Fuera de Claude, todo sigue funcionando solo con el navegador.

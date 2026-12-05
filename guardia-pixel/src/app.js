@@ -2315,16 +2315,29 @@ function facilMount(el, tid) {
 function fcCheckHTML(st, a, ord) {
   return `<p class="aq">✋ Compruébalo: ${esc(st.check.q)}</p><div class="aopts">${(ord || st.check.opts.map((_, i) => i)).map((i) => `<button class="aopt${a != null ? (i === st.check.a ? ' ok' : i === a ? ' no' : '') : ''}" data-act="fcans" data-i="${i}"${a != null ? ' disabled' : ''}>${esc(st.check.opts[i])}</button>`).join('')}</div>${a != null ? `<p class="fvout">${a === st.check.a ? '✓ ' : ''}${esc(st.check.why)}</p>` : ''}`;
 }
+// Dibujo de un paso de Desde cero: el propio (st.vis) o uno del video del mismo tema, referido en C.facilvis[tema][paso]
+// (src/content/87-desde-cero-dibujos.js): [capítulo, toma], [capítulo, toma, 'then'] o { r: [capítulo, toma(, 'then')], t: 'título para este paso' }.
+// Así el paso se explica con el mismo dibujo que el video; el título propio sirve cuando el del video nombra a su paciente.
+const FCV = {};
+function fcVis(tid, i) {
+  const st = C.facil[tid].steps[i]; if (st.vis) return st.vis;
+  const e = C.facilvis && C.facilvis[tid] && C.facilvis[tid][i]; if (!e) return null;
+  const r = Array.isArray(e) ? e : e.r, ch = C.lessons[tid] && C.lessons[tid].video && C.lessons[tid].video[r[0]], sc = ch && ch.sc && ch.sc[r[1]];
+  const v = sc && sc.v && (r[2] === 'then' ? sc.v.then : sc.v);
+  if (!v || !(v.k === 'mech' || v.k === 'range' || v.k === 'organ')) return null;
+  if (!e.t) return v;
+  const k = tid + ':' + i; return FCV[k] || (FCV[k] = Object.assign({}, v, { t: e.t })); // la misma copia en cada render: el dibujo guarda su estado por objeto
+}
 function facilRender(el, tid) {
   const D = C.facil[tid], g = FC[tid], done = S.facil && S.facil[tid];
   if (!g.open) {
     g.shown = null;
     el.innerHTML = `<section class="panel facil"><div class="row"><h2 class="grow">🧩 ¿No le entiendes? Empieza desde cero</h2>${done ? '<span class="chip" style="--sc:var(--ok)">Hecho ✓</span>' : ''}</div>
-      <p>${esc(D.intro)}</p><p class="small muted">${D.steps.length} pasos cortos con dibujos que puedes tocar · ~10 min</p>
+      <p>${esc(D.intro)}</p><p class="small muted">${D.steps.length} pasos cortos${D.steps.some((_, i) => fcVis(tid, i)) ? ' con dibujos que puedes tocar' : ''} · ~10 min</p>
       <button class="btn gold-btn" data-act="fcopen">${done ? 'Repasar' : 'Empezar'} ▶</button></section>`;
     return;
   }
-  const st = D.steps[g.i], a = g.ans[g.i], last = g.i === D.steps.length - 1;
+  const st = D.steps[g.i], a = g.ans[g.i], last = g.i === D.steps.length - 1, vis = fcVis(tid, g.i);
   // Pregunta de control: sus opciones se barajan cada vez que se presenta el paso (como QS.ord en las preguntas), para que
   // la correcta no tenga lugar fijo: ords[paso][posición en pantalla] = índice en check.opts, que es lo que lleva data-i.
   // Mientras el paso sigue abierto (g.shown) o si ya se respondió, el orden no cambia.
@@ -2334,11 +2347,11 @@ function facilRender(el, tid) {
   el.innerHTML = `<section class="panel facil"><div class="row"><h2 class="grow">🧩 ${esc(D.title)}</h2><button class="btn small ghost" data-act="fcclose" aria-label="Cerrar">✕</button></div>
     <div class="fcdots" role="group" aria-label="Pasos">${D.steps.map((_, i) => `<button class="${i === g.i ? 'on' : g.ans[i] != null ? 'seen' : ''}" data-act="fcdot" data-i="${i}" aria-label="Paso ${i + 1}"></button>`).join('')}</div>
     <h3>${esc(st.h)}</h3><div class="lsec cap">${st.html.replace(/<table class="mini">/g, '<div class="tablewrap"><table class="mini">').replace(/<\/table>/g, '</table></div>')}</div>${tutorStepBtn(tid, 'facil', g.i)}
-    ${st.vis ? '<div class="fvbox"></div>' : ''}
+    ${vis ? '<div class="fvbox"></div>' : ''}
     ${st.check ? `<div class="fccheck">${fcCheckHTML(st, a, ords[g.i])}</div>` : ''}
     <div class="row fcnav"><button class="btn small" data-act="fcgo" data-d="-1"${g.i ? '' : ' disabled'}>◀ Anterior</button><span class="small muted grow" style="text-align:center">${g.i + 1} de ${D.steps.length}</span>${last ? '<button class="btn small gold-btn" data-act="fcdone">Terminar ✓</button>' : '<button class="btn small gold-btn" data-act="fcgo" data-d="1">Siguiente ▶</button>'}</div></section>`;
-  if (st.vis && FACIL_VIS[st.vis]) FACIL_VIS[st.vis](el.querySelector('.fvbox'));
-  else if (st.vis && typeof st.vis === 'object') visStep(el.querySelector('.fvbox'), st.vis); // mech o range escritos con datos (src/vis.js)
+  if (typeof vis === 'string' && FACIL_VIS[vis]) FACIL_VIS[vis](el.querySelector('.fvbox'));
+  else if (vis && typeof vis === 'object') visStep(el.querySelector('.fvbox'), vis); // mech, range u órgano escritos con datos (src/vis.js)
 }
 
 // ── Pestaña Taller del tema y vista con todo (Más → Taller)
