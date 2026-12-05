@@ -57,7 +57,7 @@ Los 30 temas tienen:
   los temas que no tenían (cardiopatía isquémica crónica, válvula aórtica y mitral, hipertensión pulmonar, ERGE, STDA,
   diarrea, deglución, SII, espondiloartritis, osteoartritis, abordaje reumatológico, hipófisis, dislipidemia, HTA y
   diálisis). Cada pieza se escribió sobre la lección, se jugó a ciegas y se revisó contra la lección y las guías. Hoy
-  hay 67 guardias, 59 algoritmos y 1293 preguntas (todas con opciones de largo parejo y un "por qué" por distractor).
+  hay 67 guardias, 59 algoritmos y 1424 preguntas (todas con opciones de largo parejo y un "por qué" por distractor).
   En el monitor de la guardia, el dato extra con nombre largo va en dos renglones (nombre y unidad).
 - **Práctica de los temas del curso completo** (`src/content/91-practica-neumo.js` … `96-practica-endo-1p.js`): los 30 temas
   agregados para el final tienen video de 5 capítulos (18 a 24 escenas, ~5–6 min, con caso que se resuelve al final y

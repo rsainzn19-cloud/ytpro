@@ -50,7 +50,7 @@ export default {
 <ul><li><b>Hemocultivos</b>: <b>2 o 3 sets</b> (cada set = un frasco aerobio y uno anaerobio) de <b>sitios distintos</b>, <b>antes del antibiótico</b>, 20–30 mL por set. Se toman varios para distinguir infección de contaminación.</li>
 <li><b>Contaminante</b>: el <b>estafilococo coagulasa negativo</b> (<i>S. epidermidis</i>) vive en la piel; si crece en <b>1 de 2 sets</b>, lo más probable es que se coló al picar. Pero <b><i>S. aureus</i>, <i>Candida</i> o un gramnegativo nunca se consideran contaminantes</b>, aunque salgan en un solo frasco.</li>
 <li><b>Esputo</b>: sirve si tiene <b>más de 25 neutrófilos y menos de 10 células epiteliales</b> por campo; muchas células epiteliales quieren decir que es saliva.</li>
-<li><b>Orina</b>: del chorro medio; el corte clásico en mujer con síntomas es <b>10⁵ UFC/mL</b> (unidades formadoras de colonias); con sonda basta <b>10³</b>.</li></ul>`,
+<li><b>Orina</b>: del chorro medio; el corte clásico es <b>10⁵ UFC/mL</b> (unidades formadoras de colonias); si hay síntomas urinarios bastan <b>10² a 10³</b>, y con sonda, <b>10³</b>.</li></ul>`,
           check: { q: 'Paciente con fiebre: en 1 de 2 sets de hemocultivo crece S. aureus. ¿Qué haces?', opts: ['Lo tomas como contaminante y repites', 'Lo tratas como una bacteriemia real', 'Esperas a que crezca en el otro set'], a: 1, why: 'S. aureus rara vez contamina y, si es real y no lo tratas, puede dar endocarditis o abscesos. Por eso un solo frasco basta: se trata, se pide ecocardiograma y se busca el foco.' } },
         { h: '7. Lo que te preguntan en el examen', html: `
 <ul><li>Diplococos gramnegativos en uretritis → <b>gonococo</b>, cultivo en <b>Thayer-Martin</b>.</li>
