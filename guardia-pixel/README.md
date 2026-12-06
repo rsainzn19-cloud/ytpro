@@ -36,7 +36,8 @@ Los 30 temas tienen:
   pronóstico, con índice. En la lección se elige “📖 Capítulo completo” o “⚡ Repaso para el examen” (se recuerda en ajustes).
   De los 37 temas agregados para el final ya lo tienen insuficiencia cardiaca, bradiarritmias y taquiarritmias
   (`89-libro-cardio2.js`), hepatitis y cirrosis (`89-libro-gastro2.js`), y LES/antifosfolípidos, esclerosis sistémica y
-  miopatías, y Sjögren/fibromialgia (`89-libro-reuma2.js`); los demás se van
+  miopatías, y Sjögren/fibromialgia (`89-libro-reuma2.js`), y los 7 de endocrinología: hipófisis/agua, CAD/EHH,
+  insulina, hipotiroidismo, hipertiroidismo, suprarrenal/sodio y calcio/hueso (`89-libro-endo2.js`); los demás se van
   agregando por materia en archivos `89-libro-<materia>2.js`, con el mismo formato.
 - **Guías de la rotación** (carpeta “4. Interna” de Drive): `60-guia-cardio.js`, `61-guia-gastro.js`, `62-resumen-1p.js`
   y `63-guias-nefro-hemato-endo.js`. Su contenido está integrado en los capítulos; además, en la lección de cada tema, un
@@ -61,7 +62,7 @@ Los 30 temas tienen:
   los temas que no tenían (cardiopatía isquémica crónica, válvula aórtica y mitral, hipertensión pulmonar, ERGE, STDA,
   diarrea, deglución, SII, espondiloartritis, osteoartritis, abordaje reumatológico, hipófisis, dislipidemia, HTA y
   diálisis). Cada pieza se escribió sobre la lección, se jugó a ciegas y se revisó contra la lección y las guías. Hoy
-  hay 67 guardias, 59 algoritmos y 1470 preguntas (todas con opciones de largo parejo y un "por qué" por distractor).
+  hay 67 guardias, 59 algoritmos y 1488 preguntas (todas con opciones de largo parejo y un "por qué" por distractor).
   En el monitor de la guardia, el dato extra con nombre largo va en dos renglones (nombre y unidad).
 - **Práctica de los temas del curso completo** (`src/content/91-practica-neumo.js` … `96-practica-endo-1p.js`): los 30 temas
   agregados para el final tienen video de 5 capítulos (18 a 24 escenas, ~5–6 min, con caso que se resuelve al final y
