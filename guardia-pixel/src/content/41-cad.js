@@ -121,7 +121,7 @@ export default {
 <li><b>CAD</b>: déficit <b>absoluto</b> de insulina + hormonas contrarreguladoras (glucagón, cortisol, catecolaminas). Sin insulina se activa la lipólisis → ácidos grasos → <b>cetonas</b> (β-hidroxibutirato y acetoacetato) → <b>acidosis con brecha aniónica alta</b>. Típica de <b>DM1</b> (puede ser su debut), pero también ocurre en DM2.</li>
 <li><b>EHH</b>: déficit <b>relativo</b>: la poca insulina que queda frena la cetogénesis pero no la glucosa. La glucosuria arrastra agua por días → <b>deshidratación grave e hiperosmolaridad</b>. Típico de <b>DM2</b> en adulto mayor.</li>
 <li>Ambas: diuresis osmótica → pérdida de agua, Na, <b>K</b>, fósforo y magnesio → hipovolemia y lesión renal prerrenal.</li>
-<li><b>Desencadenantes</b> (las “I”): <b>infección</b> (la más común: neumonía, IVU), <b>insulina</b> omitida o insuficiente (la #1 en CAD), infarto, EVC, pancreatitis, fármacos (esteroides, tiazidas, antipsicóticos atípicos, <b>iSGLT2</b>), embarazo, alcohol, cocaína.</li>
+<li><b>Desencadenantes</b> (las “I”): <b>infección</b> (neumonía, IVU; la más común en conjunto y en el EHH), <b>insulina</b> omitida o insuficiente (la #1 en CAD en las series actuales), infarto, EVC, pancreatitis, fármacos (esteroides, tiazidas, antipsicóticos atípicos, <b>iSGLT2</b>), embarazo, alcohol, cocaína.</li>
 </ul>` },
         { h: 'Diagnóstico (consenso 2024)', html: `
 <div class="tablewrap"><table class="mini">
@@ -192,7 +192,7 @@ export default {
       guide: [
         'Consenso 2024 (ADA/EASD/JBDS/AACE/DTS): la CAD se diagnostica con glucosa ≥200 (antes ≥250) y β-hidroxibutirato ≥3 mmol/L; el umbral de K para iniciar insulina subió de 3.3 a 3.5.',
         'Dextrosa: el consenso 2024 la indica a <250 mg/dL; textos previos decían 200 (CAD) y 300 (EHH). Tu examen puede usar cualquiera.',
-        'Resolución de la CAD: hoy β-hidroxibutirato <0.6 y pH ≥7.3; la definición clásica (glucosa <200, HCO₃ ≥15–18, pH >7.3, brecha ≤12) sigue apareciendo en exámenes.'
+        'Resolución de la CAD: hoy β-hidroxibutirato <0.6 y pH ≥7.3; la definición clásica (glucosa <200 más dos de tres: HCO₃ ≥15, pH venoso >7.3, brecha ≤12; ADA 2009) sigue apareciendo en exámenes.'
       ],
       refs: [
         'Umpierrez GE, et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care 2024;47:1257–1275.',

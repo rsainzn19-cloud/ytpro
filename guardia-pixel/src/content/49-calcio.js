@@ -137,17 +137,17 @@ export default {
 </ul>` },
         { h: 'Tratamiento', html: `
 <ul>
-<li><b>Grave (≥14) o sintomática</b>: <b>salina 0.9 %</b> (200–300 mL/h) → <b>calcitonina</b> SC/IM (rápida, taquifilaxia en 48 h) → <b>ácido zoledrónico</b> IV (efecto en 2–4 días); <b>denosumab</b> si hay ERC o refractaria; glucocorticoides en granulomatosas/linfoma/vitamina D; <b>hemodiálisis</b> si hay falla renal. Diurético de asa solo si hay sobrecarga.</li>
+<li><b>Grave (≥14) o sintomática</b>: <b>salina 0.9 %</b> (200–300 mL/h) → <b>calcitonina</b> SC/IM (rápida, taquifilaxia en 48 h) → <b>ácido zoledrónico</b> IV (efecto en 2–4 días); <b>denosumab</b> si hay ERC o refractaria (en la del cáncer, la Endocrine Society 2023 lo sugiere antes que el bisfosfonato IV); glucocorticoides en granulomatosas/linfoma/vitamina D; <b>hemodiálisis</b> si hay falla renal. Diurético de asa solo si hay sobrecarga.</li>
 <li><b>Hiperparatiroidismo primario</b>: <b>paratiroidectomía</b> si hay síntomas, o asintomático con: Ca &gt;1 mg/dL sobre el normal, osteoporosis (T ≤ −2.5) o fractura vertebral, TFG &lt;60, litiasis/nefrocalcinosis o calciuria alta (&gt;250 mg/24 h en mujeres, &gt;300 en hombres), edad &lt;50. Si no se opera: cinacalcet, bisfosfonato, vigilancia.</li>
 </ul>` },
         { h: 'Osteoporosis', html: `
 <ul>
 <li>Factores de riesgo: edad, sexo femenino, menopausia, bajo peso, <b>glucocorticoides ≥3 meses</b>, tabaquismo, alcohol, antecedente de fractura (personal o materna de cadera), AR, hipogonadismo, hipertiroidismo, IBP, anticonvulsivos, heparina.</li>
-<li><b>DXA</b> (columna y cadera): <b>T-score</b> &gt;−1 normal · −1 a −2.5 osteopenia · <b>≤ −2.5 osteoporosis</b>. Z-score en premenopáusicas y hombres &lt;50. Tamizaje: mujeres ≥65 años (o antes con riesgo) y hombres ≥70.</li>
+<li><b>DXA</b> (columna y cadera): <b>T-score</b> ≥ −1 normal · −1 a −2.5 osteopenia · <b>≤ −2.5 osteoporosis</b>. Z-score en premenopáusicas y hombres &lt;50. Tamizaje: mujeres ≥65 años (o antes con riesgo) y hombres ≥70.</li>
 <li>También es osteoporosis: <b>fractura de cadera o vertebral por fragilidad</b> (sin importar el T-score), u osteopenia con <b>FRAX</b> alto (cadera ≥3 % o mayor ≥20 % a 10 años).</li>
 <li>Estudio de causas secundarias: Ca, P, creatinina, FA, 25-OH vitamina D, TSH, PTH, BH, EPS (mieloma), testosterona en hombres.</li>
 <li>Tratamiento: calcio (1000–1200 mg/día) + <b>vitamina D</b> (800–1000 UI), ejercicio, evitar caídas, dejar de fumar. Fármaco de 1ª línea: <b>bisfosfonatos</b> (alendronato oral semanal en ayunas y de pie 30 min; ácido zoledrónico IV anual) por 3–5 años y “vacaciones”. Efectos: esofagitis, osteonecrosis de mandíbula, fractura atípica de fémur; no con TFG &lt;30–35.</li>
-<li>Alternativas: <b>denosumab</b> (anti-RANKL c/6 meses; sirve en ERC; no suspender sin cubrir), raloxifeno (SERM; riesgo de TEV), <b>teriparatida/abaloparatida</b> (anabólicos, máximo 2 años, en riesgo muy alto), romosozumab.</li>
+<li>Alternativas: <b>denosumab</b> (anti-RANKL c/6 meses; sirve en ERC; no suspender sin cubrir), raloxifeno (SERM; riesgo de TEV), <b>teriparatida/abaloparatida</b> (anabólicos en riesgo muy alto; habitualmente 2 años, aunque desde 2020 la teriparatida puede prolongarse), romosozumab.</li>
 </ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `
 <ul>

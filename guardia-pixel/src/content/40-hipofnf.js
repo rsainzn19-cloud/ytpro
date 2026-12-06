@@ -241,7 +241,7 @@ export default {
 <li>Puede dar <b>PRL moderadamente alta (&lt;100–150)</b> por compresión del tallo (efecto tallo): no es prolactinoma.</li>
 <li>Estudio: <b>RM con gadolinio</b> + perfil hormonal completo (PRL, IGF-1, tamizaje de Cushing, cortisol 8 a. m., T4 libre, LH/FSH con testosterona o estradiol) + <b>campimetría</b> si toca el quiasma.</li>
 <li>Tratamiento: <b>cirugía transesfenoidal</b> si hay defecto visual, compresión o crecimiento. El micro asintomático se vigila con RM.</li>
-<li>Otros tumores selares: <b>craneofaringioma</b> (niños; quístico y calcificado, remanente de la bolsa de Rathke; da DI de entrada), meningioma, metástasis, quiste de Rathke.</li>
+<li>Otros tumores selares: <b>craneofaringioma</b> (niños; quístico y calcificado, remanente de la bolsa de Rathke; puede dar DI desde el inicio, algo raro en el adenoma), meningioma, metástasis, quiste de Rathke.</li>
 </ul>` },
         { h: 'Hipopituitarismo', html: `
 <ul>
@@ -298,7 +298,7 @@ export default {
 </ul>` }
       ],
       mnemo: { t: 'DI = Dry (seco) · SIADH = Soaked (empapado)', d: 'En la DI falta ADH: orina mucha y diluida, sangre concentrada (Na alto). En el SIADH sobra ADH: orina poca y concentrada, sangre diluida (Na bajo).' },
-      pearl: 'La desmopresina separa la DI: si la orina se concentra (sube >50 %), el problema era la falta de ADH (central); si no, el riñón no la oye (nefrogénica).',
+      pearl: 'La desmopresina separa la DI: si tras la deprivación la orina sigue diluida y con desmopresina su osmolaridad sube >50 %, el problema era la falta de ADH (central); si no, el riñón no la oye (nefrogénica).',
       trap: 'Hiponatremia euvolémica con orina concentrada no es SIADH hasta descartar hipotiroidismo e insuficiencia suprarrenal (ojo con el hipopituitarismo).',
       guide: [
         'Nombre: AVP-D (central) y AVP-R (nefrogénica) desde 2022; tu examen puede usar “diabetes insípida”.',
