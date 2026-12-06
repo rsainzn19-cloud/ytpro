@@ -124,7 +124,7 @@ export default {
 <tr><td>HBPM (enoxaparina)</td><td>Sobre todo Xa</td><td>Anti-Xa (embarazo, obesidad, ERC)</td><td>Protamina parcial</td><td><b>Embarazo</b>, cáncer</td></tr>
 <tr><td>Fondaparinux</td><td>Xa (vía antitrombina)</td><td>—</td><td>Ninguno</td><td>Útil en HIT</td></tr>
 <tr><td><b>Warfarina</b></td><td>VKOR: II, VII, IX, X, C, S</td><td><b>INR 2–3</b></td><td>Vitamina K + <b>CCP 4 factores</b></td><td>Traslape ≥5 días; interacciones; teratógena</td></tr>
-<tr><td>Apixabán, rivaroxabán, edoxabán</td><td>Xa directo</td><td>No</td><td>Andexanet o CCP</td><td>De elección en la mayoría</td></tr>
+<tr><td>Apixabán, rivaroxabán, edoxabán</td><td>Xa directo</td><td>No</td><td>CCP 4F (el andexanet se retiró de EE. UU. en 2025)</td><td>De elección en la mayoría</td></tr>
 <tr><td>Dabigatrán</td><td>IIa directo</td><td>No</td><td><b>Idarucizumab</b>; dializable</td><td>Eliminación renal</td></tr>
 </table></div>
 <ul><li><b>No usar ACOD</b>: SAF triple positivo, <b>válvula mecánica</b>, estenosis mitral moderada-grave, embarazo/lactancia, TFG &lt;15 o diálisis (en general).</li></ul>` },
