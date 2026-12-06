@@ -106,7 +106,7 @@ export default {
         { h: 'Crohn vs CUCI', html: `
 <div class="tablewrap"><table class="mini">
 <tr><th></th><th>Enfermedad de Crohn</th><th>Colitis ulcerosa (CUCI)</th></tr>
-<tr><td>Localización</td><td>Boca a ano; <b>íleon terminal</b> (+ común); respeta el recto a menudo</td><td><b>Siempre recto</b>, extensión continua proximal; solo colon</td></tr>
+<tr><td>Localización</td><td>Boca a ano; <b>íleon terminal</b> (+ común); respeta el recto a menudo</td><td><b>Empieza en el recto</b> (puede verse respetado tras tratamiento tópico), extensión continua proximal; solo colon</td></tr>
 <tr><td>Pared</td><td><b>Transmural</b>: fístulas, abscesos, estenosis</td><td>Mucosa/submucosa</td></tr>
 <tr><td>Endoscopia</td><td>Lesiones salteadas, úlceras aftosas, <b>empedrado</b></td><td>Continua, friabilidad, pseudopólipos, pérdida de haustras (“tubo de plomo”)</td></tr>
 <tr><td>Histología</td><td><b>Granulomas</b> no caseificantes</td><td>Abscesos de criptas</td></tr>
@@ -137,7 +137,7 @@ export default {
 <li><b>CUCI grave</b>: hospitalizar, <b>metilprednisolona IV</b>, profilaxis de TEV, descartar <i>C. difficile</i>/CMV; sin respuesta al día 3 → <b>infliximab o ciclosporina</b>; refractaria, perforación o megacolon → <b>colectomía</b> (curativa en CUCI).</li>
 <li>Antes de biológicos: <b>TB latente</b> (IGRA/PPD), VHB, VHC, VIH, vacunas.</li>
 <li><b>Megacolon tóxico</b>: colon transverso &gt;6 cm + toxicidad sistémica → ayuno, SNG, esteroide IV, antibiótico, evitar opioides/antidiarreicos; cirugía si no mejora en 24–72 h o perfora.</li>
-<li>Vigilancia de cáncer: colonoscopia desde los <b>8 años</b> de colitis extensa (anual si hay colangitis esclerosante).</li>
+<li>Vigilancia de cáncer: colonoscopia desde los <b>8 años</b> de síntomas en colitis más allá del recto (extensa o izquierda; Crohn con ≥1/3 del colon), cada 1–3 años; con colangitis esclerosante, anual desde su diagnóstico.</li>
 </ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `
 <ul>
@@ -153,7 +153,7 @@ export default {
       pearl: 'La calprotectina fecal separa inflamación intestinal (EII, alta) de trastorno funcional (SII, normal).',
       trap: 'En todo brote de EII descarta infección por Clostridioides difficile antes de escalar inmunosupresión.',
       guide: [
-        'ECCO 2022/ACG 2019: en Crohn moderado-grave se prefiere biológico temprano (“top-down” en alto riesgo) en vez del escalonamiento lento.',
+        'ECCO 2020/ACG 2018 (Crohn): en Crohn moderado-grave se prefiere biológico temprano (“top-down” en alto riesgo) en vez del escalonamiento lento.',
         'Tu guía menciona 5-ASA para Crohn; las guías actuales no lo recomiendan para inducir ni mantener la remisión en Crohn.'
       ],
       refs: [

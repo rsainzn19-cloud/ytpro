@@ -35,7 +35,8 @@ Los 30 temas tienen:
   definición, epidemiología, etiología, fisiopatología, clínica, diagnóstico, diferencial, tratamiento, complicaciones y
   pronóstico, con índice. En la lección se elige “📖 Capítulo completo” o “⚡ Repaso para el examen” (se recuerda en ajustes).
   De los 37 temas agregados para el final ya lo tienen insuficiencia cardiaca, bradiarritmias y taquiarritmias
-  (`89-libro-cardio2.js`), hepatitis y cirrosis (`89-libro-gastro2.js`), y LES/antifosfolípidos, esclerosis sistémica y
+  (`89-libro-cardio2.js`), hepatitis, cirrosis, EII, cáncer colorrectal y diverticular (`89-libro-gastro2.js`),
+  mieloproliferativas, mieloma, trombosis y urgencias oncológicas (`89-libro-hemato2.js`), y LES/antifosfolípidos, esclerosis sistémica y
   miopatías, y Sjögren/fibromialgia (`89-libro-reuma2.js`), y los 7 de endocrinología: hipófisis/agua, CAD/EHH,
   insulina, hipotiroidismo, hipertiroidismo, suprarrenal/sodio y calcio/hueso (`89-libro-endo2.js`); los demás se van
   agregando por materia en archivos `89-libro-<materia>2.js`, con el mismo formato.

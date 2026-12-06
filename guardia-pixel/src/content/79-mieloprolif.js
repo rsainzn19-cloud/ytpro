@@ -124,18 +124,18 @@ export default {
 <ul>
 <li>Hb &gt;16.5 (H) o &gt;16 (M) o Hto &gt;49/48 %; <b>JAK2 V617F</b> (≈95 %) o exón 12; <b>EPO baja</b>; médula panmielosis.</li>
 <li>Clínica: rubicundez, cefalea, <b>prurito acuagénico</b>, <b>eritromelalgia</b>, esplenomegalia, hipertensión, <b>trombosis</b>, gota.</li>
-<li>Secundaria (EPO alta): EPOC, apnea, altura, tabaco, cardiopatía cianógena, tumores (renal, hepatocarcinoma), <b>testosterona</b>, iSGLT2. Relativa: deshidratación.</li>
+<li>Secundaria (EPO alta o normal, nunca baja): EPOC, apnea, altura, tabaco, cardiopatía cianógena, tumores (renal, hepatocarcinoma), <b>testosterona</b>, iSGLT2. Relativa: deshidratación.</li>
 <li>Tratamiento: <b>flebotomía a Hto &lt;45 %</b> (CYTO-PV) + <b>aspirina en dosis baja</b>. Alto riesgo (≥60 años o trombosis): <b>hidroxiurea</b> (o interferón pegilado; ruxolitinib si intolerancia/resistencia).</li>
 </ul>` },
         { h: 'Trombocitemia esencial y mielofibrosis', html: `
 <ul>
-<li><b>Trombocitemia esencial</b>: plaquetas ≥450 000 persistentes; JAK2, CALR o MPL; médula con megacariocitos grandes. <b>Descartar trombocitosis reactiva</b> (ferropenia, infección, inflamación, cáncer, esplenectomía, hemorragia) y otras NMP. Riesgo: trombosis; con &gt;1 000 000, <b>von Willebrand adquirido</b> (sangrado). Tratamiento: aspirina (bajo riesgo); hidroxiurea o anagrelida en alto riesgo (trombosis previa o edad &gt;60; el JAK2 en un joven sin trombosis no basta).</li>
+<li><b>Trombocitemia esencial</b>: plaquetas ≥450 000 persistentes; JAK2, CALR o MPL; médula con megacariocitos grandes. <b>Descartar trombocitosis reactiva</b> (ferropenia, infección, inflamación, cáncer, esplenectomía, hemorragia) y otras NMP. Riesgo: trombosis; con &gt;1 000 000, <b>von Willebrand adquirido</b> (sangrado). Tratamiento: aspirina (bajo riesgo); hidroxiurea (o interferón pegilado) en alto riesgo, con anagrelida de segunda línea (trombosis previa o edad &gt;60; el JAK2 en un joven sin trombosis no basta).</li>
 <li><b>Mielofibrosis primaria</b>: fibrosis reticulínica/colágena, <b>aspirado seco</b>, <b>dacriocitos</b>, <b>leucoeritroblastosis</b>, esplenomegalia masiva por hematopoyesis extramedular, anemia, síntomas B. Pronóstico con DIPSS. Tratamiento: <b>ruxolitinib</b> (u otros inhibidores de JAK: fedratinib, momelotinib si hay anemia); <b>trasplante alogénico</b> = único curativo.</li>
 </ul>` },
         { h: 'Diferencial de las citosis', html: `
 <div class="tablewrap"><table class="mini">
 <tr><th>Hallazgo</th><th>Piensa primero</th><th>Luego</th></tr>
-<tr><td>Leucocitosis con desviación izquierda</td><td>Infección, esteroides, reacción leucemoide</td><td>LMC si hay basofilia y bazo: BCR::ABL1</td></tr>
+<tr><td>Leucocitosis neutrofílica</td><td>Infección, esteroides, reacción leucemoide</td><td>LMC si hay basofilia y bazo: BCR::ABL1</td></tr>
 <tr><td>Hb/Hto alto</td><td>Deshidratación, hipoxia, tabaco, testosterona</td><td>EPO baja + JAK2 → PV</td></tr>
 <tr><td>Plaquetas altas</td><td>Ferropenia, inflamación, cáncer, esplenectomía</td><td>Persistente sin causa → JAK2/CALR/MPL</td></tr>
 <tr><td>Dacriocitos + leucoeritroblastosis</td><td>Mielofibrosis</td><td>O infiltración medular (metástasis, TB)</td></tr>
@@ -155,7 +155,7 @@ export default {
       trap: 'Una trombocitosis casi siempre es reactiva (ferropenia, inflamación); y una leucocitosis por infección grave (reacción leucemoide) tiene fosfatasa alcalina leucocitaria alta y sin basofilia.',
       guide: [
         'OMS 2022 / ICC 2022: criterios de PV con Hb >16.5/16 g/dL; JAK2, CALR o MPL como criterios mayores en TE y MF.',
-        'ELN 2020 para LMC: meta de respuesta molecular mayor (BCR::ABL1 ≤0.1%) a los 12 meses; algunos pacientes en respuesta profunda y sostenida pueden suspender el inhibidor bajo vigilancia.',
+        'ELN 2020 para LMC (sus cortes siguen en ELN 2025): meta de respuesta molecular mayor (BCR::ABL1 ≤0.1%) a los 12 meses; algunos pacientes en respuesta profunda y sostenida pueden suspender el inhibidor bajo vigilancia.',
         'Tu guía de Hemato (Ximena) solo cubre anemias; este tema sigue guías internacionales. Si tu profesor tiene diapositivas, compártelas y ajusto los puntos.'
       ],
       refs: [

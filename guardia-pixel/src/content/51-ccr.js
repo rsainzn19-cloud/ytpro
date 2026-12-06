@@ -95,7 +95,7 @@ export default {
       sections: [
         { h: 'Factores de riesgo y genética', html: `
 <ul>
-<li>Edad &gt;45–50, <b>pólipos adenomatosos</b> (vellosos, &gt;1 cm, displasia alta), antecedente familiar, <b>EII</b>, dieta con carne roja/procesada y poca fibra, obesidad, tabaco, alcohol, DM. <i>Streptococcus gallolyticus</i> (bovis) en hemocultivo o endocarditis → colonoscopia.</li>
+<li>Edad &gt;45–50, <b>pólipos adenomatosos</b> avanzados (≥1 cm, cualquier componente velloso o displasia alta), antecedente familiar, <b>EII</b>, dieta con carne roja/procesada y poca fibra, obesidad, tabaco, alcohol, DM. <i>Streptococcus gallolyticus</i> (bovis) en hemocultivo o endocarditis → colonoscopia.</li>
 <li>Vía clásica: inestabilidad cromosómica (<b>APC → KRAS → p53</b>).</li>
 <li><b>Síndrome de Lynch</b> (cáncer colorrectal hereditario no polipósico): AD, genes de reparación (MLH1, MSH2, MSH6, PMS2), inestabilidad de microsatélites; colon derecho, edad joven; también endometrio, ovario, estómago, urotelio. Criterios de Ámsterdam (3-2-1: 3 familiares, 2 generaciones, 1 &lt;50 años).</li>
 <li><b>Poliposis adenomatosa familiar</b>: APC, cientos a miles de pólipos, cáncer ~100 % a los 40 → colectomía profiláctica. Variante Gardner (osteomas, quistes epidermoides, desmoides); Turcot (tumores del SNC).</li>
@@ -112,7 +112,7 @@ export default {
 <ul>
 <li><b>Colon</b>: resección quirúrgica con linfadenectomía (≥12 ganglios). <b>Quimioterapia adyuvante</b> (FOLFOX/CAPOX) en estadio III (y II de alto riesgo).</li>
 <li><b>Recto</b> (II–III): quimiorradioterapia neoadyuvante (o terapia neoadyuvante total) y resección mesorrectal total.</li>
-<li>Metástasis hepáticas o pulmonares resecables: cirugía con intención curativa. Enfermedad avanzada: quimioterapia + anti-VEGF (bevacizumab) o anti-EGFR (cetuximab, solo si <b>RAS no mutado</b>, izquierdo); inmunoterapia si hay <b>inestabilidad de microsatélites alta (dMMR)</b>.</li>
+<li>Metástasis hepáticas o pulmonares resecables: cirugía con intención curativa. Enfermedad avanzada: quimioterapia + anti-VEGF (bevacizumab) o anti-EGFR (cetuximab o panitumumab, solo si <b>RAS y BRAF no mutados</b>, izquierdo); con <b>inestabilidad de microsatélites alta (dMMR)</b>, pembrolizumab solo, en lugar de la quimioterapia (KEYNOTE-177).</li>
 <li>Seguimiento: CEA cada 3–6 meses, TC anual, colonoscopia al año.</li>
 </ul>` },
         { h: 'Tamizaje', html: `
@@ -123,7 +123,7 @@ export default {
 <tr><td>Familiar de 1er grado ≥60 años</td><td>40 años</td><td>Como riesgo promedio</td></tr>
 <tr><td><b>Lynch</b></td><td>20–25 años</td><td>Colonoscopia c/1–2 años</td></tr>
 <tr><td><b>PAF</b></td><td>10–12 años</td><td>Sigmoidoscopia/colonoscopia anual; colectomía</td></tr>
-<tr><td><b>EII</b> (colitis extensa)</td><td>8 años tras el diagnóstico</td><td>Colonoscopia c/1–3 años (anual con CEP)</td></tr>
+<tr><td><b>EII</b> (colitis más allá del recto)</td><td>8 años de síntomas; con CEP, desde su diagnóstico</td><td>Colonoscopia c/1–3 años (anual con CEP)</td></tr>
 </table></div>
 <ul><li>Una prueba no invasiva positiva (FIT, FIT-ADN) siempre requiere <b>colonoscopia</b>.</li></ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `

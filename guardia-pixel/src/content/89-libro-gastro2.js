@@ -1,10 +1,179 @@
-// Capítulos completos (estilo libro) de los temas nuevos de Gastroenterología: Pruebas hepáticas y hepatitis, Cirrosis y sus complicaciones.
+// Capítulos completos (estilo libro) de los temas nuevos de Gastroenterología: Enfermedad inflamatoria intestinal, Cáncer colorrectal y tamizaje, Enfermedad diverticular, Pruebas hepáticas y hepatitis, Cirrosis y sus complicaciones.
 // Integran la guía de la rotación con las guías vigentes. libro.<tema> = { secs: [{ h, html }], refs: [] } — se muestra en la lección como “📖 Capítulo completo”.
 const s = (h, html) => ({ h, html });
 const GUIA = 'Guía Gastro de la rotación (X. Cors, EMIS 5).';
 
 export default {
   libro: {
+    // Enfermedad inflamatoria intestinal
+    eii: {
+      secs: [
+        s('Definición y epidemiología', `<p>La enfermedad inflamatoria intestinal (EII) es una inflamación crónica del intestino, en brotes y remisiones, sin una infección que la explique. Agrupa dos enfermedades: la enfermedad de Crohn, que puede afectar de la boca al ano, y la colitis ulcerosa crónica idiopática (CUCI), que solo afecta el colon.</p>
+<p>Empieza sobre todo entre los 15 y los 30 años, con un segundo pico menor en la edad avanzada. El tabaco actúa al revés en cada una: <b>empeora el Crohn y protege de la CUCI</b>.</p>`),
+        s('Fisiopatología', `<p>En una persona predispuesta, el sistema inmune de la mucosa deja de tolerar a las bacterias normales del intestino. Los linfocitos activados liberan el <b>factor de necrosis tumoral (TNF)</b> y las interleucinas (IL) 12 y 23, que activan a los linfocitos T cooperadores Th1 y Th17; estos liberan quimiocinas como la IL-8, que atraen neutrófilos. Los neutrófilos invaden las criptas (abscesos de criptas) y ulceran la mucosa, que sangra. Los neutrófilos caen a las heces con su proteína, la calprotectina, y por eso la calprotectina fecal sube.</p>
+<p>La diferencia de fondo es la profundidad. En la CUCI la inflamación se queda en la mucosa y la submucosa; en el Crohn atraviesa toda la pared, es <b>transmural</b>, y de ahí salen sus fístulas, abscesos y estenosis.</p>`),
+        s('Crohn y CUCI comparados', `<table class="mini"><tr><th>Rasgo</th><th>Crohn</th><th>CUCI</th></tr>
+<tr><td>Dónde</td><td>Boca a ano; sobre todo <b>íleon terminal</b>; a menudo respeta el recto</td><td><b>Empieza en el recto</b>; solo colon</td></tr>
+<tr><td>Distribución</td><td><b>Lesiones salteadas</b></td><td>Continua, del recto hacia arriba</td></tr>
+<tr><td>Endoscopia</td><td>Úlceras aftosas, <b>empedrado</b></td><td>Pérdida del patrón vascular, friabilidad, úlceras continuas, pseudopólipos, pérdida de haustras (en la radiografía, “tubo de plomo”)</td></tr>
+<tr><td>Histología</td><td><b>Granulomas no caseificantes</b></td><td>Distorsión de las criptas y <b>abscesos de criptas</b></td></tr>
+<tr><td>Clínica</td><td>Dolor en fosa iliaca derecha, diarrea, pérdida de peso, enfermedad perianal</td><td>Diarrea con sangre, tenesmo, urgencia</td></tr>
+<tr><td>Anticuerpos</td><td>ASCA (anti-Saccharomyces cerevisiae)</td><td>p-ANCA (anticitoplasma de neutrófilo perinuclear)</td></tr>
+<tr><td>Complicaciones</td><td>Fístulas, estenosis, malabsorción</td><td>Megacolon tóxico, colangitis esclerosante, cáncer colorrectal</td></tr></table>
+<p>Los anticuerpos solo apoyan el diagnóstico, la falta de granulomas no descarta el Crohn y los abscesos de criptas también aparecen en el Crohn y en colitis infecciosas. El recto de la CUCI puede verse respetado si ya recibió enemas o supositorios. En el tránsito intestinal, el íleon estrecho da el <b>signo de la cuerda</b>.</p>`),
+        s('Cuadro clínico y complicaciones intestinales', `<p>La CUCI da <b>diarrea con sangre</b>, urgencia y tenesmo, porque el recto inflamado se siente lleno aunque esté vacío; según hasta dónde sube es proctitis, colitis izquierda o extensa. El Crohn ileocecal da <b>dolor en la fosa iliaca derecha (FID)</b>, diarrea casi siempre sin sangre, fiebre y pérdida de peso; las fístulas y abscesos perianales orientan a Crohn.</p>
+<p>Lo transmural explica las complicaciones del Crohn: la inflamación abre túneles hacia otra asa, la vejiga o la piel (fístulas), forma abscesos y, al cicatrizar, deja estenosis que obstruyen. Sin un íleon terminal sano no se absorben la <b>vitamina B12</b> (anemia macrocítica) ni las sales biliares; la grasa no absorbida atrapa al calcio, el oxalato queda libre y forma <b>cálculos renales de oxalato de calcio</b>; también aumentan los cálculos vesiculares.</p>`),
+        s('Manifestaciones extraintestinales', `<ul><li>Siguen la actividad intestinal y mejoran al controlar el brote: artritis periférica, eritema nodoso, aftas y epiescleritis.</li>
+<li>Van por su lado: espondilitis y sacroileítis, uveítis, <b>pioderma gangrenoso</b> (úlcera dolorosa de bordes violáceos; no se desbrida, por patergia) y colangitis esclerosante primaria.</li></ul>
+<p>La <b>colangitis esclerosante primaria (CEP)</b> va sobre todo con la CUCI y los p-ANCA: prurito, ictericia y <b>fosfatasa alcalina (FA) alta</b>. Se confirma con colangiopancreatografía por resonancia magnética (CPRM), que muestra estenosis “en cuentas de rosario”, y aumenta el riesgo de colangiocarcinoma y de cáncer de colon.</p>
+<p>La inflamación activa la coagulación, así que todo hospitalizado lleva profilaxis de enfermedad tromboembólica venosa (TEV). También son frecuentes la anemia (ferropénica y de la inflamación) y la osteoporosis.</p>`),
+        s('Diagnóstico y gravedad', `<p>La <b>colonoscopia con ileoscopia y biopsias</b> da el diagnóstico definitivo, junto con la clínica; en la colitis grave solo se hace rectosigmoidoscopia flexible sin preparación, porque la colonoscopia completa puede perforar o desencadenar megacolon.</p>
+<p>En el Crohn se agrega enterografía por tomografía (TC) o resonancia (RM) para el intestino delgado, las fístulas y los abscesos. Se piden biometría hemática, proteína C reactiva (PCR), velocidad de sedimentación globular (VSG) y albúmina. La <b>calprotectina fecal</b> sube con cualquier inflamación del intestino (EII, infección, antiinflamatorios no esteroideos o AINE, cáncer) y es normal en el síndrome de intestino irritable (SII): normal, hace poco probable la EII; alta, sigue la actividad.</p>
+<p>En todo brote se descarta infección antes de escalar la inmunosupresión: coprocultivo, <b><i>Clostridioides difficile</i></b> y parásitos (amebas en México); en la colitis refractaria, citomegalovirus (CMV). La tuberculosis intestinal imita al Crohn ileocecal.</p>
+<h4>Gravedad de la CUCI: Truelove y Witts</h4>
+<p>Con <b>menos de 4</b> evacuaciones al día, con o sin sangre y sin datos sistémicos, es leve, y con 4 a 5, moderada. Es grave con <b>≥6 evacuaciones con sangre</b> más al menos uno de estos: frecuencia cardiaca &gt;90 latidos por minuto, temperatura &gt;37.8 °C, hemoglobina &lt;10.5 g/dL o VSG &gt;30 mm/h.</p>`),
+        s('Tratamiento de la CUCI', `<p>Primero se induce la remisión y luego se mantiene. Los esteroides solo inducen: <b>nunca son de mantenimiento</b>, porque no la sostienen y dañan a largo plazo.</p>
+<ul><li>Leve a moderada: <b>mesalazina</b> (ácido 5-aminosalicílico, 5-ASA), que actúa al tocar la mucosa; por eso va por el recto: <b>supositorio en la proctitis</b> y enema más vía oral en la colitis izquierda. También mantiene la remisión.</li>
+<li>Sin respuesta: budesonida MMX, de liberación en el colon, o prednisona.</li>
+<li>Moderada a grave, o si necesitó esteroide: se induce y se mantiene con un biológico o una pequeña molécula. La azatioprina (antes se mide la tiopurina metiltransferasa, TPMT, para evitar mielosupresión) mantiene la remisión tras el esteroide, pero sola no la induce.</li></ul>
+<h4>Colitis grave</h4>
+<p>Se hospitaliza con <b>metilprednisolona intravenosa (IV)</b>, profilaxis de TEV y se descartan <i>C. difficile</i> y CMV. Si al <b>día 3</b> no responde, rescate con <b>infliximab o ciclosporina</b>; si el rescate falla en 4 a 7 días, o hay perforación o megacolon, colectomía. De urgencia es subtotal con ileostomía; la proctocolectomía, que en la CUCI es curativa porque quita todo el órgano enfermo, se completa después.</p>`),
+        s('Tratamiento del Crohn y biológicos', `<p>El Crohn ileocecal leve se trata con <b>budesonida</b>. El moderado a grave se induce con esteroide sistémico y se inicia un <b>biológico temprano</b>, solo o con azatioprina o metotrexato (“top-down” en alto riesgo, según las guías estadounidense ACG y europea ECCO). Quien recae al bajar la prednisona necesita un ahorrador de esteroide. La <b>mesalazina casi no sirve en el Crohn</b>, porque la inflamación pasa de la mucosa; la guía de la rotación todavía la menciona.</p>
+<p>La fístula perianal lleva antibiótico, drenaje con <b>setón</b> y anti-TNF. La cirugía (fístula, absceso, perforación, estenosis) ahorra intestino: <b>no es curativa</b>.</p>
+<ul><li>Biológicos: anti-TNF (infliximab, adalimumab), vedolizumab (anti-integrina, solo intestino), ustekinumab (anti-IL-12/23), risankizumab (anti-IL-23); pequeñas moléculas: upadacitinib (CUCI y Crohn); tofacitinib y ozanimod, solo en la CUCI.</li>
+<li>Antes de iniciar: <b>tuberculosis latente</b> con ensayo de liberación de interferón gamma (IGRA) o tuberculina (PPD), hepatitis B y C, virus de la inmunodeficiencia humana y vacunas. El TNF mantiene cerrados los granulomas: bloquearlo reactiva una tuberculosis dormida.</li></ul>`),
+        s('Megacolon tóxico y vigilancia de cáncer', `<p>En un brote grave la inflamación llega a la capa muscular, que se paraliza; la loperamida, los opioides y el potasio bajo la paralizan más y el colon se dilata. El <b>megacolon tóxico</b> es el <b>colon transverso &gt;6 cm</b> más toxicidad sistémica (fiebre, taquicardia, leucocitosis). Se trata con ayuno, sonda nasogástrica, esteroide IV, antibiótico, sin opioides ni antidiarreicos y corrigiendo el potasio; si <b>no mejora en 24 a 72 h</b> o se perfora, colectomía.</p>
+<p>Años de colitis aumentan el riesgo de cáncer colorrectal; el Crohn tiene menos riesgo porque a menudo no afecta el colon. La colonoscopia de vigilancia empieza a los <b>8 años</b> de enfermedad, contados desde los síntomas, en toda colitis que pase del recto (extensa o izquierda; en el Crohn, si afecta al menos un tercio del colon), y se repite <b>cada 1 a 3 años</b>. Con CEP es <b>anual desde el diagnóstico de la CEP</b>, sin esperar los 8 años.</p>`),
+        s('Puntos clave para el examen', `<ul><li>Crohn: salteado, transmural, íleon terminal, fístulas, granulomas; el tabaco lo empeora.</li>
+<li>CUCI: empieza en el recto, continua, mucosa, diarrea con sangre; el tabaco protege.</li>
+<li>Calprotectina fecal: alta en la inflamación intestinal (EII), normal en SII.</li>
+<li>En todo brote, descarta <i>C. difficile</i> antes de escalar la inmunosupresión.</li>
+<li>CUCI grave: metilprednisolona IV; sin respuesta al día 3, infliximab o ciclosporina.</li>
+<li>Los esteroides inducen y no mantienen. Antes de un anti-TNF, IGRA o PPD y hepatitis B.</li>
+<li>Megacolon tóxico: transverso &gt;6 cm con toxicidad; nada de loperamida.</li></ul>`),
+      ],
+      refs: [
+        'Rubin DT, et al. ACG Clinical Guideline: Ulcerative colitis in adults. Am J Gastroenterol 2019 (actualización 2025).',
+        'Lichtenstein GR, et al. ACG Clinical Guideline: Management of Crohn’s disease in adults. Am J Gastroenterol 2018 (actualización 2025).',
+        'Raine T, et al. ECCO Guidelines on therapeutics in ulcerative colitis. J Crohns Colitis 2022.',
+        'Harrison 21e: enfermedad inflamatoria intestinal.',
+        GUIA,
+      ],
+    },
+    // Cáncer colorrectal y tamizaje
+    ccr: {
+      secs: [
+        s('Definición y epidemiología', `<p>El <b>cáncer colorrectal (CCR)</b> es casi siempre un adenocarcinoma que nace de un pólipo de la mucosa del colon o del recto: sobre todo de un adenoma y, con menos frecuencia, de una lesión serrada. Es uno de los cánceres más frecuentes y de las principales causas de muerte por cáncer en el mundo, y está aumentando en menores de 50 años; por eso el tamizaje se adelantó a los 45.</p>
+<p>Es de los pocos cánceres que se pueden prevenir: el paso de pólipo a cáncer tarda de <b>10 a 15 años</b>, y una colonoscopia que quita el pólipo en ese tiempo rompe la cadena.</p>`),
+        s('Factores de riesgo', `<ul><li>Edad &gt;45–50 años: el factor principal, porque las mutaciones se acumulan con el tiempo.</li>
+<li>Pólipos adenomatosos de alto riesgo: <b>con componente velloso, de 1 cm o más o con displasia de alto grado</b>.</li>
+<li>Antecedente familiar de CCR o de adenoma avanzado, y los síndromes hereditarios.</li>
+<li>Enfermedad inflamatoria intestinal (EII), sobre todo la colitis ulcerosa extensa: años de inflamación dañan la mucosa.</li>
+<li>Estilo de vida: carne roja y procesada, poca fibra, obesidad, tabaco, alcohol y diabetes mellitus.</li></ul>
+<p><b><i>Streptococcus gallolyticus</i></b> (antes <i>S. bovis</i>) pasa a la sangre por una mucosa dañada por un tumor o un adenoma: toda bacteriemia o endocarditis por este germen obliga a pedir <b>colonoscopia</b>.</p>`),
+        s('Del pólipo al cáncer', `<p>En la vía clásica, de inestabilidad cromosómica y la más común, la mucosa acumula errores en orden. Primero se pierde el gen <b>APC</b> y aparece un adenoma pequeño; una mutación de <b>KRAS</b> lo hace crecer; al perderse <b>p53</b> (TP53, el freno de las células dañadas; también DCC), el adenoma se vuelve carcinoma.</p>
+<p>La segunda vía es la <b>inestabilidad de microsatélites</b>: falla un gen que repara los errores de copia del ácido desoxirribonucleico (ADN), y los errores se acumulan en secuencias repetidas. Es la vía del síndrome de Lynch, donde el gen dañado se hereda. También la siguen algunos tumores esporádicos del colon derecho: ahí el gen MLH1 se apaga por metilación, en la llamada vía serrada (con mutación de BRAF), que nace de lesiones serradas sésiles. Tantos errores fabrican proteínas raras que el sistema inmune reconoce: por eso responden a la inmunoterapia.</p>
+<p>Los pólipos hamartomatosos aparecen en el síndrome de <b>Peutz-Jeghers</b> (manchas oscuras en labios y boca) y en la poliposis juvenil.</p>`),
+        s('Síndromes hereditarios', `<table class="mini"><tr><th>Síndrome</th><th>Genética</th><th>Rasgos</th></tr>
+<tr><td><b>Poliposis adenomatosa familiar (PAF)</b></td><td>APC, autosómica dominante</td><td>Cientos a miles de adenomas; <b>cáncer en ~100% a los 40 años</b></td></tr>
+<tr><td>Gardner y Turcot</td><td>Gardner: variante de la PAF (APC). Turcot: APC o genes de reparación</td><td>Gardner: osteomas, quistes epidermoides, desmoides. Turcot: tumores del sistema nervioso central (meduloblastoma con APC, glioblastoma con genes de reparación)</td></tr>
+<tr><td>Lynch</td><td>MLH1, MSH2, MSH6, PMS2; autosómica dominante</td><td>Pocos pólipos; cáncer joven del colon derecho; también endometrio, ovario, estómago y urotelio</td></tr></table>
+<p>En la PAF el cáncer es casi seguro, así que se hace <b>colectomía profiláctica</b>, habitualmente al final de la adolescencia.</p>
+<p>El síndrome de Lynch, o cáncer colorrectal hereditario no polipósico, tiene pocos pólipos que se malignizan rápido. Se sospecha con los <b>criterios de Ámsterdam (3-2-1)</b>: 3 familiares con cánceres del síndrome (uno de ellos familiar de primer grado de los otros dos), en 2 generaciones seguidas, y 1 diagnosticado antes de los 50 años, excluida la PAF. Como los criterios dejan pasar casos, hoy además se estudian las proteínas de reparación en todo CCR.</p>`),
+        s('Cuadro clínico según el sitio', `<p>Muchos tumores se encuentran en el tamizaje sin síntomas. Cuando los dan, dependen del sitio, por razones anatómicas.</p>
+<p>El colon derecho es ancho y lleva heces todavía líquidas: el tumor crece sin tapar el paso y sangra poco a poco sin que se vea. Da <b>anemia ferropénica</b>, fatiga, pérdida de peso, a veces melena o una masa. El colon izquierdo es estrecho y lleva heces sólidas: el tumor lo rodea como un anillo y da cambio del hábito intestinal, <b>heces delgadas</b>, hematoquecia y obstrucción, con imagen en <b>“corazón de manzana”</b> en el colon por enema. El recto da sangre roja, tenesmo y dolor.</p>
+<p>Por eso una <b>anemia ferropénica en un hombre o en una mujer posmenopáusica</b> obliga a colonoscopia y endoscopia alta aunque no haya sangrado visible. Dar hierro sin buscar la causa es la trampa clásica.</p>`),
+        s('Diagnóstico y estadificación', `<p>El diagnóstico es la <b>colonoscopia con biopsia</b>, y debe ser completa porque puede haber un segundo tumor al mismo tiempo (sincrónico). Si el paciente llega obstruido, se pide tomografía computarizada (TC); si el tumor no deja pasar el colonoscopio, el resto del colon se revisa con colonografía por TC o con colonoscopia 3 a 6 meses después de la cirugía.</p>
+<p>La estadificación usa <b>TC de tórax, abdomen y pelvis</b>. El <b>hígado</b> es el sitio más común de metástasis porque la sangre del colon drena por las venas mesentéricas a la porta. El recto bajo drena por las venas iliacas internas a la cava y por eso da también metástasis <b>pulmonares</b>. En el recto se agrega resonancia magnética (RM) pélvica.</p>
+<p>El <b>antígeno carcinoembrionario (CEA)</b> se mide al diagnóstico solo como valor basal para el seguimiento: <b>no sirve para tamizar ni para diagnosticar</b>, porque es poco sensible y sube también en fumadores. La etapa se resume con el sistema TNM (tumor, ganglios, metástasis): I y II localizadas, III con ganglios positivos y IV con metástasis a distancia.</p>`),
+        s('Tratamiento por etapa', `<p>El colon se trata con <b>resección con linfadenectomía de al menos 12 ganglios</b>, para no subestimar la etapa. Si hay ganglios positivos (<b>etapa III</b>), seguramente quedaron células sueltas que ninguna TC ve, y la quimioterapia adyuvante va por ellas: <b>FOLFOX</b> (5-fluorouracilo, leucovorina y oxaliplatino) o <b>CAPOX</b> (capecitabina y oxaliplatino). En el riesgo bajo (T1 a T3 con N1) bastan 3 meses de CAPOX; en el alto (T4 o N2) suelen darse 6 meses. En la etapa II se considera solo si es de alto riesgo.</p>
+<p>En el recto en etapas II y III, la <b>quimiorradioterapia neoadyuvante</b> (o la terapia neoadyuvante total) va antes de la cirugía porque baja la recurrencia local; luego se hace <b>escisión total del mesorrecto</b>. La excepción es el tumor con deficiencia de reparación (dMMR): la inmunoterapia neoadyuvante puede desaparecerlo y a menudo evita la cirugía.</p>
+<p>En la etapa IV, las metástasis hepáticas o pulmonares resecables se operan con intención curativa. Si no son resecables y el tumor tiene inestabilidad de microsatélites alta o dMMR, la <b>inmunoterapia sola (pembrolizumab)</b> es la primera línea y reemplaza a la quimioterapia. En los demás, quimioterapia con un biológico:</p>
+<ul><li><b>Bevacizumab</b> (anti-VEGF, factor de crecimiento del endotelio vascular): frena los vasos nuevos del tumor.</li>
+<li><b>Cetuximab</b> o panitumumab (anti-EGFR, receptor del factor de crecimiento epidérmico) <b>solo si RAS (KRAS y NRAS) y BRAF no están mutados</b>, y de preferencia en tumores izquierdos: un KRAS mutado deja la vía encendida por debajo del receptor bloqueado.</li></ul>`),
+        s('Tamizaje según el riesgo', `<p>En riesgo promedio el tamizaje empieza a los <b>45 años</b> (grupo preventivo estadounidense USPSTF 2021; antes 50) y sigue <b>hasta los 75</b>; de 76 a 85 se individualiza y después ya no se recomienda.</p>
+<table class="mini"><tr><th>Riesgo</th><th>Inicio</th><th>Cómo</th></tr>
+<tr><td>Promedio</td><td>45 años</td><td>Colonoscopia cada 10 años, prueba inmunoquímica fecal (FIT) anual, FIT-ADN cada 1–3 años, sigmoidoscopia o colonografía por TC cada 5</td></tr>
+<tr><td>Familiar de 1er grado con CCR o adenoma avanzado &lt;60 años, o 2 familiares</td><td>40 años o 10 años antes del diagnóstico del familiar</td><td>Colonoscopia cada 5 años</td></tr>
+<tr><td>Familiar de 1er grado ≥60 años</td><td>40 años</td><td>Como riesgo promedio</td></tr>
+<tr><td>Lynch</td><td>20–25 años</td><td>Colonoscopia cada 1–2 años</td></tr>
+<tr><td>PAF</td><td>10–12 años</td><td>Sigmoidoscopia o colonoscopia anual; colectomía</td></tr>
+<tr><td>EII con colitis más allá del recto (Crohn con ≥1/3 del colon)</td><td>8 años de enfermedad; con colangitis esclerosante, desde su diagnóstico</td><td>Colonoscopia cada 1–3 años (anual con colangitis esclerosante)</td></tr></table>
+<p>Con un familiar joven se elige la fecha <b>que llegue primero</b>: si el padre tuvo cáncer a los 48, el hijo empieza a los 38. Toda prueba no invasiva positiva se completa con colonoscopia, y en riesgo promedio una colonoscopia normal se repite a los <b>10 años</b>. El <b>FIT anual</b> es una alternativa válida a la colonoscopia; la guía de la rotación pone Lynch anual desde los 25 y PAF desde los 12, dentro de estos rangos.</p>`),
+        s('Seguimiento, pronóstico y puntos clave', `<p>Tras la cirugía se vigila la recurrencia con <b>CEA cada 3 a 6 meses</b>, TC anual y <b>colonoscopia al año</b>. El pronóstico depende sobre todo de la etapa: la mayoría de los pacientes en etapa I se curan, y en la IV la supervivencia es baja, salvo cuando las metástasis se pueden resecar.</p>
+<ul><li>El derecho sangra (anemia ferropénica); el izquierdo obstruye (heces delgadas, “corazón de manzana”).</li>
+<li>Anemia ferropénica en hombre o mujer posmenopáusica: colonoscopia y endoscopia alta.</li>
+<li>Bacteriemia por <i>S. gallolyticus</i>: colonoscopia.</li>
+<li>Riesgo promedio: de 45 a 75 años. Familiar de primer grado &lt;60 años: a los 40 o 10 años antes, cada 5 años.</li>
+<li>Lynch: cáncer joven derecho y de endometrio (3-2-1). PAF: colectomía profiláctica.</li>
+<li>Etapa III: cirugía más FOLFOX o CAPOX.</li>
+<li>El CEA vigila la recurrencia; no tamiza ni diagnostica.</li></ul>`),
+      ],
+      refs: [
+        'US Preventive Services Task Force. Screening for colorectal cancer. JAMA 2021.',
+        'Shaukat A, et al. ACG Clinical Guidelines: Colorectal cancer screening 2021. Am J Gastroenterol 2021.',
+        'NCCN Guidelines: Colon cancer / Rectal cancer, 2025.',
+        'Syngal S, et al. ACG Clinical Guideline: Genetic testing and management of hereditary GI cancer syndromes. Am J Gastroenterol 2015.',
+        GUIA,
+      ],
+    },
+    // Enfermedad diverticular
+    diverticular: {
+      secs: [
+        s('Definición y conceptos', `<p>Un divertículo es una pequeña bolsa que sale de la pared del colon. Los del colon son <b>divertículos falsos o seudodivertículos</b>: solo salen la mucosa y la submucosa, sin capa muscular. Tener divertículos se llama diverticulosis, y casi siempre es asintomática. Lo que importa son sus dos complicaciones, que se comportan de forma opuesta:</p>
+<ul><li>Sangrado diverticular: se rompe un vaso sin inflamación y da <b>hematoquecia abundante e indolora</b>.</li>
+<li>Diverticulitis: un divertículo se perfora y se inflama; da <b>dolor en la fosa iliaca izquierda (FII)</b>, fiebre y leucocitosis, y casi nunca sangra.</li></ul>
+<p>Por eso, si un paciente tiene dolor y sangrado juntos, piensa primero en <b>colitis isquémica</b> o en <b>enfermedad inflamatoria intestinal (EII)</b>.</p>`),
+        s('Epidemiología y factores de riesgo', `<p>La diverticulosis aumenta con la edad: es rara antes de los 40 años y muy común después de los 60.</p>
+<p>En occidente casi todos los divertículos están en el <b>colon sigmoides</b>, mientras que en Asia predominan los del colon derecho. Los factores de riesgo son la edad, la <b>dieta baja en fibra</b>, el estreñimiento, la obesidad, el sedentarismo, el tabaco y los antiinflamatorios no esteroideos (<b>AINE</b>), que junto con la aspirina aumentan sobre todo las complicaciones: sangrado y perforación. Las <b>semillas y las nueces no aumentan el riesgo</b>: es un mito y no hay que prohibirlas.</p>`),
+        s('Cómo se forma un divertículo', `<p>La explicación clásica empieza con la poca fibra. Las heces salen pequeñas y duras, y el colon tiene que contraerse más fuerte para moverlas. Al contraerse, el sigmoides se cierra en segmentos y, como es el tramo más angosto, ahí la <b>presión intraluminal</b> sube más.</p>
+<p>La pared tiene puntos débiles justo donde la atraviesan los <b>vasos rectos</b> que nutren la mucosa, entre las tenias. Por ahí la presión empuja la mucosa y la submucosa hacia afuera. El recto casi nunca tiene divertículos porque su capa muscular longitudinal es completa.</p>
+<p>Esa anatomía explica las dos complicaciones: el vaso recto queda estirado sobre el cuello y la cúpula del divertículo (puede sangrar), y la pared del divertículo es delgada y sin músculo (puede perforarse). La <b>fibra</b> hace las heces grandes y blandas, baja la presión y es la base de la prevención, junto con el ejercicio, bajar de peso y, si hace falta, ablandadores de heces.</p>`),
+        s('Sangrado diverticular', `<p>Es la <b>causa más común de sangrado de tubo digestivo bajo en adultos</b>. Con los años, el vaso recto estirado adelgaza su pared y se rompe hacia la luz del colon, sin inflamación: sale mucha sangre roja, pero sin dolor ni fiebre. Aunque los divertículos predominan en el sigmoides, el sangrado viene más del <b>colon derecho</b>, cuyos divertículos tienen cuello ancho y exponen más el vaso. En cerca de <b>80%</b> se forma un coágulo y el sangrado cede solo, aunque puede repetir.</p>
+<h4>Manejo</h4>
+<ol><li>Reanimación: dos accesos venosos, cristaloides y transfusión restrictiva (transfundir si la hemoglobina es <b>&lt;7 g/dL</b>, o &lt;8 g/dL con enfermedad cardiovascular).</li>
+<li>Descartar una fuente alta: un sangrado alto rápido también sale rojo; si es masivo, endoscopia alta.</li>
+<li>Estable: <b>colonoscopia tras preparar el colon</b> durante el internamiento. Confirma la fuente, descarta neoplasia y permite hemostasia con <b>clips</b>; hacerla antes de 24 h no reduce el resangrado.</li>
+<li>Inestable pese a la reanimación: <b>angiotomografía (angio-TC)</b> para localizar y <b>embolización</b>, porque no puede esperar la preparación.</li>
+<li>Cirugía si el sangrado persiste.</li></ol>`),
+        s('Diverticulitis: mecanismo y cuadro clínico', `<p>La diverticulitis empieza cuando un divertículo con mucha presión, o tapado por un <b>fecalito</b>, sufre una <b>microperforación</b>. Por ese agujero salen bacterias y la grasa que rodea al sigmoides se inflama para encerrarlas. Esa inflamación duele justo encima y las bacterias encienden la respuesta del cuerpo: <b>dolor en FII, fiebre y leucocitosis</b> forman la tríada clásica.</p>
+<p>Puede haber además cambio del hábito intestinal, náusea, una masa palpable y, si la inflamación toca la vejiga, disuria. En el anciano o el inmunosuprimido los signos pueden ser mínimos aunque la perforación sea grande.</p>
+<p>Es no complicada cuando solo hay inflamación local, y complicada cuando hay absceso, perforación libre, fístula u obstrucción.</p>`),
+        s('Diagnóstico y clasificación de Hinchey', `<p>El estudio de elección es la <b>tomografía computarizada (TC) abdominopélvica con contraste</b>: muestra la pared engrosada y la grasa inflamada, las complicaciones como absceso o aire libre, y otras causas del dolor. El laboratorio muestra leucocitosis y proteína C reactiva (PCR) elevada.</p>
+<p><b>No se hace colonoscopia ni colon por enema en la fase aguda</b>: el colonoscopio infla el colon con aire a presión sobre una pared que ya tiene una microperforación, y puede convertirla en una perforación libre con peritonitis.</p>
+<p>La escala de <b>Hinchey</b> mide qué tan lejos llegó la perforación: la grasa vecina la tapa (I), el pus se aleja (II), se riega por el abdomen (III) o queda abierta y salen heces (IV).</p>
+<table class="mini"><tr><th>Hinchey</th><th>Hallazgo</th><th>Conducta</th></tr>
+<tr><td>I</td><td>Absceso pericólico</td><td>Antibiótico intravenoso (IV); drenaje si &gt;3–4 cm</td></tr>
+<tr><td>II</td><td>Absceso pélvico o a distancia</td><td>Antibiótico IV; drenaje si &gt;3–4 cm</td></tr>
+<tr><td>III</td><td>Peritonitis purulenta</td><td>Cirugía urgente</td></tr>
+<tr><td>IV</td><td>Peritonitis fecal</td><td>Cirugía urgente</td></tr></table>
+<p>El diferencial más importante es el <b>cáncer de colon perforado</b>, que puede verse igual en la TC. También se piensa en colitis isquémica, EII, apendicitis, infección urinaria y, en la mujer, embarazo ectópico o patología de ovario (prueba de embarazo).</p>`),
+        s('Tratamiento de la diverticulitis', `<h4>No complicada</h4>
+<p>Se trata en casa si el paciente <b>tolera la vía oral</b> y no tiene comorbilidades importantes: <b>dieta líquida</b>, que se avanza conforme cede el dolor, y analgesia. La grasa vecina tapa la microperforación y las defensas limpian las pocas bacterias que salieron; en estudios grandes el antibiótico no la curó más rápido ni evitó complicaciones.</p>
+<p>Por eso el <b>antibiótico es selectivo</b> (guías estadounidenses AGA 2021 y ASCRS 2020): para inmunosuprimidos, ancianos frágiles o con comorbilidad importante, sepsis, vómito o intolerancia a la vía oral, síntomas refractarios, <b>PCR &gt;140 mg/L</b>, <b>leucocitos &gt;15 000/µL</b> o TC con datos de riesgo (segmento inflamado largo o colección).</p>
+<p>Se cubren gramnegativos y anaerobios con <b>amoxicilina-clavulanato</b>, o <b>ciprofloxacino más metronidazol</b> si hay alergia a la penicilina. El inmunosuprimido, por ejemplo un trasplantado, se hospitaliza con antibiótico IV. La guía de la rotación indica ayuno de 3 días y antibiótico de 7 a 12 días para todos; las guías actuales usan dieta líquida y antibiótico solo en pacientes de riesgo.</p>
+<h4>Complicada</h4>
+<ul><li><b>Hospitalización y antibiótico IV</b>.</li>
+<li>Absceso: uno pequeño (&lt;3 cm) suele curar con antibiótico IV; de 3 a 4 cm es zona gris y se decide según la respuesta; uno <b>&gt;4 cm</b> casi nunca cura solo y se drena por vía <b>percutánea guiada por imagen</b>.</li>
+<li>Peritonitis purulenta o fecal (Hinchey III–IV): <b>cirugía urgente</b>, con <b>procedimiento de Hartmann</b> (resección del sigmoides con colostomía terminal y reconexión meses después), preferido si hay inestabilidad, inmunosupresión o peritonitis fecal; en el paciente estable, resección con anastomosis primaria, a menudo con ileostomía de protección.</li></ul>`),
+        s('Seguimiento y complicaciones crónicas', `<p>Entre <b>6 y 8 semanas</b> después de una diverticulitis se hace colonoscopia si el paciente no tiene una reciente de buena calidad, porque un cáncer puede simularla. La <b>cirugía electiva</b> ya no se decide por el número de episodios, sino de forma individual: fístula, estenosis, recurrencias que afectan la calidad de vida o inmunosupresión.</p>
+<p>Los episodios repetidos dejan fibrosis y una <b>estenosis del sigmoides</b> que causa obstrucción (distensión, vómito, estreñimiento absoluto); obliga a descartar cáncer y suele requerir resección. La fístula más común es la <b>fístula colovesical</b>: <b>neumaturia</b> (aire en la orina), <b>fecaluria</b> e infecciones urinarias repetidas, polimicrobianas.</p>`),
+        s('Puntos clave', `<ul><li>Sangrado diverticular: hematoquecia abundante e indolora, más del colon derecho; cede solo en cerca de 80%.</li>
+<li>Sangrado estable: colonoscopia tras preparación; inestable: angio-TC y embolización.</li>
+<li>Diverticulitis: dolor en FII, fiebre y leucocitosis; se confirma con TC, nunca con colonoscopia en la fase aguda.</li>
+<li>No complicada en paciente sano: casa, dieta líquida y analgesia; antibiótico solo si hay riesgo.</li>
+<li>Absceso &gt;3–4 cm: antibiótico IV y drenaje percutáneo. Peritonitis (Hinchey III–IV): cirugía.</li>
+<li>Colonoscopia 6 a 8 semanas después, para descartar cáncer.</li>
+<li>Neumaturia y fecaluria tras diverticulitis: fístula colovesical.</li></ul>`),
+      ],
+      refs: [
+        'Peery AF, et al. AGA Clinical Practice Update on medical management of colonic diverticulitis. Gastroenterology 2021.',
+        'Hall J, et al. ASCRS Clinical Practice Guidelines for the management of left-sided colonic diverticulitis. Dis Colon Rectum 2020.',
+        'Sengupta N, et al. Management of patients with acute lower GI bleeding: ACG Guideline. Am J Gastroenterol 2023.',
+        'Harrison 21e: enfermedad diverticular y trastornos anorrectales comunes.',
+        GUIA,
+      ],
+    },
     // Pruebas hepáticas y hepatitis
     hepatitis: {
       secs: [
