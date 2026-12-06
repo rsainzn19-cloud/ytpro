@@ -123,7 +123,7 @@ export default {
         { h: 'Otras urgencias', html: `
 <ul>
 <li><b>Leucostasis</b> (blastos &gt;50–100 mil; LMA, LMC en crisis): disnea, hipoxemia, infiltrados, alteración neurológica, priapismo. Citorreducción urgente (hidroxiurea, inducción; leucoaféresis en casos selectos). Evitar transfundir eritrocitos.</li>
-<li><b>Compresión medular</b> (pulmón, mama, próstata, mieloma, riñón): dolor de espalda nuevo → debilidad, nivel sensitivo, esfínteres. <b>Dexametasona IV</b> + <b>RM de toda la columna</b> urgente → radioterapia o cirugía descompresiva.</li>
+<li><b>Compresión medular</b> (pulmón, mama, próstata, mieloma, riñón): dolor de espalda nuevo → debilidad, nivel sensitivo, esfínteres. <b>Dexametasona IV</b> (16 mg al día; indispensable si ya hay síntomas o signos neurológicos, NICE 2023) + <b>RM de toda la columna</b> urgente → radioterapia o cirugía descompresiva.</li>
 <li><b>Síndrome de vena cava superior</b> (pulmón, linfoma): edema facial y de brazos, colaterales, peor al agacharse. Biopsia antes de esteroide si se sospecha linfoma (salvo estridor o edema cerebral); stent endovascular; tratar la causa.</li>
 <li><b>Hipercalcemia maligna</b> (ver tema Calcio): salina, calcitonina, zoledronato/denosumab.</li>
 <li><b>Hiperviscosidad</b> (Waldenström, mieloma IgA): plasmaféresis.</li>
