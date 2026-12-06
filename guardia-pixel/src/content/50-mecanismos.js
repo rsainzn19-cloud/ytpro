@@ -68,7 +68,7 @@ export default {
       ],
       drugs: [
         { d: 'Warfarina', n: 0, why: 'Antagonista de vitamina K: baja II, VII, IX y X. Meta INR 2 a 3. Se revierte con vitamina K y complejo protrombínico.' },
-        { d: 'Rivaroxabán', n: 1, why: 'Inhibidor directo del Xa, oral. Antídoto: andexanet alfa.' },
+        { d: 'Rivaroxabán', n: 1, why: 'Inhibidor directo del Xa, oral. Se revierte con complejo protrombínico 4F (el andexanet alfa se retiró de EE. UU. en 2025).' },
         { d: 'Apixabán', n: 1, why: 'Inhibidor directo del Xa, oral, dos veces al día; menos sangrado mayor que warfarina.' },
         { d: 'Fondaparinux', n: 1, why: 'Vía antitrombina, solo contra Xa. La protamina no lo revierte.' },
         { d: 'Heparina no fraccionada', n: 2, why: 'Vía antitrombina inhibe trombina y Xa por igual; se vigila con TTPa y se revierte con protamina.' },

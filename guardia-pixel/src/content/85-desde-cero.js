@@ -93,7 +93,7 @@ export default {
 <tr><td>Warfarina</td><td>Vitamina K (II, VII, IX, X)</td><td>TP / INR</td><td>Complejo protrombínico + vitamina K IV</td></tr>
 <tr><td>Heparina no fraccionada</td><td>Activa antitrombina (IIa y Xa)</td><td>TTPa</td><td>Protamina</td></tr>
 <tr><td>Enoxaparina</td><td>Sobre todo Xa</td><td>Anti-Xa (TTPa casi normal)</td><td>Protamina (parcial)</td></tr>
-<tr><td>Apixabán, rivaroxabán</td><td>Xa</td><td>Anti-Xa</td><td>Andexanet o complejo protrombínico</td></tr>
+<tr><td>Apixabán, rivaroxabán</td><td>Xa</td><td>Anti-Xa</td><td>Complejo protrombínico (el andexanet se retiró de EE. UU. en 2025)</td></tr>
 <tr><td>Dabigatrán</td><td>Trombina (IIa)</td><td>TTPa, tiempo de trombina</td><td>Idarucizumab</td></tr>
 <tr><td>Aspirina, clopidogrel</td><td>Plaquetas (función)</td><td>Ninguna se altera</td><td>Plaquetas en casos seleccionados</td></tr></table>`,
           check: { q: 'Paciente con dabigatrán con hemorragia cerebral. ¿Qué lo revierte?', opts: ['Vitamina K', 'Idarucizumab', 'Protamina'], a: 1, why: 'El idarucizumab es un anticuerpo específico contra el dabigatrán. La vitamina K solo sirve para la warfarina y la protamina para las heparinas.' } }

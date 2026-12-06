@@ -142,7 +142,7 @@ export default {
 <tr><th>Fármaco</th><th>Mecanismo</th><th>Efecto adverso clave</th><th>Cuándo evitarlo · antídoto</th></tr>
 <tr><td><b>Heparina no fraccionada</b></td><td>Potencia la antitrombina (IIa y Xa)</td><td>Sangrado; trombocitopenia inducida por heparina (TIH)</td><td>De elección si está inestable, si se trombolizará o con ERC grave. Antídoto: protamina</td></tr>
 <tr><td><b>HBPM</b> (enoxaparina)</td><td>Antitrombina, sobre todo anti-Xa</td><td>Sangrado; TIH (menos frecuente)</td><td>Ajustar o evitar en ERC grave. De elección en el embarazo</td></tr>
-<tr><td><b>Apixabán, rivaroxabán, edoxabán</b></td><td>Inhibidores directos del factor Xa</td><td>Sangrado (digestivo y urinario en cáncer)</td><td>Embarazo, SAF triple positivo, ERC muy avanzada. Antídoto: andexanet alfa</td></tr>
+<tr><td><b>Apixabán, rivaroxabán, edoxabán</b></td><td>Inhibidores directos del factor Xa</td><td>Sangrado (digestivo y urinario en cáncer)</td><td>Embarazo, SAF triple positivo, ERC muy avanzada. Reversión: CCP 4F (el andexanet alfa se retiró de EE. UU. en 2025)</td></tr>
 <tr><td><b>Dabigatrán</b></td><td>Inhibidor directo de la trombina</td><td>Dispepsia, sangrado</td><td>ERC grave (eliminación renal). Antídoto: idarucizumab</td></tr>
 <tr><td><b>Warfarina</b></td><td>Antagonista de vitamina K (II, VII, IX, X)</td><td>Sangrado; necrosis cutánea; teratógena</td><td>Embarazo. Revertir: vitamina K + concentrado de complejo protrombínico</td></tr>
 <tr><td><b>Alteplasa</b></td><td>Activa el plasminógeno → lisis del trombo</td><td>Hemorragia, incluida la intracraneal</td><td>Solo TEP de alto riesgo; mismas contraindicaciones absolutas que en el IAM</td></tr>
@@ -202,7 +202,7 @@ export default {
     ['Filtro de vena cava', 'Solo si no se puede anticoagular'],
     ['Criterios PERC (todos deben ser negativos)', 'Edad ≥50, FC ≥100, SatO₂ <95%, hemoptisis, estrógenos, TVP/TEP previos, edema unilateral, cirugía o trauma reciente'],
     ['Antídoto del dabigatrán', 'Idarucizumab'],
-    ['Antídoto de apixabán y rivaroxabán', 'Andexanet alfa (si no hay: concentrado de complejo protrombínico)'],
+    ['Antídoto de apixabán y rivaroxabán', 'Concentrado de complejo protrombínico 4F (el andexanet alfa se retiró de EE. UU. en 2025)'],
     ['Signo de McConnell', 'Eco en TEP: acinesia de la pared libre del VD con ápex conservado'],
     ['Trombocitopenia inducida por heparina', 'Plaquetas ↓ >50% a los 5–10 días ± trombosis: suspender toda heparina; argatrobán o fondaparinux']
   ],

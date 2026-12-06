@@ -106,7 +106,7 @@ export default {
 <table class="mini"><tr><th>Fármaco</th><th>Sangrado grave</th></tr>
 <tr><td>Warfarina</td><td><b>Concentrado de complejo protrombínico (CCP) 4 factores</b> + vitamina K 10 mg IV (plasma si no hay CCP). INR alto sin sangrado: suspender o vitamina K oral si >10.</td></tr>
 <tr><td>Dabigatrán</td><td><b>Idarucizumab</b> (también se dializa)</td></tr>
-<tr><td>Apixabán / rivaroxabán</td><td><b>Andexanet alfa</b> o CCP 4 factores; carbón activado si la toma fue <2–4 h</td></tr>
+<tr><td>Apixabán / rivaroxabán</td><td><b>CCP 4 factores</b> (el andexanet alfa se retiró de EE. UU. en 2025); carbón activado si la toma fue <2–4 h</td></tr>
 <tr><td>Heparina no fraccionada</td><td><b>Protamina</b> (1 mg por 100 U)</td></tr><tr><td>HBPM</td><td>Protamina (revierte solo parcialmente)</td></tr>
 <tr><td>Antiagregantes</td><td>Transfusión de plaquetas en casos seleccionados; desmopresina</td></tr></table>
 <p>Medidas generales: suspender el fármaco, compresión, ácido tranexámico, transfusión según necesidad, buscar la fuente.</p>`),
