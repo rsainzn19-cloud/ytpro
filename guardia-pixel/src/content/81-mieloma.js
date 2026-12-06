@@ -126,22 +126,22 @@ export default {
 <ul><li>Otras: macroglobulinemia de <b>Waldenström</b> (IgM, linfoplasmocítico, MYD88; hiperviscosidad, adenopatías, sin lesiones líticas), <b>amiloidosis AL</b>, plasmocitoma solitario, POEMS.</li></ul>` },
         { h: 'Clínica del mieloma', html: `
 <ul>
-<li><b>CRAB</b>: <b>C</b>alcio &gt;11 mg/dL · <b>R</b>iñón: creatinina &gt;2 mg/dL o depuración &lt;40 mL/min · <b>A</b>nemia: Hb &lt;10 o 2 g/dL por debajo del normal · <b>B</b>one: ≥1 lesión lítica.</li>
-<li><b>SLiM</b> (definen mieloma aunque no haya CRAB): ≥<b>60 %</b> plasmáticas, cociente de cadenas ligeras ≥<b>100</b>, &gt;1 lesión focal en <b>RM</b>.</li>
+<li><b>CRAB</b>: <b>C</b>alcio &gt;11 mg/dL (o &gt;1 mg/dL sobre el límite normal) · <b>R</b>iñón: creatinina &gt;2 mg/dL o depuración &lt;40 mL/min · <b>A</b>nemia: Hb &lt;10 o 2 g/dL por debajo del normal · <b>B</b>one: ≥1 lesión lítica.</li>
+<li><b>SLiM</b> (definen mieloma aunque no haya CRAB): ≥<b>60 %</b> plasmáticas, cociente de cadenas ligeras ≥<b>100</b> (con la cadena afectada ≥100 mg/L), &gt;1 lesión focal en <b>RM</b>.</li>
 <li>Otros: dolor óseo (lumbar), fracturas patológicas, <b>infecciones</b> (neumococo; hipogammaglobulinemia funcional), <b>rouleaux</b>, VSG muy alta, brecha proteica (proteínas totales − albúmina &gt;4), brecha aniónica baja, hiperviscosidad, neuropatía, amiloidosis.</li>
 <li>Riñón de mieloma: nefropatía por cilindros de cadenas ligeras; precipitan deshidratación, AINE, contraste, hipercalcemia.</li>
 </ul>` },
         { h: 'Diagnóstico', html: `
 <ul>
 <li><b>Electroforesis de proteínas en suero</b> + <b>inmunofijación en suero y orina</b> + <b>cadenas ligeras libres en suero</b> (κ/λ). La tira reactiva de orina no detecta Bence Jones.</li>
-<li><b>Aspirado y biopsia de médula</b>: % de plasmáticas clonales; FISH para riesgo citogenético (alto: del(17p), t(4;14), t(14;16), ganancia 1q).</li>
+<li><b>Aspirado y biopsia de médula</b>: % de plasmáticas clonales; FISH para riesgo citogenético (alto riesgo, IMWG 2025: del(17p) o mutación de <i>TP53</i>; t(4;14), t(14;16) o t(14;20) cuentan si van con ganancia 1q o del(1p32)).</li>
 <li>Imagen: <b>TC de cuerpo entero de baja dosis</b>, PET-CT o RM. La <b>gammagrafía ósea es negativa</b> (lesiones líticas sin actividad osteoblástica); fosfatasa alcalina normal.</li>
 <li>Estadificación: <b>R-ISS / R2-ISS</b> (albúmina, β2-microglobulina, LDH, citogenética).</li>
 </ul>` },
         { h: 'Tratamiento', html: `
 <ul>
 <li>Inducción: <b>cuádruple con daratumumab</b> (anti-CD38) + <b>bortezomib</b> (inhibidor del proteasoma) + <b>lenalidomida</b> (inmunomodulador) + <b>dexametasona</b> (D-VRd).</li>
-<li>Apto: <b>trasplante autólogo</b> de progenitores tras la inducción; mantenimiento con lenalidomida. No apto: daratumumab + lenalidomida + dexametasona (DRd).</li>
+<li>Apto: <b>trasplante autólogo</b> de progenitores tras la inducción; mantenimiento con lenalidomida. No apto: daratumumab + lenalidomida + dexametasona (DRd); si no es frágil, también D-VRd (CEPHEUS) o isatuximab-VRd (IMROZ).</li>
 <li>Soporte: <b>ácido zoledrónico o denosumab</b> (todos); profilaxis de TEV con lenalidomida (aspirina o anticoagulante); aciclovir con bortezomib (zóster); vacunas; IgIV si infecciones recurrentes con IgG baja.</li>
 <li>Efectos: bortezomib → neuropatía periférica; lenalidomida/talidomida → trombosis, teratogenicidad; daratumumab → reacciones a la infusión, interfiere con las pruebas cruzadas.</li>
 <li>Recaída: carfilzomib, pomalidomida, CAR-T, anticuerpos biespecíficos.</li>
@@ -168,7 +168,7 @@ export default {
       pearl: 'En el mieloma de cadenas ligeras la electroforesis puede salir casi normal: pide siempre cadenas ligeras libres en suero.',
       trap: 'La gammagrafía ósea es negativa en el mieloma: usa TC de baja dosis, PET-CT o RM; y no des AINE ni contraste a un paciente con mieloma y riñón en riesgo.',
       guide: [
-        'IMWG 2014: criterios de mieloma con CRAB o marcadores SLiM (≥60% plasmáticas, cociente de cadenas ≥100, >1 lesión en RM).',
+        'IMWG 2014: criterios de mieloma con CRAB o marcadores SLiM (≥60% plasmáticas, cociente de cadenas ≥100 con la cadena afectada ≥100 mg/L, >1 lesión en RM).',
         'Inducción cuádruple con daratumumab (PERSEUS 2024) es el nuevo estándar en pacientes aptos; VRd sigue siendo válido en muchos centros y libros.',
         'Tu guía de Hemato (Ximena) solo cubre anemias; este tema sigue guías internacionales. Si tu profesor tiene diapositivas, compártelas y ajusto los puntos.'
       ],
@@ -182,8 +182,8 @@ export default {
   },
 
   cards: [
-    ['CRAB', 'Calcio >11, Riñón (Cr >2), Anemia (Hb <10), lesiones óseas líticas'],
-    ['SLiM', '≥60% plasmáticas, cociente de cadenas ligeras ≥100, >1 lesión focal en RM'],
+    ['CRAB', 'Calcio >11 (o >1 sobre el normal), Riñón (Cr >2), Anemia (Hb <10), lesiones óseas líticas'],
+    ['SLiM', '≥60% plasmáticas, cociente de cadenas ligeras ≥100 (cadena afectada ≥100 mg/L), >1 lesión focal en RM'],
     ['Criterio de médula para mieloma', '≥10% de células plasmáticas clonales (o plasmocitoma)'],
     ['GMSI', 'Pico <3 g/dL, <10% plasmáticas, sin daño: vigilar'],
     ['Estudios de gammapatía', 'Electroforesis + inmunofijación en suero y orina + cadenas ligeras libres'],

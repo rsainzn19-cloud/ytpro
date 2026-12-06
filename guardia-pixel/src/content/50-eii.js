@@ -172,9 +172,9 @@ export default {
         'CUCI: siempre recto con extensión proximal; mucosa y submucosa; diarrea con sangre, tenesmo, megacolon tóxico; colangitis esclerosante y pioderma; p-ANCA.',
         'Diagnóstico: VSG, PCR, calprotectina fecal, coprocultivo y <i>C. difficile</i>, colonoscopia y biopsia (definitivo).',
         'Tratamiento: 5-ASA, esteroides para brotes, inmunomoduladores (azatioprina) o biológicos (infliximab) para mantener; cirugía para fístula, absceso o perforación; proctocolectomía en CUCI.',
-        'Vigilancia de cáncer en CUCI 8 años después del diagnóstico, colonoscopia cada 1–3 años (anual si hay colangitis esclerosante primaria).'
+        'Vigilancia de cáncer en CUCI 8 años después del diagnóstico, colonoscopia anual.'
       ],
-      ojo: ['La 5-ASA prácticamente no se usa ya en Crohn; en enfermedad moderada-grave se prefiere biológico temprano.'],
+      ojo: ['La 5-ASA prácticamente no se usa ya en Crohn; en enfermedad moderada-grave se prefiere biológico temprano.', 'Vigilancia de cáncer: las guías actuales (ACG 2025, ECCO) cuentan los 8 años desde los síntomas, incluyen la colitis izquierda y repiten la colonoscopia <b>cada 1–3 años</b>; anual solo con colangitis esclerosante primaria, desde su diagnóstico.'],
       cards: [['Signo de la cuerda', 'Estenosis ileal en el tránsito intestinal: Crohn']] }
   },
 

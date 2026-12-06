@@ -159,9 +159,9 @@ export default {
         'Vía: APC → KRAS → TP53/DCC; microsatélites en Lynch (MLH1, MSH2).',
         'Derecho: anemia, pérdida de peso, melena (anemia ferropénica en adulto mayor). Izquierdo: obstrucción, “corazón de manzana”, heces delgadas, hematoquecia. Recto: tenesmo, dolor.',
         'Diagnóstico: colonoscopia con biopsia; metástasis (hígado) con TC; CEA para seguimiento, no diagnóstico.',
-        'Tamizaje: 45–75 años; familiar de 1er grado con CCR antes de los 60 a los 40 o 10 años antes, cada 5 (si lo tuvo a los 60 o más: desde los 40 con intervalos normales, ACG/USMSTF); Lynch anual desde los 25; PAF sigmoidoscopia anual desde los 12.'
+        'Tamizaje: 45–75 años; familiar de 1er grado a los 40 o 10 años antes, cada 5; Lynch anual desde los 25; PAF sigmoidoscopia anual desde los 12.'
       ],
-      ojo: ['Además de la colonoscopia, el <b>FIT anual</b> es una opción aceptada de tamizaje en riesgo promedio (si sale positivo → colonoscopia).'],
+      ojo: ['Además de la colonoscopia, el <b>FIT anual</b> es una opción aceptada de tamizaje en riesgo promedio (si sale positivo → colonoscopia).', 'Si el familiar tuvo el cáncer a los <b>60 años o más</b>, ACG/USMSTF empiezan a los 40 con los intervalos del riesgo promedio (colonoscopia cada 10 años o FIT anual); la colonoscopia cada 5 años es para el familiar diagnosticado antes de los 60.'],
       cards: [['Imagen en “corazón de manzana”', 'Cáncer de colon izquierdo anular']] }
   },
 

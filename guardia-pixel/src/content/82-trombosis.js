@@ -135,6 +135,7 @@ export default {
 <li>No provocada: ≥3 meses y considerar <b>extendida</b> (dosis reducida de apixabán/rivaroxabán) si el riesgo de sangrado es bajo.</li>
 <li><b>Cáncer activo</b>: apixabán, rivaroxabán, edoxabán o HBPM mientras esté activo (cuidado con tumores GI/GU por sangrado).</li>
 <li><b>Embarazo</b>: HBPM durante el embarazo y ≥6 semanas posparto (total ≥3 meses).</li>
+<li><b>Lactancia</b>: HBPM o warfarina (las dos son compatibles); evitar ACOD.</li>
 <li>Filtro de vena cava: solo si hay contraindicación absoluta para anticoagular; retirarlo cuando se pueda.</li>
 <li><b>Puente perioperatorio</b>: con warfarina por FA, en general no se hace puente (BRIDGE); sí en válvula mecánica mitral o TEV reciente. ACOD: suspender 1–2 días antes (más si ERC o cirugía de alto riesgo hemorrágico), sin puente.</li>
 </ul>` },
@@ -182,7 +183,7 @@ export default {
     ['TVP probable', 'USG de compresión directo'],
     ['Dímero D ajustado por edad', '>50 años: edad × 10 µg/L'],
     ['Duración: TVP provocada por cirugía', '3 meses'],
-    ['Duración: no provocada', '≥3 meses y considerar extendida'],
+    ['Duración: no provocada', '≥3 meses y luego extendida si el riesgo de sangrado es bajo'],
     ['Anticoagulante en embarazo', 'HBPM'],
     ['Cuándo warfarina y no ACOD', 'SAF triple +, válvula mecánica, EM moderada-grave, diálisis'],
     ['Traslape de warfarina', 'Heparina ≥5 días y hasta INR 2–3 por 24 h'],

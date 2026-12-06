@@ -117,7 +117,7 @@ export default {
 <ul>
 <li>Tumores de alta proliferación o gran carga: Burkitt, LLA, LMA con leucocitos altos, LDCBG voluminoso; venetoclax en LLC.</li>
 <li><b>Cairo-Bishop</b> de laboratorio (≥2, de 3 días antes a 7 después del tratamiento): ácido úrico ≥8, K ≥6, fósforo ≥4.5, calcio ≤7 mg/dL. Clínico: + creatinina ≥1.5 × LSN, arritmia o convulsión.</li>
-<li>Prevención: <b>hidratación</b> (2–3 L/m²/día, uresis ≥80–100 mL/h) + <b>alopurinol</b>; <b>rasburicasa</b> en alto riesgo o ácido úrico alto (<b>contraindicada en déficit de G6PD</b>). No alcalinizar la orina.</li>
+<li>Prevención: <b>hidratación</b> (2–3 L/m²/día, uresis ≥80–100 mL/m²/h) + <b>alopurinol</b>; <b>rasburicasa</b> en alto riesgo o ácido úrico alto (<b>contraindicada en déficit de G6PD</b>). No alcalinizar la orina.</li>
 <li>Tratamiento: manejo de hiperkalemia, fosfato bajo en dieta y quelantes, no reponer calcio si no hay síntomas; <b>hemodiálisis</b> si hay oliguria, hiperkalemia o hiperfosfatemia refractarias.</li>
 </ul>` },
         { h: 'Otras urgencias', html: `
@@ -132,7 +132,7 @@ export default {
         { h: 'Indicaciones de transfusión', html: `
 <div class="tablewrap"><table class="mini">
 <tr><th>Componente</th><th>Umbral</th><th>Notas</th></tr>
-<tr><td>Concentrado eritrocitario</td><td><b>Hb &lt;7</b> (estable); &lt;8 en cardiopatía, cirugía cardiaca u ortopédica; según síntomas en SCA</td><td>1 unidad ↑ Hb ~1 g/dL. Una unidad a la vez y reevaluar</td></tr>
+<tr><td>Concentrado eritrocitario</td><td><b>Hb &lt;7</b> (estable); &lt;7.5 en cirugía cardiaca; &lt;8 en cardiopatía previa o cirugía ortopédica; &lt;10 en el infarto agudo (AABB 2025)</td><td>1 unidad ↑ Hb ~1 g/dL. Una unidad a la vez y reevaluar</td></tr>
 <tr><td>Plaquetas</td><td><b>&lt;10 000</b> profiláctico; &lt;20 000 con fiebre/procedimiento menor; &lt;50 000 con sangrado o cirugía mayor; &lt;100 000 en neurocirugía</td><td>Evitar en PTT y HIT; en PTI solo si sangrado grave</td></tr>
 <tr><td>Plasma fresco congelado</td><td>Sangrado con TP/TTPa &gt;1.5 × o transfusión masiva</td><td>No para revertir warfarina si hay CCP</td></tr>
 <tr><td>Crioprecipitado</td><td>Fibrinógeno &lt;150 mg/dL con sangrado</td><td>CID, LPA, hemorragia obstétrica</td></tr>
@@ -165,7 +165,7 @@ export default {
       trap: 'Rasburicasa en déficit de G6PD (hemólisis y metahemoglobinemia); transfundir plaquetas en PTT o HIT; y reponer calcio asintomático en lisis tumoral (precipita con el fósforo).',
       guide: [
         'IDSA/ASCO 2018: betalactámico antipseudomonas en <60 min; vancomicina solo con indicaciones específicas; manejo ambulatorio en bajo riesgo (MASCC ≥21).',
-        'AABB 2023: umbral restrictivo de Hb 7 g/dL en adultos estables (8 en cirugía cardiaca u ortopédica y cardiopatía preexistente).',
+        'AABB 2023: umbral restrictivo de Hb 7 g/dL en adultos estables (7.5 en cirugía cardiaca; 8 en cirugía ortopédica o cardiopatía preexistente). AABB 2025: en el infarto agudo con anemia, estrategia liberal (transfundir con Hb <10).',
         'Tu guía de Hemato (Ximena) solo cubre anemias; este tema sigue guías internacionales. Si tu profesor tiene diapositivas, compártelas y ajusto los puntos.'
       ],
       refs: [
@@ -305,7 +305,7 @@ export default {
         { t: 'Hombre con IAM y Hb 7.6.', data: [['Cardiopatía', 'Sí']], path: { que: 0, hb: 0 }, end: 'trans' },
         { t: 'Paciente con LMA en inducción, plaquetas 6000, sin sangrado.', data: [['Plaquetas', '6000']], path: { que: 1, plq: 0 }, end: 'plqsi' },
         { t: 'Paciente con PTT, plaquetas 14 000.', data: [['ADAMTS13', '<5%']], path: { que: 1, plq: 1 }, end: 'plqno' },
-        { t: 'A las 2 h de plasma: hipoxemia, PA normal, BNP normal.', data: [['Rx', 'Infiltrados bilaterales']], path: { que: 2, reac: 1 }, end: 'trali' }
+        { t: 'A las 2 h de plasma: hipoxemia, sin hipertensión, BNP normal.', data: [['Rx', 'Infiltrados bilaterales']], path: { que: 2, reac: 1 }, end: 'trali' }
       ]
     }
   },

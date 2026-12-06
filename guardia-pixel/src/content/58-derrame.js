@@ -170,7 +170,7 @@ export default {
         'Paraneumónico simple (pH &gt;7.2, glucosa &gt;40) → antibiótico; complicado (pH &lt;7, glucosa &lt;40) y empiema → sonda, fibrinolíticos, decorticación.',
         'Toracocentesis si hay &gt;10 mm en decúbito lateral; evacuadora 400–500 mL; pleurodesis con talco o doxiciclina.'
       ],
-      ojo: ['El corte práctico para colocar sonda en un paraneumónico es <b>pH &lt;7.2</b> o glucosa &lt;60 (BTS), no pH &lt;7.'],
+      ojo: ['El corte práctico para colocar sonda en un paraneumónico es <b>pH &lt;7.2</b> o glucosa &lt;60 (BTS), no pH &lt;7.', 'Tu guía dice evacuadora de 400–500 mL; en la práctica se pueden sacar hasta <b>1–1.5 L por sesión</b>, y se detiene si aparecen tos, dolor torácico o disnea (edema por reexpansión).'],
       cards: [['Gradiente de albúmina suero-pleura >1.2', 'Trasudado (aunque Light diga exudado tras diuréticos)']] }
   },
 

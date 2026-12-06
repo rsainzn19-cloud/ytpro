@@ -128,7 +128,7 @@ export default {
 <li>Efectos: <b>isoniazida</b> (hepatitis, neuropatía periférica por déficit de B6, lupus inducido, inhibe CYP), <b>rifampicina</b> (orina y lágrimas naranjas, hepatitis, <b>inductor de CYP</b>: anticonceptivos, warfarina, antirretrovirales → rifabutina con inhibidores de proteasa), <b>pirazinamida</b> (hiperuricemia/gota, hepatitis), <b>etambutol</b> (<b>neuritis óptica</b>: agudeza visual y colores).</li>
 <li>Hepatotoxicidad: suspender si ALT &gt;3× con síntomas o &gt;5× sin síntomas; reintroducir uno por uno.</li>
 <li><b>TB resistente</b>: RR (rifampicina), MDR (rifampicina + isoniazida), pre-XDR/XDR (+ fluoroquinolona ± bedaquilina/linezolid). Régimen oral corto <b>BPaLM</b> (bedaquilina, pretomanid, linezolid ± moxifloxacino) 6 meses.</li>
-<li>VIH: iniciar TAR en 2 semanas (8 semanas en meníngea); vigilar síndrome inflamatorio de reconstitución inmune.</li>
+<li>VIH: iniciar TAR en las primeras 2 semanas (OMS, con cualquier CD4; DHHS: 2 semanas si CD4 &lt;50, hasta 8 si ≥50); en la meníngea, esperar 4–8 semanas; vigilar síndrome inflamatorio de reconstitución inmune.</li>
 </ul>` },
         { h: 'TB latente', html: `
 <ul>
