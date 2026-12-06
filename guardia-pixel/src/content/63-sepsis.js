@@ -120,7 +120,7 @@ export default {
 <ul>
 <li>Segundo vasopresor: <b>vasopresina</b> (0.03 U/min) si la norepinefrina es 0.25–0.5 µg/kg/min. Epinefrina como tercera opción. <b>Dobutamina</b> si hay disfunción cardiaca con hipoperfusión persistente.</li>
 <li><b>Hidrocortisona</b> 200 mg/día si requiere vasopresor de forma persistente (≥0.25 µg/kg/min por ≥4 h).</li>
-<li><b>Control del foco</b> en 6–12 h: drenar abscesos, desbridar, retirar catéteres infectados, cirugía.</li>
+<li><b>Control del foco</b> en 6–12 h (SSC 2026: idealmente ≤6 h): drenar abscesos, desbridar, retirar catéteres infectados, cirugía.</li>
 <li>Metas: PAM ≥65, uresis ≥0.5 mL/kg/h, lactato descendente, llenado capilar normal. Glucosa 144–180 mg/dL. Transfusión con Hb &lt;7. Profilaxis de TEV y de úlcera de estrés (si hay riesgo de sangrado).</li>
 <li>Ventilación protectora en SDRA (6 mL/kg de peso ideal, presión meseta &lt;30, prono si PaO₂/FiO₂ &lt;150).</li>
 <li><b>Desescalar</b> al tener cultivos; duración corta (5–7 días en la mayoría); procalcitonina ayuda a suspender.</li>
@@ -140,7 +140,8 @@ export default {
       trap: 'Un lactato normal no descarta sepsis, y la hipotensión no es necesaria para diagnosticarla: basta la disfunción orgánica (SOFA ≥2).',
       guide: [
         'Surviving Sepsis Campaign 2021: soluciones balanceadas preferidas, no usar qSOFA solo como tamizaje, hidrocortisona con vasopresor persistente.',
-        'Tu guía usa las metas de Rivers (PVC 8–12, SvcO₂ ≥70 %); ya no se recomiendan como protocolo (ProCESS, ARISE, ProMISe).'
+        'Tu guía usa las metas de Rivers (PVC 8–12, SvcO₂ ≥70 %); ya no se recomiendan como protocolo (ProCESS, ARISE, ProMISe).',
+        'Surviving Sepsis Campaign 2026: control del foco idealmente en ≤6 h; PAM inicial de 60–65 mmHg en mayores de 65 años; hidrocortisona en el choque séptico sin exigir el umbral de norepinefrina.'
       ],
       refs: [
         'Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016.',
@@ -173,7 +174,7 @@ export default {
     ['Segundo vasopresor', 'Vasopresina'],
     ['Hidrocortisona en choque séptico', 'Si requiere vasopresor persistente'],
     ['Meta de PAM', '≥65 mmHg'],
-    ['Control del foco', 'Drenar, desbridar, retirar catéteres en 6–12 h'],
+    ['Control del foco', 'Drenar, desbridar, retirar catéteres en 6–12 h (idealmente ≤6 h)'],
     ['Antibiótico en choque séptico', 'En ≤1 h'],
     ['Foco más común de sepsis', 'Pulmón']
   ],

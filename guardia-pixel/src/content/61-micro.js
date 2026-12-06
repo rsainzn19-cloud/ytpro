@@ -112,7 +112,7 @@ export default {
 <tr><td><b>Gram</b> (cristal violeta, lugol, alcohol-acetona, safranina)</td><td>Grampositivos morados (peptidoglucano grueso, ácido teicoico); gramnegativos rosas (LPS, membrana externa). No tiñen bien: micobacterias, <i>Mycoplasma</i> (sin pared), <i>Treponema</i>, <i>Legionella</i>, <i>Rickettsia</i>, <i>Chlamydia</i> (intracelulares)</td></tr>
 <tr><td><b>Ziehl-Neelsen</b> / Kinyoun / auramina-rodamina</td><td>Ácido-alcohol resistentes: <i>Mycobacterium</i>, <i>Nocardia</i> (débil), <i>Cryptosporidium</i></td></tr>
 <tr><td><b>Tinta china</b></td><td><i>Cryptococcus</i> (cápsula); hoy se prefiere antígeno criptocócico</td></tr>
-<tr><td><b>Plata</b> (Grocott/metenamina)</td><td>Hongos, <i>Pneumocystis</i>, <i>Legionella</i>, <i>H. pylori</i>, <i>Bartonella</i></td></tr>
+<tr><td><b>Plata</b>: metenamina de Grocott; Warthin-Starry o Dieterle</td><td>Grocott: hongos, <i>Pneumocystis</i>. Warthin-Starry/Dieterle: <i>Legionella</i>, <i>H. pylori</i>, <i>Bartonella</i></td></tr>
 <tr><td><b>Giemsa/Wright</b></td><td><i>Plasmodium</i>, <i>Babesia</i>, <i>Trypanosoma</i>, <i>Borrelia</i>, <i>Chlamydia</i>, <i>Rickettsia</i></td></tr>
 <tr><td><b>KOH</b></td><td>Hongos en piel, uñas y secreción vaginal</td></tr>
 <tr><td><b>PAS</b></td><td><i>Tropheryma whipplei</i> (Whipple), hongos</td></tr>
@@ -123,7 +123,7 @@ export default {
 <li><b>Agar sangre</b>: hemólisis α (verde, parcial: <i>S. pneumoniae</i>, viridans), β (total: <i>S. pyogenes</i>, <i>S. agalactiae</i>, <i>S. aureus</i>), γ (ninguna: enterococo).</li>
 <li><b>Chocolate</b> (factores V y X): <i>H. influenzae</i>, <i>Neisseria</i>. <b>Thayer-Martin</b> (selectivo: vancomicina, colistina, nistatina): <i>Neisseria</i> (gonococo).</li>
 <li><b>MacConkey</b>: gramnegativos; fermentadores de lactosa rosas (<i>E. coli</i>, <i>Klebsiella</i>, <i>Enterobacter</i>). <b>EMB</b>: <i>E. coli</i> verde metálico. <b>Hektoen/XLD</b>: <i>Salmonella</i> y <i>Shigella</i>. <b>TCBS</b>: <i>Vibrio</i>.</li>
-<li><b>Sal-manitol</b>: <i>S. aureus</i> (amarillo). <b>Löwenstein-Jensen/Middlebrook</b>: <i>M. tuberculosis</i>. <b>BCYE</b> (carbón, cisteína, hierro): <i>Legionella</i>, <i>Francisella</i>, <i>Brucella</i>. <b>Bordet-Gengou/Regan-Lowe</b>: <i>B. pertussis</i>. <b>Löffler/telurito</b>: <i>C. diphtheriae</i>. <b>Sabouraud</b>: hongos. <b>Eaton</b>: <i>Mycoplasma</i>. <b>Mueller-Hinton</b>: antibiogramas.</li>
+<li><b>Sal-manitol</b>: <i>S. aureus</i> (amarillo). <b>Löwenstein-Jensen/Middlebrook</b>: <i>M. tuberculosis</i>. <b>BCYE</b> (carbón, cisteína, hierro): <i>Legionella</i> (su medio característico; también crece <i>Francisella</i>). <i>Brucella</i>: hemocultivo prolongado, agar sangre o chocolate. <b>Bordet-Gengou/Regan-Lowe</b>: <i>B. pertussis</i>. <b>Löffler/telurito</b>: <i>C. diphtheriae</i>. <b>Sabouraud</b>: hongos. <b>Eaton</b>: <i>Mycoplasma</i>. <b>Mueller-Hinton</b>: antibiogramas.</li>
 <li>Pigmentos: <i>Pseudomonas</i> azul-verde (piocianina, olor a uvas), <i>S. aureus</i> dorado, <i>Serratia</i> rojo, <i>Actinomyces</i> gránulos de azufre.</li>
 </ul>` },
         { h: 'Antibiograma y toma de muestras', html: `

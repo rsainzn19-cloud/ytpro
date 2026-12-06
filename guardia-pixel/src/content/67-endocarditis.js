@@ -118,7 +118,7 @@ export default {
 <li>Estigmas: hemorragias en astilla, <b>lesiones de Janeway</b> (máculas indoloras en palmas/plantas: émbolos), <b>nódulos de Osler</b> (dolorosos, pulpejos: inmunes), <b>manchas de Roth</b> (retina), glomerulonefritis, factor reumatoide positivo.</li>
 <li><b>3 sets de hemocultivos</b> de sitios distintos (separados unos 30 min, sin esperar a que haya fiebre) <b>antes</b> del antibiótico.</li>
 <li><b>Eco transtorácico</b> inicial; <b>transesofágico</b> si el TT es negativo con sospecha alta, prótesis, <i>S. aureus</i>, sospecha de absceso. PET-CT en prótesis.</li>
-<li><b>Duke modificados</b> (2023): mayores = hemocultivos (típico en 2 sets, o persistente; <i>Coxiella</i> IgG &gt;1:800 o 1 cultivo) + imagen (vegetación, absceso, dehiscencia; PET/TC). Menores = predisposición, fiebre ≥38 °C, fenómenos vasculares, fenómenos inmunológicos, hemocultivo no mayor. Definitiva: 2 mayores, 1 mayor + 3 menores, o 5 menores.</li>
+<li><b>Duke modificados</b> (2023): mayores = hemocultivos (típico en 2 sets; no típico en ≥3 sets; <i>Coxiella</i> IgG &gt;1:800 o 1 cultivo) + imagen (vegetación, absceso, dehiscencia; PET/TC o TC cardiaca); Duke-ISCVID 2023 agrega un tercer mayor: la endocarditis vista en la cirugía. Menores = predisposición, fiebre ≥38 °C, fenómenos vasculares, fenómenos inmunológicos, hemocultivo no mayor. Definitiva: 2 mayores, 1 mayor + 3 menores, o 5 menores; posible: 1 mayor + 1 menor, o 3 menores.</li>
 </ul>` },
         { h: 'Tratamiento', html: `
 <ul>

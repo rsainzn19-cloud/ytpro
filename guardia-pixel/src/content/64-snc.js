@@ -108,6 +108,7 @@ export default {
 <li>Agentes del adulto: <b><i>S. pneumoniae</i></b> (#1), <b><i>N. meningitidis</i></b> (jóvenes, dormitorios; petequias/púrpura, Waterhouse-Friderichsen), <b><i>Listeria</i></b> (&gt;50 años, inmunosuprimidos, embarazadas, alcohólicos), <i>H. influenzae</i>. Neonatos: <i>S. agalactiae</i>, <i>E. coli</i>, <i>Listeria</i>. Postquirúrgica/derivación: estafilococos, gramnegativos (Pseudomonas).</li>
 <li>Clínica: fiebre, cefalea, <b>rigidez de nuca</b>, alteración mental (la tríada completa solo en ~45 %); Kernig y Brudzinski (poco sensibles); fotofobia, convulsiones, déficits focales.</li>
 <li><b>TC antes de la PL</b> si: inmunosupresión, enfermedad del SNC previa, convulsión reciente (&lt;1 semana), papiledema, alteración del estado de alerta, déficit focal.</li>
+<li>Sin indicación de TC, la PL puede hacerse de inmediato, justo antes de la dexametasona y el antibiótico (IDSA 2004), siempre que no los retrase.</li>
 <li>LCR: presión de apertura alta, <b>&gt;1000 leucocitos con PMN</b>, <b>glucosa &lt;40 o LCR/suero &lt;0.4</b>, proteínas &gt;200; Gram, cultivo, panel PCR.</li>
 <li><b>Tratamiento empírico</b> (no retrasarlo por la TC; hemocultivos antes):
 <ul><li>18–50 años: <b>ceftriaxona + vancomicina</b>.</li><li>&gt;50, inmunosuprimidos, embarazo, alcohol: + <b>ampicilina</b> (Listeria).</li><li>Postquirúrgica: vancomicina + cefepime/ceftazidima/meropenem.</li></ul></li>
@@ -138,7 +139,7 @@ export default {
 <li>Por contigüidad (sinusitis, otitis, mastoiditis, dental: estreptococos <i>milleri</i>, anaerobios), hematógeno (endocarditis, cardiopatía cianógena: múltiples), trauma/neurocirugía (<i>S. aureus</i>).</li>
 <li>Clínica: cefalea (la más común), fiebre (solo la mitad), déficit focal, convulsiones, hipertensión intracraneal.</li>
 <li>TC/RM con contraste: lesión con <b>realce en anillo</b> (DWI restringe en absceso, a diferencia del tumor necrótico). En VIH: toxoplasma (múltiples) vs linfoma (único, periventricular, VEB en LCR).</li>
-<li>Tratamiento: <b>ceftriaxona + metronidazol</b> (+ vancomicina si trauma/cirugía) 6–8 semanas; <b>drenaje</b> si &gt;2.5 cm, efecto de masa o sin respuesta (ESCMID 2024: aspirar o resecar todo absceso accesible, para diagnóstico y tratamiento; los &lt;1 cm o inaccesibles, solo antibiótico). No PL (riesgo de herniación).</li>
+<li>Tratamiento: <b>ceftriaxona + metronidazol</b> (+ vancomicina si trauma/cirugía) 6–8 semanas; <b>drenaje</b> si &gt;2.5 cm, efecto de masa o sin respuesta (ESCMID 2024: aspirar o resecar todo absceso accesible, para diagnóstico y tratamiento, salvo la toxoplasmosis; tras neurocirugía, meropenem + vancomicina). No PL (riesgo de herniación).</li>
 </ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `
 <ul>

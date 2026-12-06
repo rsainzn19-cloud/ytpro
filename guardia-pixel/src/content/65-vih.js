@@ -115,7 +115,7 @@ export default {
         { h: 'Historia natural y diagnóstico', html: `
 <ul>
 <li>Retrovirus que infecta CD4 (correceptores CCR5/CXCR4). <b>Infección aguda</b> (2–4 semanas): síndrome tipo mononucleosis (fiebre, faringitis, adenopatías, rash, úlceras orales) con carga viral muy alta. Latencia clínica años. <b>SIDA</b>: CD4 &lt;200 o enfermedad definitoria.</li>
-<li><b>Tamizaje</b>: todos de 13–65 años al menos una vez; anual en riesgo (HSH, trabajo sexual, drogas IV, parejas con VIH); toda embarazada; todo paciente con TB, ITS o hepatitis.</li>
+<li><b>Tamizaje</b>: todos de 13–64 años al menos una vez (CDC; USPSTF: 15–65); anual en riesgo (HSH, trabajo sexual, drogas IV, parejas con VIH); toda embarazada; todo paciente con TB, ITS o hepatitis.</li>
 <li><b>Prueba de 4ª generación</b> (anticuerpos + antígeno p24; ventana ~2–3 semanas) → positiva: <b>inmunoensayo diferencial VIH-1/2</b>; si es indeterminado: <b>carga viral (ARN)</b>. Sospecha de infección aguda: carga viral.</li>
 <li>Estudio basal: CD4, carga viral, <b>genotipo de resistencia</b>, HLA-B*5701 (antes de abacavir), VHB, VHC, sífilis, TB (IGRA/PPD), toxoplasma IgG, función renal y hepática, lípidos, glucosa, EGO, embarazo.</li>
 </ul>` },
@@ -131,7 +131,7 @@ export default {
         { h: 'Oportunistas y profilaxis por CD4', html: `
 <div class="tablewrap"><table class="mini">
 <tr><th>CD4</th><th>Infecciones</th><th>Profilaxis primaria</th></tr>
-<tr><td>&lt;500</td><td>TB, candidiasis oral, zóster, Kaposi (VHH-8), leucoplasia vellosa (VEB)</td><td>TB latente: isoniazida/rifapentina</td></tr>
+<tr><td>&lt;500</td><td>TB, candidiasis oral, zóster, Kaposi (VHH-8), leucoplasia vellosa (VEB)</td><td>TB latente (con cualquier CD4): isoniazida o isoniazida + rifapentina (3HP)</td></tr>
 <tr><td><b>&lt;200</b></td><td><b><i>Pneumocystis</i></b> (disnea, hipoxemia, LDH alta, vidrio despulido), histoplasma, coccidioides</td><td><b>TMP-SMX</b> (alternativas: dapsona, atovacuona)</td></tr>
 <tr><td><b>&lt;100</b></td><td><b>Toxoplasmosis cerebral</b> (múltiples lesiones en anillo), <b>criptococo</b>, candidiasis esofágica, criptosporidiosis</td><td>TMP-SMX si toxo IgG +</td></tr>
 <tr><td><b>&lt;50</b></td><td><b>MAC</b> diseminado (fiebre, diarrea, FA alta), <b>CMV</b> (retinitis, colitis), linfoma primario del SNC (VEB), LMP (virus JC)</td><td>MAC: solo si no inicia TAR (azitromicina)</td></tr>
@@ -143,9 +143,9 @@ export default {
 </ul>` },
         { h: 'Prevención', html: `
 <ul>
-<li><b>PrEP</b>: tenofovir/emtricitabina diario (o a demanda en HSH), cabotegravir IM c/2 meses; requiere prueba de VIH negativa y seguimiento renal/ITS cada 3 meses.</li>
-<li><b>PEP</b>: iniciar en <b>&lt;72 h</b> (idealmente &lt;2 h) tras exposición de riesgo; <b>28 días</b> de 3 fármacos (p. ej., bictegravir/TAF/FTC o dolutegravir + TDF/FTC).</li>
-<li>Embarazo: TAR a toda embarazada (dolutegravir seguro), carga viral cercana al parto (cesárea si &gt;1000), zidovudina IV intraparto si CV alta, profilaxis al RN, evitar lactancia materna donde hay sucedáneos seguros.</li>
+<li><b>PrEP</b>: tenofovir/emtricitabina diario (o a demanda en HSH), cabotegravir IM c/2 meses o lenacapavir SC c/6 meses (2025); requiere prueba de VIH negativa; luego prueba de VIH cada 3 meses (cada 2 con cabotegravir), ITS cada 3–6 meses y función renal cada 6–12 meses con la vía oral (CDC 2021).</li>
+<li><b>PEP</b>: iniciar en <b>&lt;72 h</b>, lo antes posible (CDC 2025: idealmente en las primeras 24 h) tras exposición de riesgo; <b>28 días</b> de 3 fármacos (p. ej., bictegravir/TAF/FTC o dolutegravir + TDF/FTC).</li>
+<li>Embarazo: TAR a toda embarazada (dolutegravir seguro), carga viral cercana al parto (cesárea si &gt;1000), zidovudina IV intraparto si CV alta, profilaxis al RN, preferir fórmula donde hay sucedáneos seguros (la guía perinatal de EUA 2024 apoya la lactancia si la madre la desea y sigue indetectable con TAR).</li>
 <li>Vacunas: inactivadas sí; vivas (triple viral, varicela) solo con CD4 ≥200.</li>
 </ul>` },
         { h: 'Cómo lo preguntan en el examen', html: `

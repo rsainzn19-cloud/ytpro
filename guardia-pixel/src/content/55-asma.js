@@ -123,7 +123,7 @@ export default {
 </table></div>
 <ul>
 <li><b>No se recomienda SABA solo</b> sin corticoide inhalado (aumenta la mortalidad).</li>
-<li>Control: síntomas diurnos o uso de rescate &gt;2/semana, despertares, limitación → no controlado. Antes de subir: técnica de inhalación, apego, desencadenantes, comorbilidades (rinitis, ERGE, obesidad). Bajar escalón tras 3 meses de control.</li>
+<li>Control (últimas 4 semanas): síntomas diurnos o uso de rescate &gt;2/semana, cualquier despertar, cualquier limitación; 1–2 datos → parcialmente controlado, 3–4 → no controlado. Antes de subir: técnica de inhalación, apego, desencadenantes, comorbilidades (rinitis, ERGE, obesidad). Bajar escalón tras 3 meses de control.</li>
 <li>Efectos: candidiasis oral (enjuagar), disfonía; SABA: temblor, taquicardia, hipokalemia; LABA nunca sin CSI.</li>
 </ul>` },
         { h: 'Crisis asmática', html: `
@@ -148,7 +148,8 @@ export default {
       trap: 'Los betabloqueadores (incluso en gotas oftálmicas) y los AINE en asma sensible a aspirina pueden precipitar broncoespasmo grave.',
       guide: [
         'GINA 2024: SABA solo ya no se recomienda en ningún paso; la vía preferida usa budesonida-formoterol como rescate (y mantenimiento desde el paso 3).',
-        'Tu guía describe la clasificación clásica por gravedad (intermitente/persistente) y el paso 1 con SABA; GINA ahora clasifica por control y por el tratamiento que necesita.'
+        'Tu guía describe la clasificación clásica por gravedad (intermitente/persistente) y el paso 1 con SABA; GINA ahora clasifica por control y por el tratamiento que necesita.',
+        'GINA 2026: en la crisis da O₂ solo si la SatO₂ es <92 % y apunta a 92–95 %; reevalúa tras cada dosis de salbutamol en vez de repetir dosis altas por rutina, y acepta ipratropio desde la crisis moderada. Este curso enseña la meta de GINA 2024 (93–95 %).'
       ],
       refs: [
         'Global Initiative for Asthma (GINA). Global Strategy for Asthma Management and Prevention, 2024.',

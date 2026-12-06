@@ -34,12 +34,13 @@ Los 30 temas tienen:
 - **Capítulo completo (estilo libro)** en los 30 temas (`70-libro-cardio.js` … `75-libro-reuma.js`; clave `libro.<tema>`):
   definición, epidemiología, etiología, fisiopatología, clínica, diagnóstico, diferencial, tratamiento, complicaciones y
   pronóstico, con índice. En la lección se elige “📖 Capítulo completo” o “⚡ Repaso para el examen” (se recuerda en ajustes).
-  De los 37 temas agregados para el final ya lo tienen insuficiencia cardiaca, bradiarritmias y taquiarritmias
-  (`89-libro-cardio2.js`), hepatitis, cirrosis, EII, cáncer colorrectal y diverticular (`89-libro-gastro2.js`),
-  mieloproliferativas, mieloma, trombosis y urgencias oncológicas (`89-libro-hemato2.js`), y LES/antifosfolípidos, esclerosis sistémica y
-  miopatías, y Sjögren/fibromialgia (`89-libro-reuma2.js`), y los 7 de endocrinología: hipófisis/agua, CAD/EHH,
-  insulina, hipotiroidismo, hipertiroidismo, suprarrenal/sodio y calcio/hueso (`89-libro-endo2.js`); los demás se van
-  agregando por materia en archivos `89-libro-<materia>2.js`, con el mismo formato.
+  Los 37 temas agregados para el final también lo tienen, con el mismo formato, en un archivo por materia:
+  insuficiencia cardiaca, bradiarritmias y taquiarritmias (`89-libro-cardio2.js`); hepatitis, cirrosis, EII, cáncer
+  colorrectal y diverticular (`89-libro-gastro2.js`); mieloproliferativas, mieloma, trombosis y urgencias oncológicas
+  (`89-libro-hemato2.js`); LES/antifosfolípidos, esclerosis sistémica y miopatías, y Sjögren/fibromialgia
+  (`89-libro-reuma2.js`); hipófisis/agua, CAD/EHH, insulina, hipotiroidismo, hipertiroidismo, suprarrenal/sodio y
+  calcio/hueso (`89-libro-endo2.js`); asma, EPOC, neumonía, derrame y tuberculosis (`89-libro-neumo2.js`), y antibióticos,
+  microbiología, FOD, sepsis, SNC, endocarditis, VIH, IAAS, vacunas y COVID-19 (`89-libro-infecto2.js`).
 - **Guías de la rotación** (carpeta “4. Interna” de Drive): `60-guia-cardio.js`, `61-guia-gastro.js`, `62-resumen-1p.js`
   y `63-guias-nefro-hemato-endo.js`. Su contenido está integrado en los capítulos; además, en la lección de cada tema, un
   recuadro con lo que agregan y “Ojo: … vs las guías actuales” donde difieren, tarjetas, preguntas y la “Chuleta” de ECG.

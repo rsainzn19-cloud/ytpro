@@ -287,7 +287,7 @@ export default {
       stem: 'Neumonía adquirida en la comunidad que se hospitaliza en piso (no UCI), sin factores de riesgo para SARM ni Pseudomonas. ¿Cuál es el esquema empírico de elección?',
       opts: ['Amoxicilina oral a dosis altas', 'Vancomicina más piperacilina-tazobactam', 'Ceftriaxona IV más clindamicina', 'Ceftriaxona IV más azitromicina', 'Claritromicina oral'],
       ans: 3,
-      exp: 'En piso: betalactámico (ceftriaxona, cefotaxima o ampicilina-sulbactam) + macrólido (azitromicina), o una quinolona respiratoria sola (levofloxacino o moxifloxacino). Vancomicina o linezolid y cobertura antipseudomonas solo si hay factores de riesgo: aislamiento previo, o hospitalización con antibiótico IV en los últimos 90 días.',
+      exp: 'En piso: betalactámico (ceftriaxona, cefotaxima o ampicilina-sulbactam) + macrólido (azitromicina), o una quinolona respiratoria sola (levofloxacino o moxifloxacino). Vancomicina o linezolid y cobertura antipseudomonas solo si hay factores de riesgo: aislamiento previo, o hospitalización con antibiótico IV en los últimos 90 días (este último obliga a cubrir de entrada solo en la NAC grave; en la no grave se cultiva y se cubre si sale positivo).',
       why: ['La amoxicilina oral es para pacientes ambulatorios sanos; el hospitalizado requiere cubrir también atípicos.', 'Es para riesgo de SARM y Pseudomonas, que este paciente no tiene.', 'La clindamicina cubre anaerobios y grampositivos, pero no atípicos como Legionella; el betalactámico se combina con un macrólido.', '', 'El macrólido en monoterapia es solo para ambulatorios en zonas con baja resistencia del neumococo.'],
       ref: 'ATS/IDSA 2019 neumonía adquirida en la comunidad' }),
 

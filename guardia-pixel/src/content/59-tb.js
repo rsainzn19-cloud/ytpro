@@ -116,7 +116,7 @@ export default {
         { h: 'Diagnóstico', html: `
 <ul>
 <li>Sospecha: tos &gt;2–3 semanas, fiebre vespertina, <b>sudoración nocturna</b>, pérdida de peso, hemoptisis.</li>
-<li>Esputo: <b>baciloscopia (Ziehl-Neelsen)</b> seriada (3 muestras), <b>NAAT/Xpert MTB/RIF</b> (rápido, detecta resistencia a rifampicina), <b>cultivo</b> (estándar de oro; Löwenstein-Jensen o líquido MGIT; 2–6 semanas) con antibiograma. Si no expectora: esputo inducido, lavado broncoalveolar, aspirado gástrico (niños).</li>
+<li>Esputo: <b>baciloscopia (Ziehl-Neelsen)</b> seriada (3 muestras), <b>NAAT/Xpert MTB/RIF</b> (rápido, detecta resistencia a rifampicina), <b>cultivo</b> (estándar de oro; líquido MGIT, 1–3 semanas; sólido de Löwenstein-Jensen, 4–8 semanas) con antibiograma. Si no expectora: esputo inducido, lavado broncoalveolar, aspirado gástrico (niños).</li>
 <li>Imagen: RX/TC (cavidades apicales, árbol en gemación, adenopatías, miliar).</li>
 <li>Extrapulmonar: biopsia con granulomas caseificantes + cultivo/PCR; ADA en líquidos pleural, peritoneal, pericárdico.</li>
 <li>Toda TB → <b>prueba de VIH</b> y glucosa.</li>
@@ -126,7 +126,7 @@ export default {
 <li><b>Fase intensiva (2 meses)</b>: rifampicina + isoniazida + pirazinamida + etambutol (RIPE, “HRZE”). <b>Fase de sostén (4 meses)</b>: rifampicina + isoniazida. Tratamiento <b>supervisado</b> (TAES/DOTS). Piridoxina con isoniazida en riesgo de neuropatía.</li>
 <li>Extender: meníngea (9–12 meses + <b>dexametasona</b>), ósea/Pott (6–9 meses), pericárdica (± esteroides), cavitada con cultivo positivo a los 2 meses (9 meses).</li>
 <li>Efectos: <b>isoniazida</b> (hepatitis, neuropatía periférica por déficit de B6, lupus inducido, inhibe CYP), <b>rifampicina</b> (orina y lágrimas naranjas, hepatitis, <b>inductor de CYP</b>: anticonceptivos, warfarina, antirretrovirales → rifabutina con inhibidores de proteasa), <b>pirazinamida</b> (hiperuricemia/gota, hepatitis), <b>etambutol</b> (<b>neuritis óptica</b>: agudeza visual y colores).</li>
-<li>Hepatotoxicidad: suspender si ALT &gt;3× con síntomas o &gt;5× sin síntomas; reintroducir uno por uno.</li>
+<li>Hepatotoxicidad: suspender si ALT ≥3× con síntomas o ictericia, o ≥5× sin síntomas; reintroducir uno por uno.</li>
 <li><b>TB resistente</b>: RR (rifampicina), MDR (rifampicina + isoniazida), pre-XDR/XDR (+ fluoroquinolona ± bedaquilina/linezolid). Régimen oral corto <b>BPaLM</b> (bedaquilina, pretomanid, linezolid ± moxifloxacino) 6 meses.</li>
 <li>VIH: iniciar TAR en las primeras 2 semanas (OMS, con cualquier CD4; DHHS: 2 semanas si CD4 &lt;50, hasta 8 si ≥50); en la meníngea, esperar 4–8 semanas; vigilar síndrome inflamatorio de reconstitución inmune.</li>
 </ul>` },
