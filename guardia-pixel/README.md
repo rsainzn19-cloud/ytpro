@@ -107,7 +107,8 @@ Los 30 temas tienen:
   puede mostrar, con ▶ Ver y Paso ›, el mismo mecanismo, regla u órgano 3D del video de su tema. Cada entrada es
   `<paso desde 0>: [capítulo, toma]`, `[capítulo, toma, 'then']` o `{ r: [...], t: 'título propio' }` (el título propio
   sirve cuando el del video nombra a su paciente). El build comprueba que la referencia exista y no se repita.
-  Ya los tienen hepatitis y los temas de reumatología, cardiología y endocrinología; los demás se agregan por materia.
+  Ya los tienen 66 de los 67 temas (317 pasos con dibujo del video); coagulopatías usa sus propios dibujos hechos a mano
+  y anemias combina los suyos con uno del video. Un paso queda sin dibujo cuando ningún dibujo del video explica su idea.
 - **Tu progreso en tu cuenta**: con las capacidades `db` y `user`, el estado se guarda en un documento privado
   (`data/users/<id>/progreso`) y se sincroniza entre dispositivos; gana el progreso más reciente y un dispositivo
   nuevo toma el de la cuenta. Fuera de Claude, todo sigue funcionando solo con el navegador.
