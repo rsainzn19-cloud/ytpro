@@ -917,6 +917,16 @@ body.tu-kb .tabs{display:none}
 .btn.tu-step{align-self:flex-start;margin-top:10px;min-height:44px;gap:8px}
 .btn.small.tu-cta,.tu-view .btn.small{min-height:44px}
 
+/* Preguntas tipo examen */
+.exn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exsub{margin:6px 0 10px;flex-wrap:wrap;overflow:visible}
+.exlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exrow{display:flex;gap:8px;align-items:stretch}
+.exrow .btn{flex:none;color:var(--bad,#ff6b6b)}
+.exgo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel-2,var(--panel));border:2px solid var(--line-2);padding:10px;color:var(--ink)}
+.exgo .tt{font-weight:700}
+.exgo .seg{width:100%}
+
 </style>
 <canvas id="stars" aria-hidden="true"></canvas>
 <header class="hud" id="hud"></header>
@@ -5449,7 +5459,7 @@ function hud() {
   </div>`;
 }
 const TABS = [['home', 'Inicio', 'home'], ['temario', 'Temario', 'book'], ['guardia', 'Guardia', 'monitor'], ['repaso', 'Repaso', 'cards'], ['mas', 'Más', 'grid']];
-const TAB_OF = { home: 'home', diag: 'home', diagres: 'home', plan: 'home', temario: 'temario', topic: 'temario', abordajes: 'temario', guardia: 'guardia', caso: 'guardia', repaso: 'repaso', tarjetas: 'repaso', errores: 'repaso', perlas: 'repaso', videos: 'repaso' };
+const TAB_OF = { home: 'home', diag: 'home', diagres: 'home', plan: 'home', temario: 'temario', topic: 'temario', abordajes: 'temario', guardia: 'guardia', caso: 'guardia', repaso: 'repaso', tarjetas: 'repaso', errores: 'repaso', perlas: 'repaso', videos: 'repaso', examen: 'repaso' };
 function nav() {
   const cur = route.v === 'quiz' ? (QS && QS.tab) || 'home' : TAB_OF[route.v] || 'mas';
   $('#tabs').innerHTML = `<div class="tabs-in">${TABS.map(([v, l, ic]) => `<button class="tab" data-go="${v}"${cur === v ? ' aria-current="page"' : ''}>${icon(ic, cur === v ? '#F2C14E' : '#8790CC', 2)}<span>${l}</span></button>`).join('')}</div>`;
@@ -5522,7 +5532,7 @@ VIEWS.home = (m) => {
   </section>
   ${S.diag.done ? '' : `<section class="panel cta-diag"><p class="eyebrow">Empieza aquí</p><h2>${diagN ? 'Termina tu diagnóstico' : 'Diagnóstico inicial'}</h2><p class="muted">${DIAG.length} preguntas, ${DIAG_PER} por materia, con explicación al momento. Al final ves tus temas débiles en un mapa de calor y el plan se reacomoda día por día hasta el ${fmtLong(addDays(C.exam.date, -1))}.</p>${diagN ? `<div class="seg cy" style="--p:${diagN / DIAG.length}"><i></i></div><p class="small muted">${diagN} de ${DIAG.length} respondidas · tu avance se guarda</p>` : ''}<button class="btn gold-btn big" data-act="startDiag">${diagN ? 'Continuar' : 'Empezar'} · unos 30 min</button></section>`}
   <section class="panel"><div class="row"><h2 class="grow">Hoy · ${fmtDay(td)}</h2><span class="dtype">${TYPE_LABEL[dayType(td)]}</span></div>${todayBlocks()}<button class="btn small ghost" data-go="plan" style="align-self:flex-start">Ver el plan completo</button></section>
-  ${mixPanel()}${tutorHomePanel()}
+  ${exPanel()}${mixPanel()}${tutorHomePanel()}
   <div class="duo">
     <button class="tile" data-go="repaso"><span class="eyebrow">Repaso de hoy</span><span class="n">${cq.due.length + cq.fresh.length}</span><span class="t">tarjetas</span><span class="d">${ed} en el cuaderno de errores</span></button>
     <button class="tile" data-go="ruleta"><span class="eyebrow">Ruleta</span><span class="row" style="gap:4px">${C.subjects.map((s) => subjIcon(s.id, 2)).join('')}</span><span class="t">¿Cuál será tu enfermedad?</span><span class="d">Un caso al azar</span></button>
@@ -8109,6 +8119,11 @@ function quizResult(m) {
   } else {
     head = `<section class="panel"><p class="eyebrow">${esc(QS.title)}</p><div class="row"><span class="score">${ok}/${n}</span><span class="muted">${n ? pct(ok / n) : 0}% · +${QS.xp} XP</span></div>${QS.mode === 'errors' ? `<p class="muted">Las que acertaste avanzan en el cuaderno; a la tercera, salen.</p>` : ''}</section>`;
   }
+  if (QS.byTopic && n) {
+    const by = {}; QS.qids.forEach((id, i) => { const r = QS.res[i]; if (!r) return; const t = QMAP[id].topic; const e = by[t] || (by[t] = { n: 0, ok: 0 }); e.n++; if (r.ok) e.ok++; });
+    const bad = Object.entries(by).filter(([, e]) => e.ok < e.n).sort((x, y) => (x[1].ok / x[1].n) - (y[1].ok / y[1].n));
+    head += bad.length ? `<section class="panel"><h2>Temas donde fallaste</h2><ul class="exlist">${bad.map(([t, e]) => `<li class="exrow"><button class="exgo" data-go="topic" data-a="${t}"><span class="tt">${esc(TOP[t] ? TOP[t].title : t)}</span><span class="small muted">${e.ok} de ${e.n} bien · toca para repasar el tema</span></button></li>`).join('')}</ul></section>` : '<section class="panel"><p>Sin errores en esta ronda. 💪</p></section>';
+  }
   m.innerHTML = `${head}
   ${missed.length ? `<section class="panel"><h2>Para repasar</h2><ul class="missed">${missed.map(missedItem).join('')}</ul></section>` : ''}
   <div class="stack">${missed.length && QS.mode !== 'sim' ? '<button class="btn gold-btn big" data-act="redo">Repetir las que fallé</button>' : ''}<button class="btn big" data-act="back">Volver</button></div>`;
@@ -8235,7 +8250,7 @@ function makeCardSession(tid) {
 VIEWS.repaso = (m) => {
   const cq = cardQueue(), ed = errorsDue(), all = Object.keys(S.err).filter((id) => QMAP[id]).length, tot = cq.due.length + cq.fresh.length;
   m.innerHTML = `<h1>Repaso</h1>
-  ${mixPanel()}
+  ${exPanel()}${mixPanel()}
   <section class="panel"><h2>Tarjetas</h2><p class="muted">${cq.due.length} para repasar y ${cq.fresh.length} nuevas hoy (máximo 20 nuevas al día). Vuelven a 1, 2, 4, 7 y 12 días según qué tan bien te las sepas.</p><button class="btn gold-btn big" data-act="cardsAll"${tot ? '' : ' disabled'}>${tot ? 'Repasar tarjetas' : 'Al día por hoy'}</button></section>
   <section class="panel"><h2>Cuaderno de errores</h2><p class="muted">${ed.length} para hoy · ${all} en total. Cada pregunta que fallas regresa en 1, 3 y 7 días; a la tercera vez que la aciertas, sale del cuaderno.</p><button class="btn gold-btn big" data-act="errToday"${ed.length ? '' : ' disabled'}>${ed.length ? `Repasar las ${ed.length} de hoy` : 'Nada pendiente hoy'}</button>${all ? '<button class="btn" data-go="errores">Ver el cuaderno completo</button>' : ''}</section>
   <section class="panel"><h2>Videos</h2><p class="muted">Un video por tema con narración, subtítulos y pausas para preguntarte. Ideal para el camino o antes de dormir.</p><button class="btn" data-go="videos">Abrir videos</button></section>
@@ -8307,10 +8322,51 @@ VIEWS.perlas = (m) => {
 };
 
 // ═══════════ Más: herramientas
+// ═══════════ Preguntas tipo examen: todo el banco por tema, y rondas que mezclan temas
+// Por tema: las 20 a 30 preguntas del tema, revueltas. Mezcla: una pregunta de cada tema por turno (nunca dos seguidas del
+// mismo), primero las que fallaste, luego las que nunca has visto y al final las que ya acertaste.
+const exQs = (tid) => C.questions.filter((q) => q.topic === tid);
+const exStat = (qs) => { let seen = 0, ok = 0, bad = 0; for (const q of qs) { const st = S.qs[q.id]; if (st && st.n) { seen++; if (st.last) ok++; else bad++; } } return { n: qs.length, seen, ok, bad }; };
+function exMix(tids, n) {
+  const rank = (q) => { const st = S.qs[q.id]; return !st || !st.n ? 1 : st.last ? 2 : 0; };
+  const pools = shuffle(tids.slice()).map((t) => { const l = shuffle(exQs(t)); return [0, 1, 2].flatMap((k) => l.filter((q) => rank(q) === k)); }).filter((l) => l.length);
+  const out = [];
+  while (out.length < n && pools.some((l) => l.length)) for (const l of pools) { if (out.length >= n) break; if (l.length) out.push(l.shift().id); }
+  return out;
+}
+function exStart(title, qids, back, topic) {
+  if (!qids.length) { toast('No hay preguntas aquí'); return; }
+  startQuiz({ mode: 'practice', title, qids, topic, byTopic: !topic, tab: 'repaso', back: back || 'examen' });
+}
+VIEWS.examen = (m) => {
+  const all = C.topics.map((t) => t.id).filter((t) => exQs(t).length), tot = exStat(C.questions.filter((q) => all.includes(q.topic)));
+  const row = (tid) => { const t = TOP[tid], st = exStat(exQs(tid)); return `<li class="exrow"><button class="exgo" data-act="exTopic" data-t="${tid}"><span class="tt">${esc(t.title)}</span><span class="small muted">${st.n} preguntas · ${st.seen ? `vistas ${st.seen} · bien ${st.ok}${st.bad ? ` · mal ${st.bad}` : ''}` : 'sin empezar'}</span><span class="seg ${st.seen && st.ok / st.seen < 0.6 ? 'bad' : st.seen && st.ok / st.seen >= 0.8 ? 'ok' : ''}" style="--p:${st.n ? st.ok / st.n : 0}"><i></i></span></button>${st.bad ? `<button class="btn small" data-act="exBad" data-t="${tid}" aria-label="Repetir las ${st.bad} que fallé de ${esc(t.title)}">✗ ${st.bad}</button>` : ''}</li>`; };
+  m.innerHTML = `<button class="btn small ghost" data-go="repaso" style="align-self:flex-start">← Repaso</button>
+  <h1>Preguntas tipo examen</h1>
+  <p class="muted">${tot.n} preguntas de ${all.length} temas, de 20 a 30 por tema, con su explicación. Llevas ${tot.seen} vistas y ${tot.ok} bien.</p>
+  <section class="panel gold"><h2>🔀 Mezcla de todos los temas</h2><p class="muted small">Como en el examen: cada pregunta es de un tema distinto. Salen primero las que fallaste y las que nunca has visto.</p>
+    <div class="exn">${[20, 30, 50, 100].map((n) => `<button class="btn ${n === 30 ? 'gold-btn' : ''}" data-act="exMix" data-n="${n}">${n}</button>`).join('')}</div></section>
+  <section class="panel"><h2>Mezcla de las materias que elijas</h2><p class="muted small">Toca las materias que quieras revolver y elige cuántas.</p>
+    <div class="filters exsub">${C.subjects.map((s) => `<button class="chip" style="--sc:${s.color}" data-act="exSub" data-s="${s.id}" aria-pressed="false">${subjIcon(s.id, 1)} ${esc(s.short)}</button>`).join('')}</div>
+    <div class="exn">${[20, 30, 50].map((n) => `<button class="btn" data-act="exSubGo" data-n="${n}">${n}</button>`).join('')}</div></section>
+  <h2>Por tema</h2><p class="muted small">Toca un tema para hacer todas sus preguntas revueltas; ✗ repite solo las que fallaste.</p>
+  ${C.subjects.map((s) => { const l = all.filter((t) => TOP[t].subj === s.id); return l.length ? `<section class="panel" style="--sc:${s.color}"><div class="row"><h3 class="grow">${subjIcon(s.id, 1)} ${esc(s.name || s.short)}</h3><button class="btn small" data-act="exSubAll" data-s="${s.id}">Mezclar ${s.short}</button></div><ul class="exlist">${l.map(row).join('')}</ul></section>` : ''; }).join('')}`;
+  const picked = new Set();
+  ACT.exMix = (b) => exStart(`Mezcla de todos los temas · ${b.dataset.n}`, exMix(all, +b.dataset.n));
+  ACT.exTopic = (b) => { const t = b.dataset.t; exStart(TOP[t].title, shuffle(exQs(t).map((q) => q.id)), 'examen', t); };
+  ACT.exBad = (b) => { const t = b.dataset.t; exStart(`${TOP[t].title} · las que fallé`, shuffle(exQs(t).filter((q) => S.qs[q.id] && S.qs[q.id].n && !S.qs[q.id].last).map((q) => q.id)), 'examen', t); };
+  ACT.exSub = (b) => { const id = b.dataset.s; if (picked.has(id)) picked.delete(id); else picked.add(id); b.classList.toggle('fill', picked.has(id)); b.setAttribute('aria-pressed', picked.has(id)); };
+  ACT.exSubGo = (b) => { if (!picked.size) { toast('Primero toca una o más materias'); return; } const l = all.filter((t) => picked.has(TOP[t].subj)); exStart(`Mezcla: ${[...picked].map((id) => SUBJ[id].short).join(', ')} · ${b.dataset.n}`, exMix(l, +b.dataset.n)); };
+  ACT.exSubAll = (b) => { const s = SUBJ[b.dataset.s], l = all.filter((t) => TOP[t].subj === s.id); exStart(`Mezcla de ${s.short}`, exMix(l, l.reduce((a, t) => a + exQs(t).length, 0))); };
+};
+function exPanel() {
+  const st = exStat(C.questions);
+  return `<section class="panel gold"><div class="row"><h2 class="grow">📝 Preguntas tipo examen</h2><span class="small muted">${st.seen}/${st.n}</span></div><p class="muted small">Todas las preguntas por tema (20 a 30 cada uno) y rondas que mezclan todos los temas, como el examen.</p><button class="btn gold-btn" data-go="examen">Abrir</button></section>`;
+}
 VIEWS.mas = (m) => {
   const tiles = [
     ...tutorTile(), ['plan', 'Plan', 'Día por día hasta el examen'], ['diag', 'Diagnóstico', S.diag.done ? 'Ver tu mapa de calor' : `${DIAG.length} preguntas para empezar`],
-    ['sim', 'Simulacro', 'Con reloj, como el examen'], ['taller', 'Taller', 'Algoritmos, ECG, gasometría y simuladores'], ['calc', 'Calculadoras', 'Escalas que te explican el resultado'],
+    ['examen', 'Preguntas tipo examen', 'Por tema y mezcladas'], ['sim', 'Simulacro', 'Con reloj, como el examen'], ['taller', 'Taller', 'Algoritmos, ECG, gasometría y simuladores'], ['calc', 'Calculadoras', 'Escalas que te explican el resultado'],
     ['comp', 'Comparadores', 'Lado a lado: × '], ['ruleta', 'Ruleta', '¿Cuál será tu enfermedad?'],
     ['videos', 'Videos', 'Un video por tema, con voz'], ['perlas', 'Perlas', 'Repaso final de un vistazo'], ['logros', 'Logros', `${Object.keys(S.ach).length} de ${ACH.length}`],
     ['ajustes', 'Ajustes', 'Sonido, reloj y respaldo']
