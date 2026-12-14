@@ -103,6 +103,10 @@ Los 30 temas tienen:
   los camiones del hierro, los dos tiempos de la hemostasia), con la **cascada interactiva** (TP/TTPa/plaquetas/
   fibrinógeno por enfermedad y anticoagulante, con modo “Ponme a prueba”) y el **mapa de anemias** (VCM +
   reticulocitos), también en el Taller.
+- **Preguntas tipo examen** (Repaso, Inicio y Más → `examen`): todo el banco por tema (20 a 30 por tema, revueltas,
+  con ✗ para repetir solo las falladas) y rondas que mezclan temas: de todos (20, 30, 50 o 100; una pregunta por tema por
+  turno, nunca dos seguidas del mismo, primero falladas y no vistas), de las materias que elijas o de una materia. Al
+  terminar una mezcla se listan los temas donde fallaste.
 - **Dibujos del video dentro de Desde cero** (`src/content/87-desde-cero-dibujos.js`; clave `facilvis.<tema>`): un paso
   puede mostrar, con ▶ Ver y Paso ›, el mismo mecanismo, regla u órgano 3D del video de su tema. Cada entrada es
   `<paso desde 0>: [capítulo, toma]`, `[capítulo, toma, 'then']` o `{ r: [...], t: 'título propio' }` (el título propio

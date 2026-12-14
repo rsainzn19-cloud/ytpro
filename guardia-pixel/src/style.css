@@ -909,3 +909,13 @@ body.tu-kb .tabs{display:none}
 .tu-chip:active{transform:translateY(2px);box-shadow:none}
 .btn.tu-step{align-self:flex-start;margin-top:10px;min-height:44px;gap:8px}
 .btn.small.tu-cta,.tu-view .btn.small{min-height:44px}
+
+/* Preguntas tipo examen */
+.exn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.exsub{margin:6px 0 10px;flex-wrap:wrap;overflow:visible}
+.exlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exrow{display:flex;gap:8px;align-items:stretch}
+.exrow .btn{flex:none;color:var(--bad,#ff6b6b)}
+.exgo{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel-2,var(--panel));border:2px solid var(--line-2);padding:10px;color:var(--ink)}
+.exgo .tt{font-weight:700}
+.exgo .seg{width:100%}
